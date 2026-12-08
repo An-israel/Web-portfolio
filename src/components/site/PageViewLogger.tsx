@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 
 const BOT_RE = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp/i;
-const SKIP_PREFIXES = ['/admin', '/brief'];
+const SKIP_PREFIXES = ['/admin', '/brief', '/portfolio/brief'];
 
 /**
  * Fire-and-forget page-view logging (RLS allows anon INSERT on page_views).
@@ -16,7 +16,10 @@ export function PageViewLogger() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!pathname || SKIP_PREFIXES.some((p) => pathname.startsWith(p))) return;
+    if (!pathname) return;
+    // On portfolio.anyisrael.com paths arrive without the /portfolio prefix; log them one way.
+    const path = window.location.hostname.startsWith('portfolio.') ? `/portfolio${pathname === '/' ? '' : pathname}` : pathname;
+    if (SKIP_PREFIXES.some((p) => path.startsWith(p))) return;
     if (navigator.webdriver || BOT_RE.test(navigator.userAgent)) return;
     try {
       const supabase = createClient();
@@ -24,7 +27,7 @@ export function PageViewLogger() {
         if (data.session) return; // that's you
         supabase
           .from('page_views')
-          .insert({ path: pathname, referrer: document.referrer || null })
+          .insert({ path, referrer: document.referrer || null })
           .then(
             () => {},
             () => {}

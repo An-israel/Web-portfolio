@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { absolutePortfolioUrl } from '@/lib/links';
 
 // ------------------------------------------------------------
 // Client briefs — shared by the public form, its API routes,
@@ -446,7 +447,7 @@ export function formatUsd(n: number): string {
 
 /** Public link to a brief — call in the browser (uses the current origin). */
 export function briefLink(token: string): string {
-  return `${window.location.origin}/brief/${token}`;
+  return absolutePortfolioUrl(`/brief/${token}`, window.location.origin);
 }
 
 export function briefInviteText(name: string, link: string): string {

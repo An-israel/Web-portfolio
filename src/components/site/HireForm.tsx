@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { HIRE_PROJECT_TYPES } from '@/lib/data/services';
 import { whatsAppTo } from '@/lib/brief';
 import type { InquiryProjectType, InquiryTimeline, SiteSettings } from '@/types';
+import { p } from '@/lib/links';
 
 const ROLE_LABEL = HIRE_PROJECT_TYPES.find((t) => t.key === 'role')!.label;
 const TIMELINES: InquiryTimeline[] = ['ASAP', '2–4 weeks', '1–3 months', 'Flexible'];
@@ -165,8 +166,8 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
             <span className="text-[var(--platinum)]">{form.email}</span>.
           </p>
           <Link
-            href="/"
-            className="mt-10 inline-block rounded-md border border-[var(--silver)] px-7 py-3.5 text-sm font-medium text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--obsidian)] transition-colors"
+            href={p('/')}
+            className="mt-10 inline-block rounded-full border border-white/30 px-7 py-3.5 text-sm font-medium text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--obsidian)] transition-colors"
           >
             Back to home
           </Link>
@@ -227,7 +228,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
                     className={cn(
                       'text-left rounded-md border p-4 transition-colors',
                       form.project_type === t
-                        ? 'border-[var(--silver)] bg-[var(--graphite)] text-[var(--platinum)]'
+                        ? 'border-[var(--silver)] bg-white/[0.04] text-[var(--platinum)]'
                         : 'border-[var(--steel)] text-[var(--mist)] hover:border-[var(--mist)]'
                     )}
                   >
@@ -283,7 +284,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
                   rows={5}
                   value={form.description}
                   onChange={(e) => set('description', e.target.value)}
-                  className="mt-3 w-full rounded-md border border-[var(--steel)] bg-[var(--graphite)] px-4 py-3 text-sm text-[var(--platinum)] placeholder:text-[var(--mist)] focus:border-[var(--silver)] focus:outline-none resize-y"
+                  className="mt-3 w-full glass rounded-[24px] px-4 py-3 text-sm text-[var(--platinum)] placeholder:text-[var(--mist)] focus:border-[var(--silver)] focus:outline-none resize-y"
                   placeholder="A few sentences is plenty."
                 />
                 {errors.description && <ErrorLine>{errors.description}</ErrorLine>}
@@ -306,7 +307,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
                   id="how_found"
                   value={form.how_found}
                   onChange={(e) => set('how_found', e.target.value)}
-                  className="w-full rounded-md border border-[var(--steel)] bg-[var(--graphite)] px-4 py-3 text-sm text-[var(--platinum)] focus:border-[var(--silver)] focus:outline-none"
+                  className="w-full glass rounded-[24px] px-4 py-3 text-sm text-[var(--platinum)] focus:border-[var(--silver)] focus:outline-none"
                 >
                   <option value="">Select…</option>
                   {HOW_FOUND.map((h) => (
@@ -397,7 +398,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
               <button
                 onClick={submit}
                 disabled={submitting}
-                className="w-full rounded-md bg-[var(--white)] text-[var(--obsidian)] px-6 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
+                className="w-full rounded-full bg-white text-[#1e1e1e] hover:bg-[var(--red)] hover:text-white px-6 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
               >
                 {submitting ? 'Sending…' : 'Send inquiry'}
               </button>
@@ -424,7 +425,7 @@ function Pill({
       className={cn(
         'mono-label rounded-md border px-4 py-2.5 transition-colors',
         active
-          ? 'border-[var(--silver)] text-[var(--platinum)] bg-[var(--graphite)]'
+          ? 'border-[var(--silver)] text-[var(--platinum)] bg-white/[0.04]'
           : 'border-[var(--steel)] text-[var(--mist)] hover:border-[var(--mist)]'
       )}
     >
@@ -460,7 +461,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-md border border-[var(--steel)] bg-[var(--graphite)] px-4 py-3 text-sm text-[var(--platinum)] placeholder:text-[var(--mist)] focus:border-[var(--silver)] focus:outline-none"
+        className="w-full glass rounded-[24px] px-4 py-3 text-sm text-[var(--platinum)] placeholder:text-[var(--mist)] focus:border-[var(--silver)] focus:outline-none"
       />
       {error && <ErrorLine>{error}</ErrorLine>}
     </div>

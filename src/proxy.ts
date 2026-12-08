@@ -1,9 +1,24 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
+import { decideRoute } from '@/lib/routing';
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = request.headers.get('host') || '';
+
+  // Which site is this? (anyisrael.com vs portfolio.anyisrael.com, old links)
+  const route = decideRoute(host, pathname);
+  if (route.kind === 'redirect') {
+    const to = /^https?:\/\//.test(route.to) ? new URL(route.to) : new URL(route.to, request.url);
+    if (!/^https?:\/\//.test(route.to)) to.search = request.nextUrl.search;
+    return NextResponse.redirect(to, route.status);
+  }
+  if (route.kind === 'rewrite') {
+    const url = request.nextUrl.clone();
+    url.pathname = route.path;
+    return NextResponse.rewrite(url);
+  }
 
   // Only protect /admin routes (not /admin/login itself)
   if (!pathname.startsWith('/admin')) {
@@ -62,5 +77,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  // Everything except Next's static files; decideRoute skips /api and files itself.
+  matcher: ['/((?!_next/static|_next/image).*)'],
 };

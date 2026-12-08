@@ -7,7 +7,7 @@ export function Testimonials({ items, label }: { items: Testimonial[]; label: st
   if (items.length === 0) return null;
   return (
     <section className="border-t border-[var(--steel)]">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-8 py-24">
+      <div className="max-w-[1280px] mx-auto px-6 lg:px-8 py-24">
         <Reveal>
           <MonoLabel>{label}</MonoLabel>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl text-[var(--platinum)]">
@@ -17,7 +17,7 @@ export function Testimonials({ items, label }: { items: Testimonial[]; label: st
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((t, i) => (
             <Reveal key={t.id} delay={(i % 3) * 80}>
-              <figure className="h-full flex flex-col rounded-md border border-[var(--steel)] bg-[var(--graphite)] p-7">
+              <figure className="h-full flex flex-col glass rounded-[24px] p-7">
                 <blockquote className="flex-1 text-[var(--platinum)] leading-relaxed whitespace-pre-line">
                   “{t.quote}”
                 </blockquote>

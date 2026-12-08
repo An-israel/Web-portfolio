@@ -23,6 +23,7 @@ import {
   type BriefAnswers,
   type BriefFormOptions,
 } from '@/lib/brief';
+import { p } from '@/lib/links';
 
 export interface BriefShowcaseItem {
   slug: string;
@@ -239,13 +240,13 @@ function BriefFormInner({
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link
-              href="/designs"
-              className="rounded-md border border-[var(--silver)] px-7 py-3.5 text-sm font-medium text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--obsidian)] transition-colors"
+              href={p('/designs')}
+              className="rounded-full border border-white/30 px-7 py-3.5 text-sm font-medium text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--obsidian)] transition-colors"
             >
               See my design work
             </Link>
             <Link
-              href="/coaching"
+              href={p('/coaching')}
               className="rounded-md border border-[var(--steel)] px-7 py-3.5 text-sm font-medium text-[var(--mist)] hover:text-[var(--platinum)] hover:border-[var(--silver)] transition-colors"
             >
               Coaching
@@ -490,8 +491,8 @@ function BriefFormInner({
                 <Group label="Some of my design work">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {showcase.map((d) => (
-                      <Link key={d.slug} href={`/designs/${d.slug}`} target="_blank" className="group block">
-                        <div className="aspect-square rounded-md overflow-hidden border border-[var(--steel)] bg-[var(--graphite)]">
+                      <Link key={d.slug} href={p(`/designs/${d.slug}`)} target="_blank" className="group block">
+                        <div className="aspect-square rounded-md overflow-hidden border border-[var(--steel)] bg-white/[0.04]">
                           {d.cover_image_url && (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={d.cover_image_url} alt={d.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -581,7 +582,7 @@ function BriefFormInner({
               <button
                 onClick={submit}
                 disabled={submitting}
-                className="flex-1 sm:flex-none rounded-md bg-[var(--white)] text-[var(--obsidian)] px-8 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
+                className="flex-1 sm:flex-none rounded-full bg-white text-[#1e1e1e] hover:bg-[var(--red)] hover:text-white px-8 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
               >
                 {submitting ? 'Sending…' : 'Send my brief'}
               </button>
@@ -711,7 +712,7 @@ function Uploader({
 
 function inputCls(extra?: string) {
   return cn(
-    'w-full rounded-md border border-[var(--steel)] bg-[var(--graphite)] px-4 py-3 text-sm text-[var(--platinum)] placeholder:text-[var(--mist)] focus:border-[var(--silver)] focus:outline-none',
+    'w-full glass rounded-[24px] px-4 py-3 text-sm text-[var(--platinum)] placeholder:text-[var(--mist)] focus:border-[var(--silver)] focus:outline-none',
     extra
   );
 }
@@ -759,7 +760,7 @@ function Card({
       className={cn(
         'text-left rounded-md border p-4 transition-colors flex gap-3',
         active
-          ? 'border-[var(--silver)] bg-[var(--graphite)]'
+          ? 'border-[var(--silver)] bg-white/[0.04]'
           : 'border-[var(--steel)] hover:border-[var(--mist)]'
       )}
     >
@@ -806,7 +807,7 @@ function Chips({
             className={cn(
               'inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-sm transition-colors',
               on
-                ? 'border-[var(--silver)] text-[var(--platinum)] bg-[var(--graphite)]'
+                ? 'border-[var(--silver)] text-[var(--platinum)] bg-white/[0.04]'
                 : 'border-[var(--steel)] text-[var(--mist)] hover:border-[var(--mist)]'
             )}
           >
@@ -840,7 +841,7 @@ function Pills({
           className={cn(
             'rounded-md border px-4 py-2.5 text-sm transition-colors',
             value === v
-              ? 'border-[var(--silver)] text-[var(--platinum)] bg-[var(--graphite)]'
+              ? 'border-[var(--silver)] text-[var(--platinum)] bg-white/[0.04]'
               : 'border-[var(--steel)] text-[var(--mist)] hover:border-[var(--mist)]'
           )}
         >

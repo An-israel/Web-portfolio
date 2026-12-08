@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { MonoLabel } from '@/components/site/MonoLabel';
+import { p } from '@/lib/links';
 
 export default function NotFound() {
   return (
@@ -13,8 +14,8 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 text-[var(--mist)]">The link is dead, but the systems are still running.</p>
         <Link
-          href="/"
-          className="mt-8 inline-block rounded-md border border-[var(--silver)] px-6 py-3 text-sm font-medium text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--obsidian)] transition-colors"
+          href={p('/')}
+          className="mt-8 inline-block rounded-full border border-white/30 px-6 py-3 text-sm font-medium text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--obsidian)] transition-colors"
         >
           Back to home
         </Link>

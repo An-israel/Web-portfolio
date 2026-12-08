@@ -1,25 +1,35 @@
 @import "tailwindcss";
 
 /* ============================================================
-   ANIEKAN ISRAEL — "Obsidian & Sterling" design system
+   ANIEKAN ISRAEL — black, pure white, a touch of red
+   #1E1E1E · #FFFFFF · #FF0000 — glass over a dark ground
    ============================================================ */
 
 :root {
   /* Surfaces */
-  --obsidian: #060607;   /* primary background */
-  --graphite: #101114;   /* raised surfaces, cards */
-  --steel: #1c1e22;      /* borders, dividers, input bg */
+  --obsidian: #1e1e1e;                    /* the black — page background */
+  --graphite: #262626;                    /* raised solid surfaces (admin, inputs) */
+  --steel: rgba(255, 255, 255, 0.12);     /* borders, dividers */
 
-  /* Metal + text */
-  --silver: #c7cbd1;     /* metallic accent (sparingly) */
-  --platinum: #edeff2;   /* headings, high-emphasis */
-  --white: #ffffff;      /* reserved for the single most important element */
-  --mist: #8a8f98;       /* secondary / body text */
+  /* Text — pure white, with opacity for hierarchy */
+  --silver: #ffffff;
+  --platinum: #ffffff;
+  --white: #ffffff;
+  --mist: rgba(255, 255, 255, 0.64);      /* secondary text */
+
+  /* The brand red — used sparingly */
+  --red: #ff0000;
+  --red-soft: rgba(255, 0, 0, 0.14);
+
+  /* Glass */
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(255, 255, 255, 0.14);
 
   /* Functional (admin only) */
   --success: #3ddc97;
   --warning: #f5b84c;
-  --danger: #f0564a;
+  --danger: #ff4d4d;
 
   /* Legacy aliases so any un-migrated component still resolves */
   --bg: var(--obsidian);
@@ -32,6 +42,8 @@
   --gold-soft: var(--platinum);
   --background: var(--obsidian);
   --foreground: var(--platinum);
+
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -45,6 +57,7 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --color-red: var(--red);
 
   /* legacy */
   --color-bg: var(--obsidian);
@@ -115,13 +128,96 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--silver);
 }
 
-/* Faint metallic sheen on a headline word */
-.metal-text {
-  background: linear-gradient(180deg, #edeff2 0%, #a9aeb6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Accent word — the brand red */
+.metal-text,
+.accent {
+  color: var(--red);
 }
+
+/* Component classes live in the components layer so Tailwind utilities (hidden, sm:…) can override them. */
+@layer components {
+/* ---------- Glass ---------- */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+.glass-hover {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s, border-color 0.3s, box-shadow 0.5s;
+}
+.glass-hover:hover {
+  transform: translateY(-4px);
+  background: var(--glass-strong);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 80px -30px rgba(255, 0, 0, 0.25);
+}
+
+/* Ambient light behind the glass: a soft red glow and a white haze */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60vw 50vh at 85% -10%, rgba(255, 0, 0, 0.16), transparent 70%),
+    radial-gradient(50vw 50vh at -10% 110%, rgba(255, 255, 255, 0.06), transparent 70%),
+    var(--obsidian);
+}
+
+/* Primary button: pure white, red on hover */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #1e1e1e;
+  font-weight: 600;
+  padding: 0.95rem 1.6rem;
+  font-size: 0.9rem;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+.btn-primary:hover { background: var(--red); color: #fff; transform: translateY(-1px); }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: #fff;
+  padding: 0.95rem 1.6rem;
+  font-size: 0.9rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.25s, background 0.25s;
+}
+.btn-ghost:hover { border-color: #fff; background: var(--glass-strong); }
+
+}
+
+/* Page enter transition (app/portfolio/template.tsx) */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.page-enter { animation: page-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 /* ---------- Signature: system-status pulse line ---------- */
 .pulse-wrap {
@@ -154,19 +250,19 @@ h1, h2, h3, h4, h5, h6 {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: var(--silver);
-  box-shadow: 0 0 0 0 rgba(199, 203, 209, 0.5);
+  background: var(--red);
+  box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.5);
   animation: dot-pulse 2s ease-out infinite;
 }
 @keyframes dot-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(199, 203, 209, 0.45); }
-  70%  { box-shadow: 0 0 0 7px rgba(199, 203, 209, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(199, 203, 209, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.45); }
+  70%  { box-shadow: 0 0 0 8px rgba(255, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
 }
 
 /* Reveal-on-scroll baseline (JS toggles .is-visible) */
 @keyframes reveal-rise {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
 @supports (animation-timeline: view()) {
@@ -175,7 +271,7 @@ h1, h2, h3, h4, h5, h6 {
       /* forwards only: before entering the viewport the element keeps its normal (visible) style */
       animation: reveal-rise linear forwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry 45%;
     }
   }
 }
@@ -187,11 +283,11 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-thumb:hover { background: var(--mist); }
 
 /* Selection */
-::selection { background: var(--platinum); color: var(--obsidian); }
+::selection { background: var(--red); color: #fff; }
 
 /* Focus — silver outline, always visible for keyboard */
 :focus-visible {
-  outline: 2px solid var(--silver);
+  outline: 2px solid var(--red);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -206,7 +302,7 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.75rem;
 }
 .prose-obsidian p { margin-bottom: 1rem; }
-.prose-obsidian a { color: var(--silver); text-decoration: underline; }
+.prose-obsidian a { color: #fff; text-decoration: underline; text-decoration-color: var(--red); }
 
 /* ---------- Reduced motion: disable all non-essential animation ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -218,3 +314,12 @@ h1, h2, h3, h4, h5, h6 {
   }
   .pulse-trace { stroke-dashoffset: 0; }
 }
+
+/* ---------- Marquee ---------- */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Slow float for hero imagery */
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.float-y { animation: float-y 7s ease-in-out infinite; }

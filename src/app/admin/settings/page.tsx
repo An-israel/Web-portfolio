@@ -22,6 +22,7 @@ const TEXT_KEYS = [
   'linkedin_url',
   'resume_url',
   'profile_image_url',
+  'logo_url',
   'about_headline',
   'about_intro',
   'about_story',
@@ -58,7 +59,7 @@ export default function SettingsAdmin() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState<'' | 'profile' | 'resume'>('');
+  const [uploading, setUploading] = useState<'' | 'profile' | 'resume' | 'logo'>('');
 
   useEffect(() => {
     createClient()
@@ -108,12 +109,13 @@ export default function SettingsAdmin() {
   }
 
   // Uploads save straight away — no need to press Save afterwards.
-  async function upload(kind: 'profile' | 'resume', original: File) {
+  async function upload(kind: 'profile' | 'resume' | 'logo', original: File) {
     setError('');
     setUploading(kind);
     const supabase = createClient();
     const file = kind === 'profile' ? await compressImage(original, 1200) : original;
     const ext = kind === 'resume' ? 'pdf' : file.name.split('.').pop();
+    // Logos keep their format (SVG/PNG with transparency).
     const path = `${kind}-${Date.now()}.${ext}`;
     const { error: e } = await supabase.storage.from('site-assets').upload(path, file, { upsert: true });
     if (e) {
@@ -121,12 +123,12 @@ export default function SettingsAdmin() {
       return setError(e.message);
     }
     const { data } = supabase.storage.from('site-assets').getPublicUrl(path);
-    const key: TextKey = kind === 'profile' ? 'profile_image_url' : 'resume_url';
+    const key: TextKey = kind === 'profile' ? 'profile_image_url' : kind === 'logo' ? 'logo_url' : 'resume_url';
     const res = await supabase.from('site_settings').upsert({ key, value: data.publicUrl } as never, { onConflict: 'key' });
     setUploading('');
     if (checkSave(res)) {
       set(key, data.publicUrl);
-      notify(kind === 'profile' ? 'Profile photo updated.' : 'Résumé updated.', 'success');
+      notify(kind === 'profile' ? 'Profile photo updated.' : kind === 'logo' ? 'Logo updated.' : 'Résumé updated.', 'success');
     }
   }
 
@@ -160,6 +162,36 @@ export default function SettingsAdmin() {
               className="text-sm text-[var(--mist)]"
             />
           </div>
+        </div>
+
+        {/* Logo */}
+        <div>
+          <MonoLabel className="text-[var(--mist)] block mb-2">LOGO (SHOWN IN THE MENU — SAVES ON UPLOAD)</MonoLabel>
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="h-14 min-w-40 px-4 rounded-md border border-[var(--steel)] bg-[var(--obsidian)] flex items-center justify-center">
+              {uploading === 'logo' ? (
+                <Loader2 className="w-5 h-5 animate-spin text-[var(--mist)]" />
+              ) : s.logo_url ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={s.logo_url} alt="Logo" className="max-h-9 w-auto" />
+              ) : (
+                <span className="mono-label text-[var(--platinum)]">ANIEKAN ISRAEL<span className="text-[var(--red)]">.</span></span>
+              )}
+            </div>
+            <input
+              type="file"
+              accept="image/png,image/svg+xml,image/webp"
+              disabled={!!uploading}
+              onChange={(e) => e.target.files?.[0] && upload('logo', e.target.files[0])}
+              className="text-sm text-[var(--mist)]"
+            />
+            {s.logo_url && (
+              <button onClick={() => set('logo_url', '')} className="mono-label text-[var(--mist)] hover:text-[var(--danger)]">
+                Use text wordmark (then Save)
+              </button>
+            )}
+          </div>
+          <p className="mt-1 text-xs text-[var(--mist)]">Use a white or red logo on a transparent background (SVG or PNG).</p>
         </div>
 
         {/* Home */}
