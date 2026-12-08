@@ -67,3 +67,15 @@ export const enrolApiSchema = z.object({
   email: z.string().trim().email('Enter a valid email').max(200).optional().or(z.literal('')),
   website: z.string().max(0).optional(), // honeypot — must be empty
 });
+
+// ---------- Contact form (public → /api/contact) ----------
+export const contactApiSchema = z.object({
+  name: z.string().trim().min(2, 'Tell me your name').max(120),
+  email: z.string().trim().email('Enter a valid email').max(200),
+  phone: z.string().trim().max(40).optional().or(z.literal('')),
+  topic: z.string().trim().max(60).optional().or(z.literal('')),
+  message: z.string().trim().min(10, 'Tell me a little more (10+ characters)').max(5000),
+  website: z.string().max(0).optional(), // honeypot — must be empty
+  elapsed_ms: z.number().optional(),
+});
+export type ContactApiData = z.infer<typeof contactApiSchema>;

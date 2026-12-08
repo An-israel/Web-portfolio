@@ -145,7 +145,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <p className="font-display text-[clamp(2.5rem,7vw,6rem)] font-bold leading-none tracking-[-0.04em] text-white group-hover:text-[var(--red)] transition-colors">
                   {next.title}
                 </p>
-                <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-[#1e1e1e] transition-all duration-500 group-hover:bg-[var(--red)] group-hover:text-white group-hover:rotate-45">
+                <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-[#000] transition-all duration-500 group-hover:bg-[var(--red)] group-hover:text-white group-hover:rotate-45">
                   <ArrowUpRight className="w-7 h-7" />
                 </span>
               </div>

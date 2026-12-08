@@ -57,6 +57,26 @@ export const SITE_SETTINGS: SiteSettings = {
     "2024 | First full products — shipped through the blackouts.\n" +
     "2025 | SkryveAI, NexxosHQ, SceneForge.\n" +
     "2026 | Building websites, brands and products for clients worldwide.",
+  me_tagline: 'Designer • Mindset Coach • Speaker',
+  me_intro:
+    'I help ambitious young people transform their mindset, build profitable skills, and create lives of purpose and impact.',
+  me_pillars:
+    'Mindset Coaching | Strategic 1:1 coaching to break mental barriers, build confidence and take massive action toward your goals.\n' +
+    'Design & Build | Brand identities, websites and web apps that tell your story and win you customers.\n' +
+    'Speaking | Talks and workshops on mindset, personal development and building profitable skills.\n' +
+    'Brand Strategy | Position your personal brand, clarify your message and build an audience that converts.',
+  me_values:
+    'Massive Action | Dreams without action are just wishes. I believe in relentless execution.\n' +
+    'Authenticity | Being real beats being perfect. I show up as my true self.\n' +
+    'Excellence | Good enough is never enough. I pursue mastery in everything.',
+  me_stats: '20+ | Speaking events\n1000+ | Lives impacted\n6+ | Products shipped\n5+ | Years experience',
+  me_quote: 'Massive thoughts. Massive action.',
+  me_location: 'Nigeria · Worldwide',
+  me_hero_photo: '/photos/aniekan-red-shirt.webp',
+  me_about_photo: '/photos/aniekan-glasses-desk.webp',
+  instagram_url: null,
+  tiktok_url: null,
+  youtube_url: null
 };
 
 export const PROJECTS: WorkProject[] = [
@@ -321,6 +341,15 @@ const REQUIRED_TEXT: (keyof SiteSettings)[] = [
   "about_principles",
   "about_toolbox",
   "about_timeline",
+  "me_tagline",
+  "me_intro",
+  "me_pillars",
+  "me_values",
+  "me_stats",
+  "me_quote",
+  "me_location",
+  "me_hero_photo",
+  "me_about_photo",
 ];
 
 /** Merge stored settings over the defaults, field by field. Blank required text falls back too. */
@@ -379,3 +408,6 @@ export function parseToolbox(
     })
     .filter((g) => g.group);
 }
+
+/** `Number | label` per line → stats; same shape as parsePipeLines. */
+export const parseStats = parsePipeLines;

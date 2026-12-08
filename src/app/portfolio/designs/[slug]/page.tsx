@@ -80,7 +80,7 @@ export default async function DesignDetail({ params }: PageProps) {
         <div className="mt-14 space-y-6 sm:space-y-8">
           {images.map((src, i) => (
             <Reveal key={src}>
-              <div className="overflow-hidden rounded-[28px] sm:rounded-[36px] border border-[var(--glass-border)] bg-[#141414]">
+              <div className="overflow-hidden rounded-[28px] sm:rounded-[36px] border border-[var(--glass-border)] bg-[#0a0a0a]">
                 <Image
                   src={src}
                   alt={`${design.title} — ${i + 1}`}

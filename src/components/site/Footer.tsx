@@ -2,25 +2,28 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { MonoLabel } from './MonoLabel';
 import { Brand } from './Nav';
+import { PORTFOLIO_NAV, type NavLink } from '@/lib/nav';
 import { fetchSiteSettings } from '@/lib/data/queries';
 import { p } from '@/lib/links';
 
-const NAV_LINKS = [
-  { href: p('/work'), label: 'Work' },
-  { href: p('/designs'), label: 'Designs' },
-  { href: p('/services'), label: 'Services' },
-  { href: p('/courses'), label: 'Courses' },
-  { href: p('/about'), label: 'About' },
-  { href: p('/hire'), label: 'Start a project' },
-];
-
-export async function Footer() {
+export async function Footer({
+  links = [...PORTFOLIO_NAV, { href: p('/hire'), label: 'Start a project' }],
+  cta = { href: p('/hire'), label: 'Start a project' },
+  blurb = 'Brand design, websites and web apps — designed and built end to end.',
+}: {
+  links?: NavLink[];
+  cta?: NavLink;
+  blurb?: string;
+} = {}) {
   const settings = await fetchSiteSettings();
 
   const socials = [
     { label: 'GitHub', href: settings.github_url },
     { label: 'X', href: settings.x_url },
     { label: 'LinkedIn', href: settings.linkedin_url },
+    { label: 'Instagram', href: settings.instagram_url },
+    { label: 'TikTok', href: settings.tiktok_url },
+    { label: 'YouTube', href: settings.youtube_url },
   ].filter((s): s is { label: string; href: string } => Boolean(s.href));
 
   return (
@@ -35,8 +38,8 @@ export async function Footer() {
             people <span className="text-[var(--red)]">remember.</span>
           </h2>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-            <Link href={p('/hire')} className="btn-primary">
-              Start a project <ArrowUpRight className="w-4 h-4" />
+            <Link href={cta.href} className="btn-primary">
+              {cta.label} <ArrowUpRight className="w-4 h-4" />
             </Link>
             <a href={`mailto:${settings.email}`} className="btn-ghost">
               {settings.email}
@@ -49,7 +52,7 @@ export async function Footer() {
             <div className="col-span-2 md:col-span-1">
               <Brand logoUrl={settings.logo_url} />
               <p className="mt-4 text-sm text-[var(--mist)] max-w-xs">
-                Brand design, websites and web apps — designed and built end to end.
+                {blurb}
               </p>
             </div>
             <div>
@@ -57,7 +60,7 @@ export async function Footer() {
                 Navigate
               </MonoLabel>
               <ul className="space-y-2.5">
-                {NAV_LINKS.map((link) => (
+                {links.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className="text-sm text-white/75 hover:text-white transition-colors">
                       {link.label}

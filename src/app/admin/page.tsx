@@ -10,7 +10,7 @@ async function getData() {
     monthStart.setHours(0, 0, 0, 0);
     const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString();
 
-    const [newInq, monthInq, views7, publishedProjects, latest, newBriefs, pendingEnrol] = await Promise.all([
+    const [newInq, monthInq, views7, publishedProjects, latest, newBriefs, pendingEnrol, unreadMsgs] = await Promise.all([
       supabase.from('inquiries').select('*', { count: 'exact', head: true }).eq('status', 'new'),
       supabase
         .from('inquiries')
@@ -21,6 +21,7 @@ async function getData() {
       supabase.from('inquiries').select('*').order('created_at', { ascending: false }).limit(5),
       supabase.from('client_briefs').select('*', { count: 'exact', head: true }).eq('status', 'submitted'),
       supabase.from('enrolments').select('*', { count: 'exact', head: true }).eq('status', 'pending'),
+      supabase.from('contact_messages').select('*', { count: 'exact', head: true }).eq('is_read', false),
     ]);
 
     return {
@@ -30,6 +31,7 @@ async function getData() {
       publishedProjects: publishedProjects.count || 0,
       newBriefs: newBriefs.count || 0,
       pendingEnrol: pendingEnrol.count || 0,
+      unreadMsgs: unreadMsgs.count || 0,
       latest: (latest.data || []) as Array<{
         id: string;
         full_name: string;
@@ -47,6 +49,7 @@ async function getData() {
       publishedProjects: 0,
       newBriefs: 0,
       pendingEnrol: 0,
+      unreadMsgs: 0,
       latest: [],
     };
   }
@@ -55,10 +58,10 @@ async function getData() {
 export default async function AdminOverview() {
   const d = await getData();
   const stats = [
+    { label: 'UNREAD MESSAGES', value: d.unreadMsgs, href: '/admin/messages', hot: d.unreadMsgs > 0 },
     { label: 'NEW INQUIRIES', value: d.newInquiries, href: '/admin/inquiries', hot: d.newInquiries > 0 },
     { label: 'NEW CLIENT BRIEFS', value: d.newBriefs, href: '/admin/briefs', hot: d.newBriefs > 0 },
     { label: 'ENROLMENTS AWAITING PAYMENT', value: d.pendingEnrol, href: '/admin/enrolments', hot: d.pendingEnrol > 0 },
-    { label: 'INQUIRIES THIS MONTH', value: d.monthInquiries, href: '/admin/inquiries' },
     { label: 'PAGE VIEWS (7D)', value: d.views7, href: '/admin/analytics' },
     { label: 'PUBLISHED PROJECTS', value: d.publishedProjects, href: '/admin/projects' },
   ];

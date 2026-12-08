@@ -398,7 +398,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
               <button
                 onClick={submit}
                 disabled={submitting}
-                className="w-full rounded-full bg-white text-[#1e1e1e] hover:bg-[var(--red)] hover:text-white px-6 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
+                className="w-full rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-white px-6 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
               >
                 {submitting ? 'Sending…' : 'Send inquiry'}
               </button>

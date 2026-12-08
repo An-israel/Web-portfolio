@@ -582,7 +582,7 @@ function BriefFormInner({
               <button
                 onClick={submit}
                 disabled={submitting}
-                className="flex-1 sm:flex-none rounded-full bg-white text-[#1e1e1e] hover:bg-[var(--red)] hover:text-white px-8 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
+                className="flex-1 sm:flex-none rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-white px-8 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
               >
                 {submitting ? 'Sending…' : 'Send my brief'}
               </button>

@@ -10,6 +10,22 @@ import { mergeSettings } from '@/lib/data/site';
 import type { SiteStats } from '@/types';
 
 const URL_RE = /^https?:\/\/.+/;
+
+type UploadKind = 'profile' | 'resume' | 'logo' | 'hero' | 'aboutme';
+const UPLOAD_KEY = {
+  profile: 'profile_image_url',
+  resume: 'resume_url',
+  logo: 'logo_url',
+  hero: 'me_hero_photo',
+  aboutme: 'me_about_photo',
+} as const;
+const UPLOAD_DONE: Record<UploadKind, string> = {
+  profile: 'Profile photo updated.',
+  resume: 'Résumé updated.',
+  logo: 'Logo updated.',
+  hero: 'Home photo updated.',
+  aboutme: 'About photo updated.',
+};
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Text settings saved by this page (stats + budgets are handled separately).
@@ -34,12 +50,25 @@ const TEXT_KEYS = [
   'payment_account',
   'payment_name',
   'whatsapp_number',
+  'me_tagline',
+  'me_intro',
+  'me_pillars',
+  'me_values',
+  'me_stats',
+  'me_quote',
+  'me_location',
+  'me_hero_photo',
+  'me_about_photo',
+  'instagram_url',
+  'tiktok_url',
+  'youtube_url',
 ] as const;
 type TextKey = (typeof TEXT_KEYS)[number];
 
 const REQUIRED: [TextKey, string][] = [
   ['hero_headline', 'Hero headline'],
   ['email', 'Contact email'],
+  ['me_tagline', 'Tagline (anyisrael.com)'],
   ['payment_bank', 'Bank'],
   ['payment_account', 'Account number'],
   ['payment_name', 'Account name'],
@@ -59,7 +88,7 @@ export default function SettingsAdmin() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState<'' | 'profile' | 'resume' | 'logo'>('');
+  const [uploading, setUploading] = useState<UploadKind | ''>('');
 
   useEffect(() => {
     createClient()
@@ -86,7 +115,7 @@ export default function SettingsAdmin() {
       if (!s[k]?.trim()) return setError(`${label} can’t be empty — it’s shown on the site.`);
     }
     if (!EMAIL_RE.test(s.email.trim())) return setError('Contact email must be a valid email address.');
-    for (const k of ['github_url', 'x_url', 'linkedin_url', 'resume_url'] as const) {
+    for (const k of ['github_url', 'x_url', 'linkedin_url', 'instagram_url', 'tiktok_url', 'youtube_url', 'resume_url'] as const) {
       if (s[k] && !URL_RE.test(s[k])) return setError(`${k} must be a valid URL starting with https:// (or empty).`);
     }
     const cleanBudgets = budgets.map((b) => b.trim()).filter(Boolean);
@@ -109,11 +138,12 @@ export default function SettingsAdmin() {
   }
 
   // Uploads save straight away — no need to press Save afterwards.
-  async function upload(kind: 'profile' | 'resume' | 'logo', original: File) {
+  async function upload(kind: UploadKind, original: File) {
     setError('');
     setUploading(kind);
     const supabase = createClient();
-    const file = kind === 'profile' ? await compressImage(original, 1200) : original;
+    const photo = kind === 'profile' || kind === 'hero' || kind === 'aboutme';
+    const file = photo ? await compressImage(original, kind === 'profile' ? 1200 : 1800) : original;
     const ext = kind === 'resume' ? 'pdf' : file.name.split('.').pop();
     // Logos keep their format (SVG/PNG with transparency).
     const path = `${kind}-${Date.now()}.${ext}`;
@@ -123,12 +153,12 @@ export default function SettingsAdmin() {
       return setError(e.message);
     }
     const { data } = supabase.storage.from('site-assets').getPublicUrl(path);
-    const key: TextKey = kind === 'profile' ? 'profile_image_url' : kind === 'logo' ? 'logo_url' : 'resume_url';
+    const key: TextKey = UPLOAD_KEY[kind];
     const res = await supabase.from('site_settings').upsert({ key, value: data.publicUrl } as never, { onConflict: 'key' });
     setUploading('');
     if (checkSave(res)) {
       set(key, data.publicUrl);
-      notify(kind === 'profile' ? 'Profile photo updated.' : kind === 'logo' ? 'Logo updated.' : 'Résumé updated.', 'success');
+      notify(UPLOAD_DONE[kind], 'success');
     }
   }
 
@@ -142,7 +172,7 @@ export default function SettingsAdmin() {
       <div className="mt-8 space-y-5">
         {/* Profile photo */}
         <div>
-          <MonoLabel className="text-[var(--mist)] block mb-2">PROFILE PHOTO (SHOWN ON /ABOUT — SAVES ON UPLOAD)</MonoLabel>
+          <MonoLabel className="text-[var(--mist)] block mb-2">PROFILE PHOTO (SHOWN ON THE ABOUT PAGE — SAVES ON UPLOAD)</MonoLabel>
           <div className="flex items-center gap-4">
             <div className="w-20 h-24 rounded-md border border-[var(--steel)] bg-[var(--graphite)] overflow-hidden shrink-0 flex items-center justify-center">
               {uploading === 'profile' ? (
@@ -194,8 +224,45 @@ export default function SettingsAdmin() {
           <p className="mt-1 text-xs text-[var(--mist)]">Use a white or red logo on a transparent background (SVG or PNG).</p>
         </div>
 
+        {/* Personal site */}
+        <Group title="ANYISRAEL.COM — PERSONAL SITE">
+          <div className="grid grid-cols-2 gap-4">
+            <PhotoPick
+              label="Hero photo (saves on upload)"
+              src={s.me_hero_photo}
+              busy={uploading === 'hero'}
+              disabled={!!uploading}
+              onPick={(f) => upload('hero', f)}
+            />
+            <PhotoPick
+              label="“About me” section photo"
+              src={s.me_about_photo}
+              busy={uploading === 'aboutme'}
+              disabled={!!uploading}
+              onPick={(f) => upload('aboutme', f)}
+            />
+          </div>
+          <Field label="Tagline (also the scrolling ribbon) *" v={s.me_tagline} on={(v) => set('me_tagline', v)} />
+          <Field label="Intro under your name" v={s.me_intro} on={(v) => set('me_intro', v)} area />
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Quote on your photo" v={s.me_quote} on={(v) => set('me_quote', v)} />
+            <Field label="Location" v={s.me_location} on={(v) => set('me_location', v)} />
+          </div>
+          <Field
+            label="What I do — one per line: Title | description (4 lines)"
+            v={s.me_pillars}
+            on={(v) => set('me_pillars', v)}
+            area
+            rows={4}
+            mono
+          />
+          <Field label="Stats — one per line: Number | label" v={s.me_stats} on={(v) => set('me_stats', v)} area rows={4} mono />
+          <Field label="Values — one per line: Title | description" v={s.me_values} on={(v) => set('me_values', v)} area rows={3} mono />
+          <p className="text-xs text-[var(--mist)]">Clear a field and save to go back to the default wording.</p>
+        </Group>
+
         {/* Home */}
-        <Group title="HOME PAGE">
+        <Group title="PORTFOLIO HOME PAGE">
           <Field label="Hero headline (last word is highlighted)" v={s.hero_headline} on={(v) => set('hero_headline', v)} />
           <Field label="Hero subline" v={s.hero_subline} on={(v) => set('hero_subline', v)} area />
           <Field label="“The approach” paragraph" v={s.home_approach} on={(v) => set('home_approach', v)} area rows={4} />
@@ -240,6 +307,9 @@ export default function SettingsAdmin() {
           <Field label="GitHub URL" v={s.github_url} on={(v) => set('github_url', v)} />
           <Field label="X (Twitter) URL" v={s.x_url} on={(v) => set('x_url', v)} />
           <Field label="LinkedIn URL" v={s.linkedin_url} on={(v) => set('linkedin_url', v)} />
+          <Field label="Instagram URL" v={s.instagram_url} on={(v) => set('instagram_url', v)} />
+          <Field label="TikTok URL" v={s.tiktok_url} on={(v) => set('tiktok_url', v)} />
+          <Field label="YouTube URL" v={s.youtube_url} on={(v) => set('youtube_url', v)} />
         </Group>
 
         <div>
@@ -297,6 +367,43 @@ export default function SettingsAdmin() {
           {saving ? 'Saving…' : 'Save settings'}
         </button>
       </div>
+    </div>
+  );
+}
+
+function PhotoPick({
+  label,
+  src,
+  busy,
+  disabled,
+  onPick,
+}: {
+  label: string;
+  src: string;
+  busy: boolean;
+  disabled: boolean;
+  onPick: (f: File) => void;
+}) {
+  return (
+    <div>
+      <p className="text-xs text-[var(--mist)] mb-2">{label}</p>
+      <div className="aspect-[4/5] w-full max-w-[160px] rounded-md border border-[var(--steel)] bg-[var(--obsidian)] overflow-hidden flex items-center justify-center">
+        {busy ? (
+          <Loader2 className="w-5 h-5 animate-spin text-[var(--mist)]" />
+        ) : src ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img src={src} alt="" className="w-full h-full object-cover" />
+        ) : (
+          <span className="text-xs text-[var(--mist)]">Default</span>
+        )}
+      </div>
+      <input
+        type="file"
+        accept="image/*"
+        disabled={disabled}
+        onChange={(e) => e.target.files?.[0] && onPick(e.target.files[0])}
+        className="mt-2 w-full text-xs text-[var(--mist)]"
+      />
     </div>
   );
 }

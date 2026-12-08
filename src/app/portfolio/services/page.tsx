@@ -93,7 +93,7 @@ export default function ServicesPage() {
           <p className="mt-4 text-[var(--mist)]">Tell me about your business and I’ll recommend the right mix.</p>
           <Link
             href={p('/hire')}
-            className="mt-8 inline-block rounded-full bg-white text-[#1e1e1e] hover:bg-[var(--red)] hover:text-white px-7 py-3.5 text-sm font-semibold hover:opacity-90"
+            className="mt-8 inline-block rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-white px-7 py-3.5 text-sm font-semibold hover:opacity-90"
           >
             Start your project
           </Link>

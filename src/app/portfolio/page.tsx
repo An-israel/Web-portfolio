@@ -6,6 +6,7 @@ import { MonoLabel } from '@/components/site/MonoLabel';
 import { Reveal } from '@/components/site/Reveal';
 import { Showcase } from '@/components/site/Showcase';
 import { Testimonials } from '@/components/site/Testimonials';
+import { SectionHead } from '@/components/site/SectionHead';
 import { SERVICES } from '@/lib/data/services';
 import { SITE_URL } from '@/lib/site-config';
 import { showcaseImages } from '@/lib/showcase';
@@ -89,11 +90,11 @@ export default async function PortfolioHome() {
                 className="object-cover"
               />
             </div>
-            <div className="glass !bg-[#1e1e1e]/70 float-y absolute -left-4 sm:-left-10 bottom-10 rounded-2xl px-5 py-4">
+            <div className="glass !bg-[#000]/70 float-y absolute -left-4 sm:-left-10 bottom-10 rounded-2xl px-5 py-4">
               <p className="font-display text-3xl font-bold text-white">{settings.stats.products_shipped}</p>
               <p className="text-xs text-[var(--mist)]">products shipped</p>
             </div>
-            <div className="glass !bg-[#1e1e1e]/70 float-y absolute -right-3 sm:-right-8 top-10 rounded-2xl px-5 py-4" style={{ animationDelay: '-3s' }}>
+            <div className="glass !bg-[#000]/70 float-y absolute -right-3 sm:-right-8 top-10 rounded-2xl px-5 py-4" style={{ animationDelay: '-3s' }}>
               <p className="text-sm text-white font-semibold">Design + code</p>
               <p className="text-xs text-[var(--mist)]">one person, end to end</p>
             </div>
@@ -201,23 +202,5 @@ export default async function PortfolioHome() {
         </div>
       </section>
     </>
-  );
-}
-
-function SectionHead({ eyebrow, title, accent, href, cta }: { eyebrow: string; title: string; accent: string; href: string; cta: string }) {
-  return (
-    <Reveal className="mb-12 sm:mb-16 flex flex-wrap items-end justify-between gap-6">
-      <div>
-        <MonoLabel className="text-[var(--mist)]">
-          <span className="text-[var(--red)]">●</span> {eyebrow}
-        </MonoLabel>
-        <h2 className="mt-5 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-0.035em] text-white max-w-[16ch]">
-          {title} <span className="text-[var(--red)]">{accent}</span>
-        </h2>
-      </div>
-      <Link href={href} className="btn-ghost">
-        {cta} <ArrowRight className="w-4 h-4" />
-      </Link>
-    </Reveal>
   );
 }

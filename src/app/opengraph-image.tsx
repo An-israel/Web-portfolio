@@ -6,8 +6,8 @@ export const alt = 'Aniekan Israel — websites, brands and products';
 
 export default function Image() {
   return ogCard({
-    eyebrow: 'Designer & full-stack engineer — Lagos / remote',
-    title: 'Websites and brands that win you customers.',
-    subtitle: 'Brand design, websites, online stores and web apps — designed and built end to end.',
+    eyebrow: 'Designer · Mindset coach · Speaker',
+    title: 'Aniekan Israel.',
+    subtitle: 'Helping ambitious people build skills, brands and lives of impact — and building the websites and products to match.',
   });
 }

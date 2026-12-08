@@ -15,6 +15,11 @@ import {
   Settings,
   BarChart3,
   LogOut,
+  Mail,
+  Mic,
+  Sparkles,
+  BookOpen,
+  BadgeCheck,
   Menu,
   X,
 } from 'lucide-react';
@@ -24,15 +29,25 @@ import { checkSave } from '@/lib/admin-client';
 import { AdminNotices } from '@/components/admin/AdminNotices';
 import type { AvailabilityStatus } from '@/types';
 
-const NAV = [
+type NavItem = { section: string } | { href: string; label: string; icon: typeof Inbox; exact: boolean };
+
+const NAV: NavItem[] = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
+  { href: '/admin/messages', label: 'Messages', icon: Mail, exact: false },
+  { section: 'PORTFOLIO' },
   { href: '/admin/inquiries', label: 'Inquiries', icon: Inbox, exact: false },
   { href: '/admin/briefs', label: 'Client Briefs', icon: ClipboardList, exact: false },
   { href: '/admin/projects', label: 'Projects', icon: FolderOpen, exact: false },
   { href: '/admin/designs', label: 'Designs', icon: ImageIcon, exact: false },
-  { href: '/admin/courses', label: 'Coaching', icon: GraduationCap, exact: false },
+  { href: '/admin/courses', label: 'Courses', icon: GraduationCap, exact: false },
   { href: '/admin/enrolments', label: 'Enrolments', icon: Users, exact: false },
   { href: '/admin/testimonials', label: 'Testimonials', icon: MessageSquareQuote, exact: false },
+  { section: 'ANYISRAEL.COM' },
+  { href: '/admin/coaching-offers', label: 'Mindset coaching', icon: Sparkles, exact: false },
+  { href: '/admin/speaking', label: 'Speaking', icon: Mic, exact: false },
+  { href: '/admin/resources', label: 'Resources', icon: BookOpen, exact: false },
+  { href: '/admin/brands', label: 'Brands', icon: BadgeCheck, exact: false },
+  { section: 'SITE' },
   { href: '/admin/settings', label: 'Settings', icon: Settings, exact: false },
   { href: '/admin/analytics', label: 'Analytics', icon: BarChart3, exact: false },
 ];
@@ -95,8 +110,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             ANIEKAN ISRAEL
           </Link>
         </div>
-        <nav className="flex-1 p-3 space-y-1">
+        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {NAV.map((item) => {
+            if ('section' in item)
+              return (
+                <p key={item.section} className="mono-label text-[var(--mist)]/70 px-3 pt-4 pb-1 first:pt-1">
+                  {item.section}
+                </p>
+              );
             const Icon = item.icon;
             const on = active(item.href, item.exact);
             return (
