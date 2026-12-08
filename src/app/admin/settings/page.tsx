@@ -62,6 +62,9 @@ const TEXT_KEYS = [
   'instagram_url',
   'tiktok_url',
   'youtube_url',
+  'links_bio',
+  'links_newsletter_title',
+  'links_newsletter_text',
 ] as const;
 type TextKey = (typeof TEXT_KEYS)[number];
 
@@ -259,6 +262,16 @@ export default function SettingsAdmin() {
           <Field label="Stats — one per line: Number | label" v={s.me_stats} on={(v) => set('me_stats', v)} area rows={4} mono />
           <Field label="Values — one per line: Title | description" v={s.me_values} on={(v) => set('me_values', v)} area rows={3} mono />
           <p className="text-xs text-[var(--mist)]">Clear a field and save to go back to the default wording.</p>
+        </Group>
+
+        {/* Link in bio */}
+        <Group title="LINK IN BIO (ANYISRAEL.COM/LINKS)">
+          <Field label="Bio under your name" v={s.links_bio} on={(v) => set('links_bio', v)} area rows={2} />
+          <Field label="Newsletter heading" v={s.links_newsletter_title} on={(v) => set('links_newsletter_title', v)} />
+          <Field label="Newsletter text" v={s.links_newsletter_text} on={(v) => set('links_newsletter_text', v)} area rows={2} />
+          <p className="text-xs text-[var(--mist)]">
+            The photo is your profile photo above. Add buttons, banners, products and freebies under Link in bio.
+          </p>
         </Group>
 
         {/* Home */}

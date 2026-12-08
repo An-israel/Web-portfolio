@@ -20,6 +20,8 @@ import {
   Sparkles,
   BookOpen,
   BadgeCheck,
+  Link2,
+  UserPlus,
   Menu,
   X,
 } from 'lucide-react';
@@ -43,6 +45,8 @@ const NAV: NavItem[] = [
   { href: '/admin/enrolments', label: 'Enrolments', icon: Users, exact: false },
   { href: '/admin/testimonials', label: 'Testimonials', icon: MessageSquareQuote, exact: false },
   { section: 'ANYISRAEL.COM' },
+  { href: '/admin/links', label: 'Link in bio', icon: Link2, exact: false },
+  { href: '/admin/subscribers', label: 'Subscribers', icon: UserPlus, exact: false },
   { href: '/admin/coaching-offers', label: 'Mindset coaching', icon: Sparkles, exact: false },
   { href: '/admin/speaking', label: 'Speaking', icon: Mic, exact: false },
   { href: '/admin/resources', label: 'Resources', icon: BookOpen, exact: false },

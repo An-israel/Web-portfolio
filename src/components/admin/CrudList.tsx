@@ -16,7 +16,7 @@ import { MonoLabel } from '@/components/site/MonoLabel';
 export type CrudField =
   | { key: string; label: string; type: 'text' | 'url' | 'date'; required?: boolean; placeholder?: string; half?: boolean }
   | { key: string; label: string; type: 'textarea'; rows?: number; placeholder?: string }
-  | { key: string; label: string; type: 'select'; options: string[]; half?: boolean }
+  | { key: string; label: string; type: 'select'; options: (string | { value: string; label: string })[]; half?: boolean }
   | { key: string; label: string; type: 'checkbox' }
   | { key: string; label: string; type: 'image'; hint?: string };
 
@@ -37,7 +37,7 @@ export function CrudList({
   summary,
   intro,
 }: {
-  table: 'speaking_events' | 'coaching_offers' | 'resources' | 'trusted_brands';
+  table: 'speaking_events' | 'coaching_offers' | 'resources' | 'trusted_brands' | 'link_items';
   title: string;
   /** Singular, lower-case: "event", "offer"… */
   label: string;
@@ -95,6 +95,7 @@ export function CrudList({
       let v = editing[f.key];
       if (typeof v === 'string') v = v.trim();
       if (f.type === 'checkbox') v = Boolean(v);
+      else if (f.type === 'select' && !v) v = optionValue(f.options[0]); // what the dropdown shows
       else if (v === '' || v === undefined) v = null;
       if ('required' in f && f.required && !v) return setError(`${f.label} is required.`);
       if (f.type === 'url' && v && !URL_RE.test(String(v)))
@@ -234,6 +235,10 @@ export function CrudList({
   );
 }
 
+function optionValue(o: string | { value: string; label: string }) {
+  return typeof o === 'string' ? o : o.value;
+}
+
 function uniquePath(folder: string, name: string) {
   return `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${name.split('.').pop()}`;
 }
@@ -273,9 +278,11 @@ function FieldInput({
       return (
         <>
           {lbl}
-          <select className={input} value={v || f.options[0]} onChange={(e) => onChange(e.target.value)}>
+          <select className={input} value={v || optionValue(f.options[0])} onChange={(e) => onChange(e.target.value)}>
             {f.options.map((o) => (
-              <option key={o}>{o}</option>
+              <option key={optionValue(o)} value={optionValue(o)}>
+                {typeof o === 'string' ? o : o.label}
+              </option>
             ))}
           </select>
         </>

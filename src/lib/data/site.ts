@@ -74,6 +74,9 @@ export const SITE_SETTINGS: SiteSettings = {
   me_location: 'Nigeria · Worldwide',
   me_hero_photo: '/photos/aniekan-red-shirt.webp',
   me_about_photo: '/photos/aniekan-glasses-desk.webp',
+  links_bio: 'Designer • Mindset coach • Speaker. Helping you think bigger and take massive action.',
+  links_newsletter_title: 'Join the Massive Action letter',
+  links_newsletter_text: 'One short email a week on mindset, skills and building things that matter. No spam.',
   instagram_url: null,
   tiktok_url: null,
   youtube_url: null
@@ -350,6 +353,9 @@ const REQUIRED_TEXT: (keyof SiteSettings)[] = [
   "me_location",
   "me_hero_photo",
   "me_about_photo",
+  "links_bio",
+  "links_newsletter_title",
+  "links_newsletter_text",
 ];
 
 /** Merge stored settings over the defaults, field by field. Blank required text falls back too. */
