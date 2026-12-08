@@ -1,15 +1,17 @@
 import Link from 'next/link';
-import { PulseLine } from './PulseLine';
+import { ArrowUpRight } from 'lucide-react';
 import { MonoLabel } from './MonoLabel';
+import { Brand } from './Nav';
 import { fetchSiteSettings } from '@/lib/data/queries';
+import { p } from '@/lib/links';
 
 const NAV_LINKS = [
-  { href: '/services', label: 'Services' },
-  { href: '/work', label: 'Work' },
-  { href: '/designs', label: 'Designs' },
-  { href: '/coaching', label: 'Coaching' },
-  { href: '/about', label: 'About' },
-  { href: '/hire', label: 'Hire Me' },
+  { href: p('/work'), label: 'Work' },
+  { href: p('/designs'), label: 'Designs' },
+  { href: p('/services'), label: 'Services' },
+  { href: p('/courses'), label: 'Courses' },
+  { href: p('/about'), label: 'About' },
+  { href: p('/hire'), label: 'Start a project' },
 ];
 
 export async function Footer() {
@@ -22,80 +24,83 @@ export async function Footer() {
   ].filter((s): s is { label: string; href: string } => Boolean(s.href));
 
   return (
-    <footer className="border-t border-[var(--steel)] bg-[var(--obsidian)] mt-auto">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-8 py-16">
-        {/* signature line, static */}
-        <div className="mb-12 flex items-center gap-4">
-          <PulseLine animated={false} className="flex-1" />
-          <MonoLabel className="shrink-0">SYSTEMS: OPERATIONAL — LAGOS / REMOTE</MonoLabel>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
-          <div>
-            <MonoLabel as="p" className="mb-4 text-[var(--mist)]">
-              Navigate
-            </MonoLabel>
-            <ul className="space-y-3">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-[var(--mist)] hover:text-[var(--platinum)] transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <MonoLabel as="p" className="mb-4 text-[var(--mist)]">
-              Contact
-            </MonoLabel>
-            <a
-              href={`mailto:${settings.email}`}
-              className="text-sm text-[var(--mist)] hover:text-[var(--platinum)] transition-colors break-all"
-            >
+    <footer className="relative mt-auto px-4 sm:px-6 pb-6 pt-32">
+      <div className="mx-auto max-w-[1280px]">
+        {/* Closing statement */}
+        <div className="reveal text-center pb-24">
+          <MonoLabel className="text-[var(--mist)]">HAVE AN IDEA?</MonoLabel>
+          <h2 className="mt-6 font-display text-[clamp(2.75rem,8vw,7.5rem)] font-bold leading-[0.95] tracking-tight text-white">
+            Let&apos;s build something
+            <br />
+            people <span className="text-[var(--red)]">remember.</span>
+          </h2>
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+            <Link href={p('/hire')} className="btn-primary">
+              Start a project <ArrowUpRight className="w-4 h-4" />
+            </Link>
+            <a href={`mailto:${settings.email}`} className="btn-ghost">
               {settings.email}
             </a>
           </div>
+        </div>
 
-          {socials.length > 0 && (
+        <div className="glass rounded-[28px] p-8 sm:p-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+            <div className="col-span-2 md:col-span-1">
+              <Brand logoUrl={settings.logo_url} />
+              <p className="mt-4 text-sm text-[var(--mist)] max-w-xs">
+                Brand design, websites and web apps — designed and built end to end.
+              </p>
+            </div>
             <div>
               <MonoLabel as="p" className="mb-4 text-[var(--mist)]">
-                Elsewhere
+                Navigate
               </MonoLabel>
-              <ul className="space-y-3">
-                {socials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-[var(--mist)] hover:text-[var(--platinum)] transition-colors"
-                    >
-                      {s.label}
-                    </a>
+              <ul className="space-y-2.5">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-sm text-white/75 hover:text-white transition-colors">
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
-          )}
-
-          <div className="col-span-2 md:col-span-1">
-            <MonoLabel as="p" className="mb-4 text-[var(--mist)]">
-              Status
-            </MonoLabel>
-            <div className="flex items-center gap-2">
-              <span className="pulse-dot" aria-hidden="true" />
-              <MonoLabel>{settings.availability_status.toUpperCase()}</MonoLabel>
+            <div>
+              <MonoLabel as="p" className="mb-4 text-[var(--mist)]">
+                Contact
+              </MonoLabel>
+              <a href={`mailto:${settings.email}`} className="text-sm text-white/75 hover:text-white transition-colors break-all">
+                {settings.email}
+              </a>
+              {socials.length > 0 && (
+                <ul className="mt-4 space-y-2.5">
+                  {socials.map((s) => (
+                    <li key={s.label}>
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-sm text-white/75 hover:text-white transition-colors">
+                        {s.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div>
+              <MonoLabel as="p" className="mb-4 text-[var(--mist)]">
+                Status
+              </MonoLabel>
+              <div className="flex items-center gap-2">
+                <span className="pulse-dot" aria-hidden="true" />
+                <span className="text-sm text-white">
+                  {settings.availability_status === 'Available' ? 'Taking new projects' : settings.availability_status}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div className="mt-14 pt-6 border-t border-[var(--steel)]">
-          <MonoLabel>© {new Date().getFullYear()} ANIEKAN ISRAEL — BUILT &amp; ENGINEERED BY ME</MonoLabel>
+          <div className="mt-12 pt-6 border-t border-[var(--steel)] flex flex-wrap items-center justify-between gap-3">
+            <MonoLabel className="text-[var(--mist)]">© {new Date().getFullYear()} ANIEKAN ISRAEL</MonoLabel>
+            <MonoLabel className="text-[var(--mist)]">LAGOS · WORLDWIDE</MonoLabel>
+          </div>
         </div>
       </div>
     </footer>

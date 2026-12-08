@@ -83,7 +83,7 @@ export function EnrollButton({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="w-full rounded-md bg-[var(--white)] text-[var(--obsidian)] px-6 py-3.5 text-sm font-semibold hover:opacity-90 transition-opacity"
+        className="w-full rounded-full bg-white text-[#1e1e1e] hover:bg-[var(--red)] hover:text-white px-6 py-3.5 text-sm font-semibold hover:opacity-90 transition-opacity"
       >
         Enrol — {formatNaira(price)}
       </button>
@@ -97,7 +97,7 @@ export function EnrollButton({
           aria-label={`Enrol in ${courseTitle}`}
         >
           <div
-            className="w-full max-w-md rounded-lg border border-[var(--steel)] bg-[var(--graphite)] p-6 sm:p-8 my-auto"
+            className="w-full max-w-md glass rounded-[24px] p-6 sm:p-8 my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -127,7 +127,7 @@ export function EnrollButton({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[var(--white)] text-[var(--obsidian)] px-6 py-3.5 text-sm font-semibold disabled:opacity-60"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#1e1e1e] hover:bg-[var(--red)] hover:text-white px-6 py-3.5 text-sm font-semibold disabled:opacity-60"
                 >
                   {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                   Continue to payment

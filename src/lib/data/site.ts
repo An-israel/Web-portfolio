@@ -30,7 +30,8 @@ export const SITE_SETTINGS: SiteSettings = {
     "₦2.5M+",
     "Not sure yet",
   ],
-  profile_image_url: null,
+  profile_image_url: '/photos/aniekan-red-shirt.webp',
+  logo_url: null,
   about_headline: "A designer and engineer who ships.",
   about_intro:
     "I'm Aniekan Israel — I design and build digital products end to end, from the brand and interface down to the backend that runs them.",

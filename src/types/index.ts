@@ -135,6 +135,8 @@ export interface SiteSettings {
   stats: SiteStats;
   budget_options: string[];
   profile_image_url: string | null;
+  /** Logo image; when empty the nav shows the text wordmark. */
+  logo_url: string | null;
   about_headline: string;
   about_intro: string;
   about_story: string;
