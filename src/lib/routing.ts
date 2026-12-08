@@ -16,6 +16,8 @@ export const isPortfolioHost = (host: string) => /^portfolio\./i.test(host);
 
 // Old addresses (before the split) that now live on the portfolio.
 const LEGACY = /^\/(work|designs|services|hire|brief)(\/|$)/;
+// Pages that belong to the personal site (anyisrael.com).
+const PERSONAL = /^\/(about|coaching|speaking|resources|contact|links)(\/|$)/;
 
 export function decideRoute(host: string, pathname: string): RouteDecision {
   if (pathname.startsWith('/_next') || pathname.startsWith('/api') || /\.[a-z0-9]+$/i.test(pathname)) {
@@ -24,6 +26,9 @@ export function decideRoute(host: string, pathname: string): RouteDecision {
 
   if (isPortfolioHost(host)) {
     if (pathname.startsWith('/admin')) return { kind: 'next' };
+    if (PERSONAL.test(pathname)) {
+      return { kind: 'redirect', to: `https://${host.replace(/^portfolio\./i, '').replace(/:\d+$/, '')}${pathname}`, status: 308 };
+    }
     if (pathname === '/portfolio' || pathname.startsWith('/portfolio/')) {
       return { kind: 'redirect', to: pathname.slice('/portfolio'.length) || '/', status: 308 };
     }
@@ -32,9 +37,7 @@ export function decideRoute(host: string, pathname: string): RouteDecision {
 
   // Main host.
   if (LEGACY.test(pathname)) return { kind: 'redirect', to: p(pathname), status: 308 };
-  if (pathname === '/coaching') return { kind: 'redirect', to: p('/courses'), status: 307 };
-  // Until the personal pages ship (phase 2), the home page and About open the portfolio.
-  if (pathname === '/') return { kind: 'redirect', to: p('/'), status: 307 };
-  if (pathname === '/about') return { kind: 'redirect', to: p('/about'), status: 307 };
+  // The portfolio's About page merged into the personal About.
+  if (pathname === '/portfolio/about') return { kind: 'redirect', to: '/about', status: 308 };
   return { kind: 'next' };
 }

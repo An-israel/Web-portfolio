@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { fetchAllProjects, fetchDesigns } from '@/lib/data/queries';
 import { SITE_URL } from '@/lib/site-config';
-import { p } from '@/lib/links';
+import { m, p } from '@/lib/links';
 
 export const revalidate = 3600;
 
@@ -18,13 +18,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   return [
+    // anyisrael.com
+    page(m('/'), 1, 'weekly'),
+    page(m('/about'), 0.8),
+    page(m('/coaching'), 0.8),
+    page(m('/speaking'), 0.7),
+    page(m('/resources'), 0.7, 'weekly'),
+    page(m('/contact'), 0.7),
+    // portfolio
     page(p('/'), 1, 'weekly'),
     page(p('/services'), 0.9),
     page(p('/hire'), 0.9),
     page(p('/work'), 0.8, 'weekly'),
     page(p('/designs'), 0.8, 'weekly'),
     page(p('/courses'), 0.8),
-    page(p('/about'), 0.7),
     ...projects.map((x) => ({
       ...page(p(`/work/${x.slug}`), 0.6),
       lastModified: x.updated_at ? new Date(x.updated_at) : now,

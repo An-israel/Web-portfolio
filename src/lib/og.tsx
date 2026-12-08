@@ -25,7 +25,7 @@ export function ogCard({
           width: '100%',
           height: '100%',
           display: 'flex',
-          background: '#060607',
+          background: '#000000',
           color: '#edeff2',
           fontFamily: 'sans-serif',
         }}

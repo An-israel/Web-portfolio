@@ -83,7 +83,7 @@ export function EnrollButton({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="w-full rounded-full bg-white text-[#1e1e1e] hover:bg-[var(--red)] hover:text-white px-6 py-3.5 text-sm font-semibold hover:opacity-90 transition-opacity"
+        className="w-full rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-white px-6 py-3.5 text-sm font-semibold hover:opacity-90 transition-opacity"
       >
         Enrol — {formatNaira(price)}
       </button>
@@ -127,7 +127,7 @@ export function EnrollButton({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#1e1e1e] hover:bg-[var(--red)] hover:text-white px-6 py-3.5 text-sm font-semibold disabled:opacity-60"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-white px-6 py-3.5 text-sm font-semibold disabled:opacity-60"
                 >
                   {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                   Continue to payment

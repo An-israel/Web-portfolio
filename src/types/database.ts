@@ -151,6 +151,27 @@ type EnrolmentRow = {
   updated_at: string;
 };
 
+type SpeakingEventRow = {
+  id: string; title: string; event_name: string | null; event_date: string | null; location: string | null;
+  description: string | null; image_url: string | null; registration_url: string | null;
+  published: boolean; sort_order: number; created_at: string; updated_at: string;
+};
+type CoachingOfferRow = {
+  id: string; title: string; description: string | null; offer_type: string; price: string | null;
+  duration: string | null; image_url: string | null; booking_url: string | null;
+  published: boolean; sort_order: number; created_at: string; updated_at: string;
+};
+type ResourceRow = {
+  id: string; title: string; description: string | null; category: string; is_free: boolean; price: string | null;
+  image_url: string | null; file_url: string | null; published: boolean; sort_order: number; created_at: string; updated_at: string;
+};
+type TrustedBrandRow = {
+  id: string; name: string; logo_url: string | null; website_url: string | null; published: boolean; sort_order: number; created_at: string;
+};
+type ContactMessageRow = {
+  id: string; name: string; email: string; phone: string | null; topic: string | null; message: string; is_read: boolean; created_at: string;
+};
+
 type WithDefaults<T, Optional extends keyof T> = Omit<T, Optional> &
   Partial<Pick<T, Optional>>;
 
@@ -306,6 +327,36 @@ export type Database = {
           'id' | 'course_id' | 'amount_naira' | 'email' | 'status' | 'notes' | 'created_at' | 'updated_at'
         >;
         Update: Partial<EnrolmentRow>;
+        Relationships: [];
+      };
+      speaking_events: {
+        Row: SpeakingEventRow;
+        Insert: WithDefaults<SpeakingEventRow, 'id' | 'event_name' | 'event_date' | 'location' | 'description' | 'image_url' | 'registration_url' | 'published' | 'sort_order' | 'created_at' | 'updated_at'>;
+        Update: Partial<SpeakingEventRow>;
+        Relationships: [];
+      };
+      coaching_offers: {
+        Row: CoachingOfferRow;
+        Insert: WithDefaults<CoachingOfferRow, 'id' | 'description' | 'offer_type' | 'price' | 'duration' | 'image_url' | 'booking_url' | 'published' | 'sort_order' | 'created_at' | 'updated_at'>;
+        Update: Partial<CoachingOfferRow>;
+        Relationships: [];
+      };
+      resources: {
+        Row: ResourceRow;
+        Insert: WithDefaults<ResourceRow, 'id' | 'description' | 'category' | 'is_free' | 'price' | 'image_url' | 'file_url' | 'published' | 'sort_order' | 'created_at' | 'updated_at'>;
+        Update: Partial<ResourceRow>;
+        Relationships: [];
+      };
+      trusted_brands: {
+        Row: TrustedBrandRow;
+        Insert: WithDefaults<TrustedBrandRow, 'id' | 'logo_url' | 'website_url' | 'published' | 'sort_order' | 'created_at'>;
+        Update: Partial<TrustedBrandRow>;
+        Relationships: [];
+      };
+      contact_messages: {
+        Row: ContactMessageRow;
+        Insert: WithDefaults<ContactMessageRow, 'id' | 'phone' | 'topic' | 'is_read' | 'created_at'>;
+        Update: Partial<ContactMessageRow>;
         Relationships: [];
       };
     };

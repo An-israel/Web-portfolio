@@ -7,7 +7,17 @@ import {
   getProjectBySlug as seedBySlug,
   mergeSettings,
 } from '@/lib/data/site';
-import type { WorkProject, SiteSettings, Testimonial, Design, Course } from '@/types';
+import type {
+  WorkProject,
+  SiteSettings,
+  Testimonial,
+  Design,
+  Course,
+  SpeakingEvent,
+  CoachingOffer,
+  Resource,
+  TrustedBrand,
+} from '@/types';
 
 // ------------------------------------------------------------
 // Server-side public reads (cookie-free, so pages can be cached).
@@ -142,3 +152,28 @@ export async function fetchDesignBySlug(slug: string): Promise<Design | null> {
     return null;
   }
 }
+
+// ---------- Personal site (anyisrael.com) ----------
+
+async function publishedRows<T>(
+  table: 'speaking_events' | 'coaching_offers' | 'resources' | 'trusted_brands'
+): Promise<T[]> {
+  if (!SUPABASE_CONFIGURED) return [];
+  try {
+    const { data, error } = await createPublicClient()
+      .from(table)
+      .select('*')
+      .eq('published', true)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
+    if (error || !data) return [];
+    return data as unknown as T[];
+  } catch {
+    return [];
+  }
+}
+
+export const fetchSpeakingEvents = () => publishedRows<SpeakingEvent>('speaking_events');
+export const fetchCoachingOffers = () => publishedRows<CoachingOffer>('coaching_offers');
+export const fetchResources = () => publishedRows<Resource>('resources');
+export const fetchTrustedBrands = () => publishedRows<TrustedBrand>('trusted_brands');

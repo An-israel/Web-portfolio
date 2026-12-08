@@ -2,13 +2,13 @@
 
 /* ============================================================
    ANIEKAN ISRAEL — black, pure white, a touch of red
-   #1E1E1E · #FFFFFF · #FF0000 — glass over a dark ground
+   #000000 · #FFFFFF · #FF0000 — glass over pure black
    ============================================================ */
 
 :root {
   /* Surfaces */
-  --obsidian: #1e1e1e;                    /* the black — page background */
-  --graphite: #262626;                    /* raised solid surfaces (admin, inputs) */
+  --obsidian: #000000;                 /* pure black — page background */
+  --graphite: #111111;                 /* raised solid surfaces (admin, inputs) */
   --steel: rgba(255, 255, 255, 0.12);     /* borders, dividers */
 
   /* Text — pure white, with opacity for hierarchy */
@@ -180,7 +180,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 0.5rem;
   border-radius: 999px;
   background: #fff;
-  color: #1e1e1e;
+  color: #000;
   font-weight: 600;
   padding: 0.95rem 1.6rem;
   font-size: 0.9rem;
@@ -323,3 +323,19 @@ html.lenis, html.lenis body { height: auto; }
 /* Slow float for hero imagery */
 @keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .float-y { animation: float-y 7s ease-in-out infinite; }
+
+/* ---------- Showcase chapters: the image unfolds as it enters ---------- */
+@keyframes chapter-unfold {
+  from { clip-path: inset(9% 7% 9% 7% round 40px); }
+  to { clip-path: inset(0 0 0 0 round 40px); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter-media {
+      /* forwards only: before it enters the viewport it keeps its normal (open) shape */
+      animation: chapter-unfold linear forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}

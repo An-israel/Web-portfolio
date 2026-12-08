@@ -6,14 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { p } from '@/lib/links';
-
-const NAV_LINKS = [
-  { href: p('/work'), label: 'Work' },
-  { href: p('/designs'), label: 'Designs' },
-  { href: p('/services'), label: 'Services' },
-  { href: p('/courses'), label: 'Courses' },
-  { href: p('/about'), label: 'About' },
-];
+import { PORTFOLIO_NAV, type NavLink } from '@/lib/nav';
 
 /** Wordmark, or the uploaded logo from Settings. */
 export function Brand({ logoUrl, className }: { logoUrl?: string | null; className?: string }) {
@@ -27,7 +20,17 @@ export function Brand({ logoUrl, className }: { logoUrl?: string | null; classNa
   );
 }
 
-export function Nav({ logoUrl }: { logoUrl?: string | null }) {
+export function Nav({
+  logoUrl,
+  links = PORTFOLIO_NAV,
+  home = p('/'),
+  cta = { href: p('/hire'), label: 'Start a project' },
+}: {
+  logoUrl?: string | null;
+  links?: NavLink[];
+  home?: string;
+  cta?: NavLink;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
@@ -59,15 +62,15 @@ export function Nav({ logoUrl }: { logoUrl?: string | null }) {
         <nav
           className={cn(
             'mx-auto max-w-[1280px] h-16 rounded-full px-5 sm:px-7 flex items-center justify-between transition-all duration-500',
-            scrolled ? 'glass-strong !bg-[#1e1e1e]/80 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]' : 'bg-transparent border border-transparent'
+            scrolled ? 'glass-strong !bg-[#000]/75 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]' : 'bg-transparent border border-transparent'
           )}
         >
-          <Link href={p('/')} aria-label="Home" onClick={() => setMobileOpen(false)}>
+          <Link href={home} aria-label="Home" onClick={() => setMobileOpen(false)}>
             <Brand logoUrl={logoUrl} />
           </Link>
 
           <div className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((link) => (
+            {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -84,8 +87,8 @@ export function Nav({ logoUrl }: { logoUrl?: string | null }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Link href={p('/hire')} className="hidden sm:inline-flex btn-primary !py-2.5 !px-5">
-              Start a project <ArrowUpRight className="w-4 h-4" />
+            <Link href={cta.href} className="hidden sm:inline-flex btn-primary !py-2.5 !px-5">
+              {cta.label} <ArrowUpRight className="w-4 h-4" />
             </Link>
             <button
               className="md:hidden h-10 w-10 rounded-full glass flex items-center justify-center text-white"
@@ -108,7 +111,7 @@ export function Nav({ logoUrl }: { logoUrl?: string | null }) {
       >
         <div className="absolute inset-0 bg-[var(--obsidian)]/90 backdrop-blur-2xl" />
         <div className="relative h-full flex flex-col justify-center px-8 gap-2">
-          {NAV_LINKS.map((link, i) => (
+          {links.map((link, i) => (
             <Link
               key={link.href}
               href={link.href}
@@ -123,8 +126,8 @@ export function Nav({ logoUrl }: { logoUrl?: string | null }) {
               {link.label}
             </Link>
           ))}
-          <Link href={p('/hire')} onClick={() => setMobileOpen(false)} className="btn-primary mt-10 self-start">
-            Start a project <ArrowUpRight className="w-4 h-4" />
+          <Link href={cta.href} onClick={() => setMobileOpen(false)} className="btn-primary mt-10 self-start">
+            {cta.label} <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

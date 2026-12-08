@@ -33,7 +33,7 @@ export function FilteredShowcase({
                 aria-pressed={active === c}
                 className={cn(
                   'rounded-full px-5 py-2.5 text-sm transition-all duration-300',
-                  active === c ? 'bg-white text-[#1e1e1e] font-semibold' : 'glass text-white/75 hover:text-white'
+                  active === c ? 'bg-white text-[#000] font-semibold' : 'glass text-white/75 hover:text-white'
                 )}
               >
                 {c === 'All' ? 'All' : labels[c] ?? c}

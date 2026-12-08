@@ -23,7 +23,7 @@ export function ImageSlider({ images, title, aspect = 'aspect-[16/10]' }: { imag
 
   return (
     <div
-      className={cn('group relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-[var(--glass-border)] bg-[#141414]', aspect)}
+      className={cn('group relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-[var(--glass-border)] bg-[#0a0a0a]', aspect)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => (startX.current = e.touches[0].clientX)}

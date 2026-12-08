@@ -152,6 +152,22 @@ export interface SiteSettings {
   about_toolbox: string;
   /** One per line: `Year | milestone`. */
   about_timeline: string;
+  // ---- Personal site (anyisrael.com) ----
+  me_tagline: string;
+  me_intro: string;
+  /** One per line: `Title | description` — the "What I do" pillars. */
+  me_pillars: string;
+  /** One per line: `Title | description`. */
+  me_values: string;
+  /** One per line: `Number | label`. */
+  me_stats: string;
+  me_quote: string;
+  me_location: string;
+  me_hero_photo: string | null;
+  me_about_photo: string | null;
+  instagram_url: string | null;
+  tiktok_url: string | null;
+  youtube_url: string | null;
 }
 
 export interface Testimonial {
@@ -195,4 +211,66 @@ export interface Enrolment {
   notes: string | null;
   created_at: string;
   updated_at: string;
+}
+
+export interface SpeakingEvent {
+  id: string;
+  title: string;
+  event_name: string | null;
+  event_date: string | null;
+  location: string | null;
+  description: string | null;
+  image_url: string | null;
+  registration_url: string | null;
+  published: boolean;
+  sort_order: number;
+  created_at: string;
+}
+
+export interface CoachingOffer {
+  id: string;
+  title: string;
+  description: string | null;
+  offer_type: string;
+  price: string | null;
+  duration: string | null;
+  image_url: string | null;
+  booking_url: string | null;
+  published: boolean;
+  sort_order: number;
+  created_at: string;
+}
+
+export interface Resource {
+  id: string;
+  title: string;
+  description: string | null;
+  category: string;
+  is_free: boolean;
+  price: string | null;
+  image_url: string | null;
+  file_url: string | null;
+  published: boolean;
+  sort_order: number;
+  created_at: string;
+}
+
+export interface TrustedBrand {
+  id: string;
+  name: string;
+  logo_url: string | null;
+  website_url: string | null;
+  published: boolean;
+  sort_order: number;
+}
+
+export interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  topic: string | null;
+  message: string;
+  is_read: boolean;
+  created_at: string;
 }
