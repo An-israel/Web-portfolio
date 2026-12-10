@@ -171,6 +171,14 @@ type TrustedBrandRow = {
 type ContactMessageRow = {
   id: string; name: string; email: string; phone: string | null; topic: string | null; message: string; is_read: boolean; created_at: string;
 };
+type LinkItemRow = {
+  id: string; kind: 'link' | 'banner' | 'product' | 'freebie'; title: string; description: string | null; url: string | null;
+  image_url: string | null; price: string | null; button_label: string | null; clicks: number; published: boolean;
+  sort_order: number; created_at: string; updated_at: string;
+};
+type SubscriberRow = {
+  id: string; email: string; name: string | null; source: string; freebie_id: string | null; created_at: string;
+};
 
 type WithDefaults<T, Optional extends keyof T> = Omit<T, Optional> &
   Partial<Pick<T, Optional>>;
@@ -359,6 +367,21 @@ export type Database = {
         Update: Partial<ContactMessageRow>;
         Relationships: [];
       };
+      link_items: {
+        Row: LinkItemRow;
+        Insert: WithDefaults<
+          LinkItemRow,
+          'id' | 'kind' | 'description' | 'url' | 'image_url' | 'price' | 'button_label' | 'clicks' | 'published' | 'sort_order' | 'created_at' | 'updated_at'
+        >;
+        Update: Partial<LinkItemRow>;
+        Relationships: [];
+      };
+      subscribers: {
+        Row: SubscriberRow;
+        Insert: WithDefaults<SubscriberRow, 'id' | 'name' | 'source' | 'freebie_id' | 'created_at'>;
+        Update: Partial<SubscriberRow>;
+        Relationships: [];
+      };
     };
     Views: Record<never, never>;
     Functions: {
@@ -369,6 +392,10 @@ export type Database = {
       page_view_stats: {
         Args: { since: string };
         Returns: Json;
+      };
+      bump_link_click: {
+        Args: { item: string };
+        Returns: undefined;
       };
     };
     Enums: Record<never, never>;

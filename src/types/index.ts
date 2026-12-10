@@ -168,6 +168,10 @@ export interface SiteSettings {
   instagram_url: string | null;
   tiktok_url: string | null;
   youtube_url: string | null;
+  // ---- Link in bio (/links) ----
+  links_bio: string;
+  links_newsletter_title: string;
+  links_newsletter_text: string;
 }
 
 export interface Testimonial {
@@ -272,5 +276,27 @@ export interface ContactMessage {
   topic: string | null;
   message: string;
   is_read: boolean;
+  created_at: string;
+}
+
+export type LinkKind = 'link' | 'banner' | 'product' | 'freebie';
+
+/** A link-in-bio entry as the public page sees it (no destination URL, no click count). */
+export interface LinkItem {
+  id: string;
+  kind: LinkKind;
+  title: string;
+  description: string | null;
+  image_url: string | null;
+  price: string | null;
+  button_label: string | null;
+}
+
+export interface Subscriber {
+  id: string;
+  email: string;
+  name: string | null;
+  source: string;
+  freebie_id: string | null;
   created_at: string;
 }

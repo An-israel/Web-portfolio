@@ -79,3 +79,12 @@ export const contactApiSchema = z.object({
   elapsed_ms: z.number().optional(),
 });
 export type ContactApiData = z.infer<typeof contactApiSchema>;
+
+export const subscribeApiSchema = z.object({
+  email: z.string().trim().toLowerCase().email('Enter a valid email').max(200),
+  name: z.string().trim().max(120).optional().or(z.literal('')),
+  freebie_id: z.string().uuid().optional(),
+  website: z.string().max(0).optional(), // honeypot — must be empty
+  elapsed_ms: z.number().optional(),
+});
+export type SubscribeApiData = z.infer<typeof subscribeApiSchema>;

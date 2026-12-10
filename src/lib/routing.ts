@@ -17,7 +17,7 @@ export const isPortfolioHost = (host: string) => /^portfolio\./i.test(host);
 // Old addresses (before the split) that now live on the portfolio.
 const LEGACY = /^\/(work|designs|services|hire|brief)(\/|$)/;
 // Pages that belong to the personal site (anyisrael.com).
-const PERSONAL = /^\/(about|coaching|speaking|resources|contact|links)(\/|$)/;
+const PERSONAL = /^\/(about|coaching|speaking|resources|contact|links|go)(\/|$)/;
 
 export function decideRoute(host: string, pathname: string): RouteDecision {
   if (pathname.startsWith('/_next') || pathname.startsWith('/api') || /\.[a-z0-9]+$/i.test(pathname)) {

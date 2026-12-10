@@ -17,6 +17,7 @@ import type {
   CoachingOffer,
   Resource,
   TrustedBrand,
+  LinkItem,
 } from '@/types';
 
 // ------------------------------------------------------------
@@ -177,3 +178,33 @@ export const fetchSpeakingEvents = () => publishedRows<SpeakingEvent>('speaking_
 export const fetchCoachingOffers = () => publishedRows<CoachingOffer>('coaching_offers');
 export const fetchResources = () => publishedRows<Resource>('resources');
 export const fetchTrustedBrands = () => publishedRows<TrustedBrand>('trusted_brands');
+
+// ---------- Link in bio ----------
+
+/** Public columns only — destination URLs stay on the server (see /go/[id] and /api/subscribe). */
+export const LINK_PUBLIC_COLUMNS = 'id, kind, title, description, image_url, price, button_label';
+
+export async function fetchLinkItems(): Promise<LinkItem[]> {
+  if (!SUPABASE_CONFIGURED) return [];
+  try {
+    const { data, error } = await createPublicClient()
+      .from('link_items')
+      .select(LINK_PUBLIC_COLUMNS)
+      .eq('published', true)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
+    if (error || !data) return [];
+    // Copy only the public fields, so a destination URL can never reach the browser.
+    return (data as unknown as LinkItem[]).map((r) => ({
+      id: r.id,
+      kind: r.kind,
+      title: r.title,
+      description: r.description,
+      image_url: r.image_url,
+      price: r.price,
+      button_label: r.button_label,
+    }));
+  } catch {
+    return [];
+  }
+}

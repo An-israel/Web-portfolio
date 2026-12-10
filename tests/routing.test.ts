@@ -13,6 +13,9 @@ test('portfolio subdomain serves /portfolio pages at clean paths', () => {
   assert.deepEqual(decideRoute(sub, '/api/inquiry'), { kind: 'next' });
   assert.deepEqual(decideRoute(sub, '/about'), { kind: 'redirect', to: 'https://anyisrael.com/about', status: 308 });
   assert.deepEqual(decideRoute(sub, '/links'), { kind: 'redirect', to: 'https://anyisrael.com/links', status: 308 });
+  const id = '00000000-0000-4000-8000-000000000001';
+  assert.deepEqual(decideRoute(sub, `/go/${id}`), { kind: 'redirect', to: `https://anyisrael.com/go/${id}`, status: 308 });
+  assert.deepEqual(decideRoute(sub, '/golf'), { kind: 'rewrite', path: '/portfolio/golf' }, 'only the exact /go segment');
 });
 
 test('old links on the main host still reach the portfolio', () => {
@@ -29,4 +32,6 @@ test('main host passes through its own pages and files', () => {
   assert.deepEqual(decideRoute(main, '/covers/x.png'), { kind: 'next' });
   assert.deepEqual(decideRoute(main, '/'), { kind: 'next' }, 'the personal home page');
   assert.deepEqual(decideRoute(main, '/coaching'), { kind: 'next' });
+  assert.deepEqual(decideRoute(main, '/links'), { kind: 'next' });
+  assert.deepEqual(decideRoute(main, '/go/abc'), { kind: 'next' });
 });
