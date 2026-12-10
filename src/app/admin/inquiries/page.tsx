@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import { cn } from '@/lib/utils';
 import type { HireInquiry, InquiryStatus } from '@/types';
+import { adm } from '@/lib/links';
 
 const STATUSES: (InquiryStatus | 'all')[] = [
   'all',
@@ -113,7 +114,7 @@ export default function InquiriesPage() {
               filtered.map((r) => (
                 <tr key={r.id} className="border-b border-[var(--steel)] hover:bg-[var(--steel)]/30">
                   <td className="px-4 py-3">
-                    <Link href={`/admin/inquiries/${r.id}`} className="flex items-center gap-2">
+                    <Link href={adm(`/inquiries/${r.id}`)} className="flex items-center gap-2">
                       {r.status === 'new' && (
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--silver)]" />
                       )}

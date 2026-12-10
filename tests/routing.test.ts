@@ -35,3 +35,32 @@ test('main host passes through its own pages and files', () => {
   assert.deepEqual(decideRoute(main, '/links'), { kind: 'next' });
   assert.deepEqual(decideRoute(main, '/go/abc'), { kind: 'next' });
 });
+
+const admin = 'admin.anyisrael.com';
+const ADMIN = 'https://admin.anyisrael.com';
+
+test('admin subdomain serves the admin at clean paths', () => {
+  assert.deepEqual(decideRoute(admin, '/', ADMIN), { kind: 'rewrite', path: '/admin' });
+  assert.deepEqual(decideRoute(admin, '/projects', ADMIN), { kind: 'rewrite', path: '/admin/projects' });
+  assert.deepEqual(decideRoute(admin, '/login', ADMIN), { kind: 'rewrite', path: '/admin/login' });
+  assert.deepEqual(decideRoute(admin, '/links', ADMIN), { kind: 'rewrite', path: '/admin/links' }, 'the admin page, not the public /links');
+  assert.deepEqual(decideRoute(admin, '/api/revalidate', ADMIN), { kind: 'next' });
+  assert.deepEqual(decideRoute(admin, '/fonts/inter-latin-wght-normal.woff2', ADMIN), { kind: 'next' });
+  assert.deepEqual(decideRoute(admin, '/admin/projects', ADMIN), { kind: 'redirect', to: '/projects', status: 308 });
+  assert.deepEqual(decideRoute(admin, '/admin', ADMIN), { kind: 'redirect', to: '/', status: 308 });
+  assert.deepEqual(decideRoute(admin, '/administrator', ADMIN), { kind: 'rewrite', path: '/admin/administrator' }, 'only the exact /admin segment');
+});
+
+test('before NEXT_PUBLIC_ADMIN_URL is set, nothing changes', () => {
+  assert.deepEqual(decideRoute(admin, '/admin/projects', ''), { kind: 'next' }, 'old-style links still work on the subdomain');
+  assert.deepEqual(decideRoute(admin, '/projects', ''), { kind: 'rewrite', path: '/admin/projects' });
+  assert.deepEqual(decideRoute(main, '/admin/projects', ''), { kind: 'next' });
+  assert.deepEqual(decideRoute(sub, '/admin', ''), { kind: 'next' });
+});
+
+test('once set, /admin on the public sites forwards to the admin subdomain', () => {
+  assert.deepEqual(decideRoute('anyisrael.com', '/admin', ADMIN), { kind: 'redirect', to: ADMIN, status: 308 });
+  assert.deepEqual(decideRoute('anyisrael.com', '/admin/messages', ADMIN), { kind: 'redirect', to: `${ADMIN}/messages`, status: 308 });
+  assert.deepEqual(decideRoute(sub, '/admin/briefs/1', ADMIN), { kind: 'redirect', to: `${ADMIN}/briefs/1`, status: 308 });
+  assert.deepEqual(decideRoute('anyisrael.com', '/about', ADMIN), { kind: 'next' });
+});

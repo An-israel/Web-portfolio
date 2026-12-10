@@ -8,6 +8,7 @@ import { checkSave } from '@/lib/admin-client';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import { formatNaira } from '@/lib/format';
 import type { Course } from '@/types';
+import { adm } from '@/lib/links';
 
 export default function CoursesAdmin() {
   const [rows, setRows] = useState<Course[]>([]);
@@ -64,7 +65,7 @@ export default function CoursesAdmin() {
           <MonoLabel className="text-[var(--mist)]">{rows.length} COURSES</MonoLabel>
         </div>
         <Link
-          href="/admin/courses/new"
+          href={adm('/courses/new')}
           className="inline-flex items-center gap-2 rounded-md bg-[var(--white)] text-[var(--obsidian)] px-4 py-2.5 text-sm font-semibold"
         >
           <Plus className="w-4 h-4" /> New course
@@ -130,7 +131,7 @@ export default function CoursesAdmin() {
                   Published
                 </label>
                 <Link
-                  href={`/admin/courses/${r.id}`}
+                  href={adm(`/courses/${r.id}`)}
                   className="mono-label text-[var(--silver)] hover:text-[var(--white)]"
                 >
                   Edit

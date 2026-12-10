@@ -447,7 +447,8 @@ export function formatUsd(n: number): string {
 
 /** Public link to a brief — call in the browser (uses the current origin). */
 export function briefLink(token: string): string {
-  return absolutePortfolioUrl(`/brief/${token}`, window.location.origin);
+  // Briefs are public pages — never hand out an admin.… address.
+  return absolutePortfolioUrl(`/brief/${token}`, window.location.origin.replace(/\/\/admin\./i, '//'));
 }
 
 export function briefInviteText(name: string, link: string): string {

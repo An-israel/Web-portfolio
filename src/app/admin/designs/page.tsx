@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { checkSave } from '@/lib/admin-client';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import type { Design } from '@/types';
+import { adm } from '@/lib/links';
 
 export default function DesignsAdmin() {
   const [rows, setRows] = useState<Design[]>([]);
@@ -65,7 +66,7 @@ export default function DesignsAdmin() {
           <MonoLabel className="text-[var(--mist)]">{rows.length} TOTAL</MonoLabel>
         </div>
         <Link
-          href="/admin/designs/new"
+          href={adm('/designs/new')}
           className="inline-flex items-center gap-2 rounded-md bg-[var(--white)] text-[var(--obsidian)] px-4 py-2.5 text-sm font-semibold"
         >
           <Plus className="w-4 h-4" /> New design
@@ -79,7 +80,7 @@ export default function DesignsAdmin() {
             Add your first piece — upload the image, set its size, and tell its story.
           </p>
           <Link
-            href="/admin/designs/new"
+            href={adm('/designs/new')}
             className="mt-6 inline-flex items-center gap-2 rounded-md bg-[var(--white)] text-[var(--obsidian)] px-4 py-2.5 text-sm font-semibold"
           >
             <Plus className="w-4 h-4" /> New design
@@ -146,7 +147,7 @@ export default function DesignsAdmin() {
                     Published
                   </label>
                   <Link
-                    href={`/admin/designs/${r.id}`}
+                    href={adm(`/designs/${r.id}`)}
                     className="ml-auto mono-label text-[var(--silver)] hover:text-[var(--white)]"
                   >
                     Edit

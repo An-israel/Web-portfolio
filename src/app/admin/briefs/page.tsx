@@ -19,6 +19,7 @@ import {
   type BriefStatus,
 } from '@/lib/brief';
 import type { ClientBrief } from '@/types';
+import { adm } from '@/lib/links';
 
 const STATUS_COLOR: Record<BriefStatus, string> = {
   sent: 'text-[var(--mist)]',
@@ -98,7 +99,7 @@ export default function BriefsAdmin() {
           </MonoLabel>
         </div>
         <Link
-          href="/admin/briefs/pricing"
+          href={adm('/briefs/pricing')}
           className="inline-flex items-center gap-2 rounded-md border border-[var(--steel)] hover:border-[var(--silver)] px-4 py-2.5 text-sm text-[var(--platinum)]"
         >
           <Tags className="w-4 h-4" /> Pricing
@@ -193,11 +194,11 @@ export default function BriefsAdmin() {
                 return (
                   <tr
                     key={r.id}
-                    onClick={() => router.push(`/admin/briefs/${r.id}`)}
+                    onClick={() => router.push(adm(`/briefs/${r.id}`))}
                     className="cursor-pointer hover:bg-[var(--graphite)]/60"
                   >
                     <td className="px-4 py-3">
-                      <Link href={`/admin/briefs/${r.id}`} className="text-[var(--platinum)] hover:underline">
+                      <Link href={adm(`/briefs/${r.id}`)} className="text-[var(--platinum)] hover:underline">
                         {r.client_name}
                       </Link>
                     </td>
@@ -223,7 +224,7 @@ export default function BriefsAdmin() {
                     <td className="px-4 py-3 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                       {r.answers ? (
                         <Link
-                          href={`/admin/briefs/${r.id}`}
+                          href={adm(`/briefs/${r.id}`)}
                           className="inline-flex items-center rounded-md border border-[var(--silver)] px-3 py-1.5 mono-label text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--obsidian)]"
                         >
                           View brief

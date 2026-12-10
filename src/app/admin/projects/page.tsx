@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { checkSave } from '@/lib/admin-client';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import type { WorkProject } from '@/types';
+import { adm } from '@/lib/links';
 
 export default function ProjectsAdmin() {
   const [rows, setRows] = useState<WorkProject[]>([]);
@@ -43,7 +44,7 @@ export default function ProjectsAdmin() {
           <MonoLabel className="text-[var(--mist)]">{rows.length} TOTAL</MonoLabel>
         </div>
         <Link
-          href="/admin/projects/new"
+          href={adm('/projects/new')}
           className="inline-flex items-center gap-2 rounded-md bg-[var(--white)] text-[var(--obsidian)] px-4 py-2.5 text-sm font-semibold"
         >
           <Plus className="w-4 h-4" /> New project
@@ -90,7 +91,7 @@ export default function ProjectsAdmin() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     <Link
-                      href={`/admin/projects/${r.id}`}
+                      href={adm(`/projects/${r.id}`)}
                       className="mono-label text-[var(--silver)] hover:text-[var(--white)]"
                     >
                       Edit

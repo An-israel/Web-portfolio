@@ -9,6 +9,7 @@ import { checkSave, refreshSite } from '@/lib/admin-client';
 import { compressImage, storagePath } from '@/lib/image-compress';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import type { WorkProject, ProjectCategory, ProjectStatus } from '@/types';
+import { adm } from '@/lib/links';
 
 const CATEGORIES: ProjectCategory[] = ['Client Website', 'AI Product', 'SaaS', 'Platform'];
 const STATUSES: ProjectStatus[] = ['Live', 'In Development', 'Archived'];
@@ -149,7 +150,7 @@ export default function ProjectEditor({ params }: { params: Promise<{ id: string
     setSaving(false);
     if (res.error) return setError(res.error.message);
     refreshSite();
-    router.push('/admin/projects');
+    router.push(adm('/projects'));
     router.refresh();
   }
 
@@ -162,7 +163,7 @@ export default function ProjectEditor({ params }: { params: Promise<{ id: string
       .map((u) => storagePath(u, 'project-media'))
       .filter((x): x is string => !!x);
     if (files.length) await supabase.storage.from('project-media').remove(files);
-    router.push('/admin/projects');
+    router.push(adm('/projects'));
   }
 
   if (loading) return <p className="text-[var(--mist)]">Loading…</p>;
@@ -170,7 +171,7 @@ export default function ProjectEditor({ params }: { params: Promise<{ id: string
   return (
     <div className="max-w-2xl">
       <Link
-        href="/admin/projects"
+        href={adm('/projects')}
         className="group inline-flex items-center gap-2 mono-label text-[var(--mist)] hover:text-[var(--platinum)]"
       >
         <ArrowLeft className="w-4 h-4" /> ALL PROJECTS

@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase/client';
 import { checkSave, refreshSite } from '@/lib/admin-client';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import type { Course } from '@/types';
+import { adm } from '@/lib/links';
 
 type Draft = Partial<Course> & { curriculumText?: string };
 
@@ -88,7 +89,7 @@ export default function CourseEditor({ params }: { params: Promise<{ id: string 
     setSaving(false);
     if (res.error) return setError(res.error.message);
     refreshSite();
-    router.push('/admin/courses');
+    router.push(adm('/courses'));
     router.refresh();
   }
 
@@ -97,7 +98,7 @@ export default function CourseEditor({ params }: { params: Promise<{ id: string 
     const supabase = createClient();
     const res = await supabase.from('courses').delete().eq('id', id);
     if (!checkSave(res)) return;
-    router.push('/admin/courses');
+    router.push(adm('/courses'));
   }
 
   if (loading) return <p className="text-[var(--mist)]">Loading…</p>;
@@ -105,7 +106,7 @@ export default function CourseEditor({ params }: { params: Promise<{ id: string 
   return (
     <div className="max-w-2xl">
       <Link
-        href="/admin/courses"
+        href={adm('/courses')}
         className="group inline-flex items-center gap-2 mono-label text-[var(--mist)] hover:text-[var(--platinum)]"
       >
         <ArrowLeft className="w-4 h-4" /> ALL COURSES

@@ -9,6 +9,7 @@ import { checkSave, notify } from '@/lib/admin-client';
 import { documentPdf, saveFile } from '@/lib/brief-export';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import type { HireInquiry, InquiryStatus } from '@/types';
+import { adm } from '@/lib/links';
 
 const STATUSES: InquiryStatus[] = [
   'new',
@@ -69,7 +70,7 @@ export default function InquiryDetail({ params }: { params: Promise<{ id: string
     const supabase = createClient();
     const res = await supabase.from('inquiries').delete().eq('id', id);
     if (!checkSave(res, { publicChange: false })) return;
-    router.push('/admin/inquiries');
+    router.push(adm('/inquiries'));
   }
 
   async function downloadPdf() {
@@ -116,7 +117,7 @@ export default function InquiryDetail({ params }: { params: Promise<{ id: string
   return (
     <div className="max-w-3xl">
       <Link
-        href="/admin/inquiries"
+        href={adm('/inquiries')}
         className="group inline-flex items-center gap-2 mono-label text-[var(--mist)] hover:text-[var(--platinum)]"
       >
         <ArrowLeft className="w-4 h-4" /> ALL INQUIRIES
