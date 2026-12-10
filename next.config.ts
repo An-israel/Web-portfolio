@@ -14,6 +14,10 @@ const scriptSrc = [
 ].join(' ');
 
 const nextConfig: NextConfig = {
+  // The free-resource PDFs are read from disk by the download route — ship them with it.
+  outputFileTracingIncludes: {
+    '/api/resources/download/[slug]': ['./content/free-resources/**/*'],
+  },
   images: {
     remotePatterns: [
       {

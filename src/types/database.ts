@@ -179,6 +179,9 @@ type LinkItemRow = {
 type SubscriberRow = {
   id: string; email: string; name: string | null; source: string; freebie_id: string | null; created_at: string;
 };
+type ResourceDownloadRow = {
+  id: string; email: string; name: string | null; resource_slug: string; resource_title: string; created_at: string;
+};
 
 type WithDefaults<T, Optional extends keyof T> = Omit<T, Optional> &
   Partial<Pick<T, Optional>>;
@@ -374,6 +377,12 @@ export type Database = {
           'id' | 'kind' | 'description' | 'url' | 'image_url' | 'price' | 'button_label' | 'clicks' | 'published' | 'sort_order' | 'created_at' | 'updated_at'
         >;
         Update: Partial<LinkItemRow>;
+        Relationships: [];
+      };
+      resource_downloads: {
+        Row: ResourceDownloadRow;
+        Insert: WithDefaults<ResourceDownloadRow, 'id' | 'name' | 'created_at'>;
+        Update: Partial<ResourceDownloadRow>;
         Relationships: [];
       };
       subscribers: {
