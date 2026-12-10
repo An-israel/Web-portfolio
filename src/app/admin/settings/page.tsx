@@ -71,6 +71,9 @@ const TEXT_KEYS = [
   'instagram_url',
   'tiktok_url',
   'youtube_url',
+  'facebook_url',
+  'google_site_verification',
+  'bing_site_verification',
   'links_bio',
   'links_newsletter_title',
   'links_newsletter_text',
@@ -127,7 +130,7 @@ export default function SettingsAdmin() {
       if (!s[k]?.trim()) return setError(`${label} can’t be empty — it’s shown on the site.`);
     }
     if (!EMAIL_RE.test(s.email.trim())) return setError('Contact email must be a valid email address.');
-    for (const k of ['github_url', 'x_url', 'linkedin_url', 'instagram_url', 'tiktok_url', 'youtube_url', 'resume_url'] as const) {
+    for (const k of ['github_url', 'x_url', 'linkedin_url', 'instagram_url', 'tiktok_url', 'youtube_url', 'facebook_url', 'resume_url'] as const) {
       if (s[k] && !URL_RE.test(s[k])) return setError(`${k} must be a valid URL starting with https:// (or empty).`);
     }
     const cta = (s.me_cta_url ?? '').trim();
@@ -360,6 +363,25 @@ export default function SettingsAdmin() {
           <Field label="Instagram URL" v={s.instagram_url} on={(v) => set('instagram_url', v)} />
           <Field label="TikTok URL" v={s.tiktok_url} on={(v) => set('tiktok_url', v)} />
           <Field label="YouTube URL" v={s.youtube_url} on={(v) => set('youtube_url', v)} />
+          <Field label="Facebook URL" v={s.facebook_url} on={(v) => set('facebook_url', v)} />
+        </Group>
+
+        {/* Search engines */}
+        <Group title="SEARCH ENGINES (GOOGLE & BING VERIFICATION)">
+          <Field
+            label="Google Search Console code — paste only the content value from the HTML tag"
+            v={s.google_site_verification}
+            on={(v) => set('google_site_verification', v.replace(/.*content=["']([^"']+)["'].*/i, '$1').trim())}
+          />
+          <Field
+            label="Bing Webmaster Tools code (msvalidate.01) — content value only"
+            v={s.bing_site_verification}
+            on={(v) => set('bing_site_verification', v.replace(/.*content=["']([^"']+)["'].*/i, '$1').trim())}
+          />
+          <p className="text-xs text-[var(--mist)]">
+            Pasting the whole &lt;meta …&gt; tag also works — only the code is kept. Easiest of all: verify the whole domain
+            with a DNS record instead (see the SEO playbook).
+          </p>
         </Group>
 
         <div>

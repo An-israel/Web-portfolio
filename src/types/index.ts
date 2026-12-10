@@ -176,6 +176,12 @@ export interface SiteSettings {
   instagram_url: string | null;
   tiktok_url: string | null;
   youtube_url: string | null;
+  facebook_url: string | null;
+  // ---- Search engines ----
+  /** Google Search Console HTML-tag verification code (content="…" value only). */
+  google_site_verification: string | null;
+  /** Bing Webmaster Tools msvalidate.01 code. */
+  bing_site_verification: string | null;
   // ---- Link in bio (/links) ----
   links_bio: string;
   links_newsletter_title: string;
@@ -307,4 +313,25 @@ export interface Subscriber {
   source: string;
   freebie_id: string | null;
   created_at: string;
+}
+
+export type PostMode = 'original' | 'linkout' | 'republish';
+
+export interface Post {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  cover_url: string | null;
+  body_html: string;
+  topic: string;
+  mode: PostMode;
+  original_url: string | null;
+  outlet: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  published: boolean;
+  published_at: string;
+  created_at: string;
+  updated_at: string;
 }

@@ -85,7 +85,10 @@ export const SITE_SETTINGS: SiteSettings = {
   links_newsletter_text: 'One short email a week on mindset, skills and building things that matter. No spam.',
   instagram_url: 'https://www.instagram.com/an_yisrael',
   tiktok_url: 'https://www.tiktok.com/@an_yisrael',
-  youtube_url: null
+  youtube_url: null,
+  facebook_url: null,
+  google_site_verification: null,
+  bing_site_verification: null,
 };
 
 export const PROJECTS: WorkProject[] = [

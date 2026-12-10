@@ -68,6 +68,7 @@ export default async function Home() {
 
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 pb-14 pt-[50svh] sm:px-6 lg:pb-20 lg:pt-36">
           <h1 className="page-enter font-display font-bold leading-[0.95] tracking-[-0.045em] text-white text-[min(11.2vw,6.5rem)] lg:text-[min(6.3vw,5.75rem)]">
+            <span className="sr-only">Aniekan Israel — designer, mindset coach and speaker: </span>
             {headline.map((line, i) => (
               <span key={i} className={i === headline.length - 1 ? 'block whitespace-nowrap text-[var(--red)]' : 'block whitespace-nowrap'}>
                 {line}

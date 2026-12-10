@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/site/JsonLd';
+import { PERSON_ID, absUrl, breadcrumbLd, graph, socialProfiles } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -8,7 +10,6 @@ import { Showcase } from '@/components/site/Showcase';
 import { Testimonials } from '@/components/site/Testimonials';
 import { SectionHead } from '@/components/site/SectionHead';
 import { SERVICES } from '@/lib/data/services';
-import { SITE_URL } from '@/lib/site-config';
 import { showcaseImages } from '@/lib/showcase';
 import { p } from '@/lib/links';
 import {
@@ -20,7 +21,12 @@ import {
 
 export const revalidate = 60;
 
-export const metadata: Metadata = { alternates: { canonical: p('/') } };
+export const metadata: Metadata = {
+  title: { absolute: 'Aniekan Israel — Brand Designer & Web Developer (Portfolio)' },
+  description:
+    'Portfolio of Aniekan Israel, brand designer and full-stack web developer in Lagos, Nigeria: brand identities, websites, online stores and web apps for businesses worldwide.',
+  alternates: { canonical: p('/') },
+};
 
 const MARQUEE = ['Brand identity', 'Websites', 'Online stores', 'Web apps', 'AI products', 'Design systems', 'Content'];
 
@@ -35,17 +41,24 @@ export default async function PortfolioHome() {
   const headWords = settings.hero_headline.trim().split(' ');
   const headLast = headWords.length > 1 ? headWords.pop() : '';
   const headLead = headWords.join(' ');
-  const sameAs = [settings.github_url, settings.x_url, settings.linkedin_url].filter(Boolean);
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Aniekan Israel',
-    jobTitle: 'Designer & Full-Stack Engineer',
-    email: `mailto:${settings.email}`,
-    address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
-    url: SITE_URL,
-    ...(sameAs.length ? { sameAs } : {}),
-  };
+  const jsonLd = graph(
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${absUrl(p('/'))}#service`,
+      name: 'Aniekan Israel — Brand Design & Web Development',
+      url: absUrl(p('/')),
+      image: absUrl('/photos/aniekan-black-tee.webp'),
+      description: settings.hero_subline,
+      founder: { '@id': PERSON_ID },
+      provider: { '@id': PERSON_ID },
+      areaServed: ['Nigeria', 'United Kingdom', 'United States', 'Worldwide'],
+      address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
+      email: `mailto:${settings.email}`,
+      knowsAbout: ['Brand identity', 'Websites', 'Online stores', 'Web apps', 'AI products', 'Design systems'],
+      sameAs: socialProfiles(settings),
+    },
+    breadcrumbLd([{ name: 'Portfolio', href: p('/') }])
+  );
   const stats = [
     { label: 'Products shipped', value: settings.stats.products_shipped },
     { label: 'Years building', value: settings.stats.years_building },
@@ -55,7 +68,7 @@ export default async function PortfolioHome() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
 
       {/* ---------- HERO ---------- */}
       <section className="relative px-4 sm:px-6 pt-32 sm:pt-36 pb-20">

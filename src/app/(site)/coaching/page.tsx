@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/site/JsonLd';
+import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Clock } from 'lucide-react';
@@ -19,8 +21,31 @@ export const metadata: Metadata = {
 export default async function CoachingPage() {
   const offers = await fetchCoachingOffers();
 
+  const jsonLd = graph(
+    {
+      '@type': 'Service',
+      name: 'Mindset coaching with Aniekan Israel',
+      serviceType: 'Mindset coaching',
+      provider: { '@id': PERSON_ID },
+      areaServed: 'Worldwide',
+      url: absUrl(m('/coaching')),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Coaching offers',
+        itemListElement: offers.map((o) => ({
+          '@type': 'Offer',
+          name: o.title,
+          description: o.description ?? undefined,
+          itemOffered: { '@type': 'Service', name: o.title, serviceType: o.offer_type },
+          url: o.booking_url || absUrl(m('/contact?topic=Coaching')),
+        })),
+      },
+    },
+    breadcrumbLd([{ name: 'Home', href: m('/') }, { name: 'Coaching', href: m('/coaching') }])
+  );
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero
         eyebrow="MINDSET COACHING"
         title="Think bigger. Act"

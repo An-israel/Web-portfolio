@@ -18,6 +18,7 @@ import type {
   Resource,
   TrustedBrand,
   LinkItem,
+  Post,
 } from '@/types';
 
 // ------------------------------------------------------------
@@ -206,5 +207,39 @@ export async function fetchLinkItems(): Promise<LinkItem[]> {
     }));
   } catch {
     return [];
+  }
+}
+
+// ---------- Blog ----------
+
+export async function fetchPosts(): Promise<Post[]> {
+  if (!SUPABASE_CONFIGURED) return [];
+  try {
+    const { data, error } = await createPublicClient()
+      .from('posts')
+      .select('*')
+      .eq('published', true)
+      .lte('published_at', new Date().toISOString())
+      .order('published_at', { ascending: false });
+    if (error || !data) return [];
+    return data as unknown as Post[];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchPostBySlug(slug: string): Promise<Post | null> {
+  if (!SUPABASE_CONFIGURED) return null;
+  try {
+    const { data, error } = await createPublicClient()
+      .from('posts')
+      .select('*')
+      .eq('slug', slug)
+      .eq('published', true)
+      .maybeSingle();
+    if (error || !data) return null;
+    return data as unknown as Post;
+  } catch {
+    return null;
   }
 }

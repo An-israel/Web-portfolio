@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/site/JsonLd';
+import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -49,8 +51,28 @@ export default async function DesignDetail({ params }: PageProps) {
     ['Tools', design.tools.join(', ')],
   ].filter(([, v]) => v) as [string, string][];
 
+  const jsonLd = graph(
+    {
+      '@type': 'VisualArtwork',
+      name: design.title,
+      description: design.summary || design.title,
+      url: absUrl(p(`/designs/${design.slug}`)),
+      image: images.map((x) => absUrl(x)),
+      creator: { '@id': PERSON_ID },
+      artform: 'Graphic design',
+      genre: design.category,
+      dateCreated: design.year || undefined,
+    },
+    breadcrumbLd([
+      { name: 'Portfolio', href: p('/') },
+      { name: 'Designs', href: p('/designs') },
+      { name: design.title, href: p(`/designs/${design.slug}`) },
+    ])
+  );
+
   return (
     <article className="px-4 sm:px-6 pt-36 sm:pt-44 pb-12">
+      <JsonLd data={jsonLd} />
       <div className="mx-auto max-w-[1280px]">
         <Link href={p('/designs')} className="group inline-flex items-center gap-2 text-sm text-[var(--mist)] hover:text-white transition-colors">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /> All designs

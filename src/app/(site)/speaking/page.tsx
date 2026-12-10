@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/site/JsonLd';
+import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight, CalendarDays, MapPin } from 'lucide-react';
@@ -25,8 +27,38 @@ export default async function SpeakingPage() {
   const upcoming = events.filter((e) => e.event_date && e.event_date >= today).sort((a, b) => a.event_date!.localeCompare(b.event_date!));
   const past = events.filter((e) => !upcoming.includes(e));
 
+  const jsonLd = graph(
+    {
+      '@type': 'ItemList',
+      name: 'Talks and events by Aniekan Israel',
+      itemListElement: events
+        .filter((e) => e.event_date)
+        .map((e, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'Event',
+            name: e.event_name ? `${e.title} — ${e.event_name}` : e.title,
+            startDate: e.event_date,
+            description: e.description ?? undefined,
+            image: e.image_url ? absUrl(e.image_url) : undefined,
+            eventAttendanceMode: /online|virtual|zoom/i.test(e.location ?? '')
+              ? 'https://schema.org/OnlineEventAttendanceMode'
+              : 'https://schema.org/OfflineEventAttendanceMode',
+            location: /online|virtual|zoom/i.test(e.location ?? '')
+              ? { '@type': 'VirtualLocation', url: e.registration_url || absUrl(m('/speaking')) }
+              : { '@type': 'Place', name: e.location || e.event_name || 'TBA', address: e.location || undefined },
+            performer: { '@id': PERSON_ID },
+            organizer: e.event_name ? { '@type': 'Organization', name: e.event_name } : undefined,
+            url: e.registration_url || absUrl(m('/speaking')),
+          },
+        })),
+    },
+    breadcrumbLd([{ name: 'Home', href: m('/') }, { name: 'Speaking', href: m('/speaking') }])
+  );
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero
         eyebrow="SPEAKING"
         title="Talks that move people to"

@@ -7,6 +7,8 @@ import { FreeResourceLibrary } from '@/components/site/FreeResourceLibrary';
 import { fetchResources } from '@/lib/data/queries';
 import { FREE_RESOURCES } from '@/lib/free-resources';
 import { m } from '@/lib/links';
+import { JsonLd } from '@/components/site/JsonLd';
+import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 
 export const revalidate = 60;
 
@@ -19,8 +21,28 @@ export const metadata: Metadata = {
 export default async function ResourcesPage() {
   // Anything added under Admin → Resources (e.g. paid products) shows after the free library.
   const extra = await fetchResources();
+  const jsonLd = graph(
+    {
+      '@type': 'CollectionPage',
+      name: `${FREE_RESOURCES.length} free resources by Aniekan Israel`,
+      url: absUrl(m('/resources')),
+      author: { '@id': PERSON_ID },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: FREE_RESOURCES.length,
+        itemListElement: FREE_RESOURCES.map((x, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: absUrl(m(`/resources/${x.slug}`)),
+          name: x.title,
+        })),
+      },
+    },
+    breadcrumbLd([{ name: 'Home', href: m('/') }, { name: 'Free resources', href: m('/resources') }])
+  );
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero
         eyebrow={`${FREE_RESOURCES.length} FREE RESOURCES`}
         title="Tools to help you"

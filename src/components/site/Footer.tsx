@@ -24,6 +24,7 @@ export async function Footer({
     { label: 'Instagram', href: settings.instagram_url },
     { label: 'TikTok', href: settings.tiktok_url },
     { label: 'YouTube', href: settings.youtube_url },
+    { label: 'Facebook', href: settings.facebook_url },
   ].filter((s): s is { label: string; href: string } => Boolean(s.href));
 
   return (

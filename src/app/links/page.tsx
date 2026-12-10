@@ -34,6 +34,7 @@ export default async function LinksPage() {
     { name: 'youtube', label: 'YouTube', href: s.youtube_url },
     { name: 'x', label: 'X', href: s.x_url },
     { name: 'linkedin', label: 'LinkedIn', href: s.linkedin_url },
+    { name: 'facebook', label: 'Facebook', href: s.facebook_url },
     { name: 'mail', label: 'Email', href: s.email ? `mailto:${s.email}` : null },
   ].filter((x): x is { name: string; label: string; href: string } => Boolean(x.href));
 
