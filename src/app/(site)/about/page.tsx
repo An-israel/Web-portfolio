@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/site/JsonLd';
+import { absUrl, breadcrumbLd, graph, personLd } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
@@ -29,8 +31,13 @@ export default async function AboutPage() {
   const words = s.about_headline.trim().split(' ');
   const accent = words.length > 1 ? words.pop() : '';
 
+  const jsonLd = graph(
+    { '@type': 'ProfilePage', url: absUrl(m('/about')), name: 'About Aniekan Israel', mainEntity: personLd(s) },
+    breadcrumbLd([{ name: 'Home', href: m('/') }, { name: 'About', href: m('/about') }])
+  );
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero eyebrow="ABOUT ME" title={words.join(' ')} accent={accent} intro={s.about_intro} />
 
       {/* Story */}

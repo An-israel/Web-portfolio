@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/site/JsonLd';
+import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 import { Check } from 'lucide-react';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import { PageHero } from '@/components/site/PageHero';
@@ -13,7 +15,7 @@ import { p } from '@/lib/links';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Coaching',
+  title: 'Courses — Web Development, Design, Content & Video',
   description:
     'Learn directly from Aniekan Israel — web development, graphic design, content & copywriting, and videography. Practical, project-based training that gets you job-ready.',
   alternates: { canonical: p('/courses') },
@@ -28,8 +30,32 @@ export default async function CoachingPage() {
     whatsapp: settings.whatsapp_number,
   };
 
+  const jsonLd = graph(
+    {
+      '@type': 'ItemList',
+      name: 'Courses by Aniekan Israel',
+      itemListElement: courses.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Course',
+          name: c.title,
+          description: c.summary || c.description || c.title,
+          provider: { '@id': PERSON_ID },
+          instructor: { '@id': PERSON_ID },
+          url: absUrl(p('/courses')),
+          inLanguage: 'en',
+          educationalLevel: c.level ?? undefined,
+          offers: { '@type': 'Offer', price: c.price_naira, priceCurrency: 'NGN', category: 'Paid', availability: 'https://schema.org/InStock' },
+          hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: c.duration ?? undefined },
+        },
+      })),
+    },
+    breadcrumbLd([{ name: 'Portfolio', href: p('/') }, { name: 'Courses', href: p('/courses') }])
+  );
   return (
     <>
+      <JsonLd data={jsonLd} />
       {/* Hero */}
       <PageHero
         eyebrow="COURSES"

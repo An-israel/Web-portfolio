@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowRight, Check, Download, Loader2, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -114,7 +115,17 @@ export function FreeResourceLibrary() {
         <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12">
           {shown.map((x) => (
             <li key={x.slug}>
-              <button onClick={() => setOpen(x)} className="group block w-full text-left" aria-label={`Get “${x.title}” free`}>
+              {/* A real link (so search engines find every resource page); a normal click opens the quick download box. */}
+              <Link
+                href={`/resources/${x.slug}`}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  setOpen(x);
+                }}
+                className="group block w-full text-left"
+                aria-label={`Get “${x.title}” free`}
+              >
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] border border-white/10 bg-[#0a0a0a] transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[var(--red)]/60 group-hover:shadow-[0_24px_60px_-24px_rgba(255,0,0,0.45)] sm:rounded-[22px]">
                   <Image
                     src={x.cover}
@@ -131,7 +142,7 @@ export function FreeResourceLibrary() {
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45 sm:text-[11px]">
                   {categoryLabel(x.category)}
                 </p>
-              </button>
+              </Link>
             </li>
           ))}
         </ul>
@@ -149,8 +160,11 @@ export function FreeResourceLibrary() {
   );
 }
 
+const onDetailPage = (item: FreeResource) =>
+  typeof window !== 'undefined' && window.location.pathname.endsWith(`/resources/${item.slug}`);
+
 /** The email step (first time) or a one-click download (remembered reader). */
-function GetResource({ item, onClose }: { item: FreeResource; onClose: () => void }) {
+export function GetResource({ item, onClose }: { item: FreeResource; onClose: () => void }) {
   // Only ever rendered in the browser (after a click or ?get=), so localStorage is safe here.
   const [reader, setReader] = useState<Reader | null>(loadReader);
   const [form, setForm] = useState({ name: '', email: '', website: '' });
@@ -273,6 +287,11 @@ function GetResource({ item, onClose }: { item: FreeResource; onClose: () => voi
               </div>
             </div>
             <p className="mt-4 text-[15px] leading-relaxed text-white/65">{item.subtitle}</p>
+            {!onDetailPage(item) && (
+              <Link href={`/resources/${item.slug}`} className="mt-3 inline-flex items-center gap-1 text-sm text-white/70 underline underline-offset-4 hover:text-white">
+                What’s inside <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
 
             <div className="mt-auto pt-8">
               {state === 'done' ? (

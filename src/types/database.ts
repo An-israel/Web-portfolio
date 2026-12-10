@@ -182,6 +182,11 @@ type SubscriberRow = {
 type ResourceDownloadRow = {
   id: string; email: string; name: string | null; resource_slug: string; resource_title: string; created_at: string;
 };
+type PostRow = {
+  id: string; slug: string; title: string; excerpt: string | null; cover_url: string | null; body_html: string; topic: string;
+  mode: 'original' | 'linkout' | 'republish'; original_url: string | null; outlet: string | null; seo_title: string | null;
+  seo_description: string | null; published: boolean; published_at: string; created_at: string; updated_at: string;
+};
 
 type WithDefaults<T, Optional extends keyof T> = Omit<T, Optional> &
   Partial<Pick<T, Optional>>;
@@ -377,6 +382,15 @@ export type Database = {
           'id' | 'kind' | 'description' | 'url' | 'image_url' | 'price' | 'button_label' | 'clicks' | 'published' | 'sort_order' | 'created_at' | 'updated_at'
         >;
         Update: Partial<LinkItemRow>;
+        Relationships: [];
+      };
+      posts: {
+        Row: PostRow;
+        Insert: WithDefaults<
+          PostRow,
+          'id' | 'excerpt' | 'cover_url' | 'body_html' | 'topic' | 'mode' | 'original_url' | 'outlet' | 'seo_title' | 'seo_description' | 'published' | 'published_at' | 'created_at' | 'updated_at'
+        >;
+        Update: Partial<PostRow>;
         Relationships: [];
       };
       resource_downloads: {

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/site/JsonLd';
+import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Code2 } from 'lucide-react';
@@ -56,8 +58,30 @@ export default async function CaseStudyPage({ params }: PageProps) {
     ['Category', project.category],
   ].filter(([, v]) => v) as [string, string][];
 
+  const jsonLd = graph(
+    {
+      '@type': 'CreativeWork',
+      name: project.title,
+      headline: project.title,
+      description: project.one_liner,
+      url: absUrl(p(`/work/${project.slug}`)),
+      image: images.map((x) => absUrl(x)),
+      creator: { '@id': PERSON_ID },
+      author: { '@id': PERSON_ID },
+      dateCreated: project.year || undefined,
+      genre: project.category,
+      keywords: project.stack.join(', '),
+    },
+    breadcrumbLd([
+      { name: 'Portfolio', href: p('/') },
+      { name: 'Work', href: p('/work') },
+      { name: project.title, href: p(`/work/${project.slug}`) },
+    ])
+  );
+
   return (
     <article className="px-4 sm:px-6 pt-36 sm:pt-44 pb-12">
+      <JsonLd data={jsonLd} />
       <div className="mx-auto max-w-[1280px]">
         <Link href={p('/work')} className="group inline-flex items-center gap-2 text-sm text-[var(--mist)] hover:text-white transition-colors">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /> All work
