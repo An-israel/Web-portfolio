@@ -15,8 +15,23 @@ export default function SubscribersAdmin() {
   const [source, setSource] = useState('all');
   const [query, setQuery] = useState('');
   const [thisWeek, setThisWeek] = useState(0);
+  // Free-resource downloads per email (resource_downloads, migration 0012).
+  const [downloads, setDownloads] = useState<Map<string, string[]>>(new Map());
 
   useEffect(() => {
+    createClient()
+      .from('resource_downloads')
+      .select('email, resource_title')
+      .order('created_at', { ascending: false })
+      .limit(5000)
+      .then(({ data }) => {
+        const m = new Map<string, string[]>();
+        for (const d of data || []) {
+          const k = d.email.toLowerCase();
+          m.set(k, [...(m.get(k) ?? []), d.resource_title]);
+        }
+        setDownloads(m);
+      });
     createClient()
       .from('subscribers')
       .select('*')
@@ -48,8 +63,11 @@ export default function SubscribersAdmin() {
 
   function exportCsv() {
     const csv = toCsv(
-      ['Email', 'Name', 'Signed up via', 'Date'],
-      shown.map((r) => [r.email, r.name ?? '', r.source, new Date(r.created_at).toISOString().slice(0, 10)])
+      ['Email', 'Name', 'Signed up via', 'Date', 'Downloads', 'Resources downloaded'],
+      shown.map((r) => {
+        const got = downloads.get(r.email.toLowerCase()) ?? [];
+        return [r.email, r.name ?? '', r.source, new Date(r.created_at).toISOString().slice(0, 10), got.length, [...new Set(got)].join('; ')];
+      })
     );
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
@@ -71,7 +89,7 @@ export default function SubscribersAdmin() {
         <div>
           <h1 className="font-display text-3xl text-[var(--platinum)] mb-1">Subscribers</h1>
           <MonoLabel className="text-[var(--mist)]">
-            {rows.length} TOTAL · {thisWeek} THIS WEEK — NEWSLETTER + FREEBIE SIGN-UPS FROM /LINKS
+            {rows.length} TOTAL · {thisWeek} THIS WEEK — NEWSLETTER, FREEBIE AND FREE-RESOURCE SIGN-UPS
           </MonoLabel>
         </div>
         <button
@@ -123,7 +141,7 @@ export default function SubscribersAdmin() {
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-[var(--graphite)] text-left">
-              {['Email', 'Name', 'Signed up via', 'Date', ''].map((h) => (
+              {['Email', 'Name', 'Signed up via', 'Downloads', 'Date', ''].map((h) => (
                 <th key={h} className="px-4 py-3 mono-label text-[var(--mist)] font-normal whitespace-nowrap">
                   {h}
                 </th>
@@ -144,6 +162,12 @@ export default function SubscribersAdmin() {
                   >
                     {r.source}
                   </span>
+                </td>
+                <td
+                  className="px-4 py-3 text-[var(--platinum)] tabular-nums"
+                  title={[...new Set(downloads.get(r.email.toLowerCase()) ?? [])].join('\n') || undefined}
+                >
+                  {downloads.get(r.email.toLowerCase())?.length ?? 0}
                 </td>
                 <td className="px-4 py-3 text-[var(--mist)] whitespace-nowrap">
                   {new Date(r.created_at).toLocaleDateString('en-GB', { dateStyle: 'medium' })}

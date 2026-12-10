@@ -154,7 +154,12 @@ export interface SiteSettings {
   about_timeline: string;
   // ---- Personal site (anyisrael.com) ----
   me_tagline: string;
+  /** Big home-page headline; each sentence gets its own line, the last one in red. */
+  me_headline: string;
   me_intro: string;
+  /** Home hero button. */
+  me_cta_label: string;
+  me_cta_url: string;
   /** One per line: `Title | description` — the "What I do" pillars. */
   me_pillars: string;
   /** One per line: `Title | description`. */
@@ -164,6 +169,9 @@ export interface SiteSettings {
   me_quote: string;
   me_location: string;
   me_hero_photo: string | null;
+  /** Extra home hero photos — the hero crossfades between all that are set. */
+  me_hero_photo_2: string | null;
+  me_hero_photo_3: string | null;
   me_about_photo: string | null;
   instagram_url: string | null;
   tiktok_url: string | null;

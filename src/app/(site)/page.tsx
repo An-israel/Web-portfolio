@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import { Reveal } from '@/components/site/Reveal';
 import { Showcase } from '@/components/site/Showcase';
 import { Testimonials } from '@/components/site/Testimonials';
+import { HeroPhotos } from '@/components/site/HeroPhotos';
 import { SectionHead } from '@/components/site/SectionHead';
 import {
   fetchFeaturedProjects,
@@ -41,52 +42,49 @@ export default async function Home() {
   const pillars = parsePipeLines(settings.me_pillars);
   const stats = parseStats(settings.me_stats);
   const story = settings.about_story.split('\n').filter((x) => x.trim());
+  // "Massive thoughts. Massive action. Massive impact." → one line per sentence.
+  const headline = (settings.me_headline.match(/[^.!?]+[.!?]*/g) ?? [settings.me_headline])
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const heroPhotos = [settings.me_hero_photo, settings.me_hero_photo_2, settings.me_hero_photo_3].filter(
+    (x): x is string => Boolean(x)
+  );
+  const ctaExternal = /^https?:\/\//i.test(settings.me_cta_url);
+  const ctaHref = ctaExternal ? settings.me_cta_url : m(settings.me_cta_url);
   const marquee = settings.me_tagline.split(/[•·|,]/).map((x) => x.trim()).filter(Boolean);
 
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="relative px-4 sm:px-6 pt-32 sm:pt-36 pb-16">
-        <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-14 items-center">
-          <div>
-            <MonoLabel className="text-[var(--mist)]">
-              <span className="text-[var(--red)]">●</span> {settings.me_tagline.toUpperCase()}
-            </MonoLabel>
-            <h1 className="mt-7 font-display font-bold leading-[0.86] tracking-[-0.05em] text-white text-[clamp(4rem,11vw,10rem)]">
-              Aniekan
-              <br />
-              <span className="text-[var(--red)]">Israel.</span>
-            </h1>
-            <p className="mt-8 text-lg sm:text-xl text-[var(--mist)] leading-relaxed max-w-xl">{settings.me_intro}</p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link href={m('/contact')} className="btn-primary">
-                Work with me <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link href={p('/')} className="btn-ghost">
-                See my portfolio <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
+      <section className="relative flex min-h-[100svh] items-end overflow-hidden lg:items-center">
+        {/* Photos — melt into the black on the left and bottom */}
+        <div className="absolute inset-x-0 top-0 h-[66svh] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[62%]">
+          <div
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_35%,rgba(255,0,0,0.28),transparent_62%)]"
+            aria-hidden="true"
+          />
+          <HeroPhotos photos={heroPhotos} alt="Aniekan Israel" />
+        </div>
 
-          <div className="relative mx-auto w-full max-w-[440px]">
-            <div className="absolute -inset-8 rounded-[48px] bg-[radial-gradient(circle_at_70%_10%,rgba(255,0,0,0.4),transparent_60%)] blur-2xl" aria-hidden="true" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[40px] border border-[var(--glass-border)]">
-              <Image
-                src={settings.me_hero_photo || '/photos/aniekan-red-shirt.webp'}
-                alt="Aniekan Israel"
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 440px"
-                className="object-cover"
-              />
-            </div>
-            <div className="glass !bg-black/70 float-y absolute -left-4 sm:-left-10 bottom-12 rounded-2xl px-5 py-4 max-w-[230px]">
-              <p className="font-display text-lg font-bold leading-snug text-white">“{settings.me_quote}”</p>
-            </div>
-            <div className="glass !bg-black/70 float-y absolute -right-3 sm:-right-8 top-10 rounded-full px-4 py-2.5 flex items-center gap-2" style={{ animationDelay: '-3s' }}>
-              <MapPin className="w-4 h-4 text-[var(--red)]" />
-              <span className="text-sm text-white">{settings.me_location}</span>
-            </div>
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 pb-14 pt-[50svh] sm:px-6 lg:pb-20 lg:pt-36">
+          <h1 className="page-enter font-display font-bold leading-[0.95] tracking-[-0.045em] text-white text-[min(11.2vw,6.5rem)] lg:text-[min(6.3vw,5.75rem)]">
+            {headline.map((line, i) => (
+              <span key={i} className={i === headline.length - 1 ? 'block whitespace-nowrap text-[var(--red)]' : 'block whitespace-nowrap'}>
+                {line}
+              </span>
+            ))}
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">{settings.me_intro}</p>
+          <div className="mt-9">
+            {ctaExternal ? (
+              <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                {settings.me_cta_label} <ArrowUpRight className="w-4 h-4" />
+              </a>
+            ) : (
+              <Link href={ctaHref} className="btn-primary">
+                {settings.me_cta_label} <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            )}
           </div>
         </div>
       </section>

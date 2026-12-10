@@ -58,6 +58,9 @@ export const SITE_SETTINGS: SiteSettings = {
     "2025 | SkryveAI, NexxosHQ, SceneForge.\n" +
     "2026 | Building websites, brands and products for clients worldwide.",
   me_tagline: 'Designer • Mindset Coach • Speaker',
+  me_headline: 'Massive thoughts. Massive action. Massive impact.',
+  me_cta_label: 'Book a consultation',
+  me_cta_url: '/contact?topic=Coaching',
   me_intro:
     'I help ambitious young people transform their mindset, build profitable skills, and create lives of purpose and impact.',
   me_pillars:
@@ -73,6 +76,8 @@ export const SITE_SETTINGS: SiteSettings = {
   me_quote: 'Massive thoughts. Massive action.',
   me_location: 'Nigeria · Worldwide',
   me_hero_photo: '/photos/aniekan-red-shirt.webp',
+  me_hero_photo_2: '/photos/aniekan-black-tee.webp',
+  me_hero_photo_3: '/photos/aniekan-smile.webp',
   me_about_photo: '/photos/aniekan-glasses-desk.webp',
   links_bio: 'Designer • Mindset coach • Speaker. Helping you think bigger and take massive action.',
   links_newsletter_title: 'Join the Massive Action letter',
@@ -345,6 +350,9 @@ const REQUIRED_TEXT: (keyof SiteSettings)[] = [
   "about_toolbox",
   "about_timeline",
   "me_tagline",
+  "me_headline",
+  "me_cta_label",
+  "me_cta_url",
   "me_intro",
   "me_pillars",
   "me_values",

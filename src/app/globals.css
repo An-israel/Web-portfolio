@@ -434,3 +434,40 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .links-in { animation: none; }
 }
+
+/* ---------- Home hero photos: melt into the black ----------
+   Several gradient masks are intersected, so the photo fades out on the
+   left (into the headline), at the bottom and just under the menu.
+   No border, no hard edge. */
+.hero-photo-mask {
+  --fade-left: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 16%, rgba(0, 0, 0, 0.75) 32%, #000 50%);
+  --fade-bottom: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.6) 16%, #000 34%);
+  --fade-top: linear-gradient(to bottom, transparent 0%, #000 16%);
+  -webkit-mask-image: var(--fade-left), var(--fade-bottom), var(--fade-top);
+  mask-image: var(--fade-left), var(--fade-bottom), var(--fade-top);
+  -webkit-mask-composite: source-in, source-in;
+  mask-composite: intersect;
+}
+@media (max-width: 1023px) {
+  /* Phones/tablets: photo on top, dissolving down into the text. */
+  .hero-photo-mask {
+    --fade-left: linear-gradient(to right, #000, #000);
+    --fade-bottom: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 50%);
+    --fade-top: linear-gradient(to bottom, transparent 0%, #000 18%);
+  }
+}
+
+.hero-photo {
+  transform: scale(1.08);
+  transform-origin: 50% 30%;
+}
+.hero-photo-active {
+  animation: hero-zoom 8.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo, .hero-photo-active { animation: none; transform: none; }
+}

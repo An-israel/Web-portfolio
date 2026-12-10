@@ -11,12 +11,14 @@ import type { SiteStats } from '@/types';
 
 const URL_RE = /^https?:\/\/.+/;
 
-type UploadKind = 'profile' | 'resume' | 'logo' | 'hero' | 'aboutme';
+type UploadKind = 'profile' | 'resume' | 'logo' | 'hero' | 'hero2' | 'hero3' | 'aboutme';
 const UPLOAD_KEY = {
   profile: 'profile_image_url',
   resume: 'resume_url',
   logo: 'logo_url',
   hero: 'me_hero_photo',
+  hero2: 'me_hero_photo_2',
+  hero3: 'me_hero_photo_3',
   aboutme: 'me_about_photo',
 } as const;
 const UPLOAD_DONE: Record<UploadKind, string> = {
@@ -25,6 +27,8 @@ const UPLOAD_DONE: Record<UploadKind, string> = {
   logo: 'Logo updated.',
   hero: 'Home photo updated.',
   aboutme: 'About photo updated.',
+  hero2: 'Home photo 2 updated.',
+  hero3: 'Home photo 3 updated.',
 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -58,6 +62,11 @@ const TEXT_KEYS = [
   'me_quote',
   'me_location',
   'me_hero_photo',
+  'me_hero_photo_2',
+  'me_hero_photo_3',
+  'me_headline',
+  'me_cta_label',
+  'me_cta_url',
   'me_about_photo',
   'instagram_url',
   'tiktok_url',
@@ -121,6 +130,10 @@ export default function SettingsAdmin() {
     for (const k of ['github_url', 'x_url', 'linkedin_url', 'instagram_url', 'tiktok_url', 'youtube_url', 'resume_url'] as const) {
       if (s[k] && !URL_RE.test(s[k])) return setError(`${k} must be a valid URL starting with https:// (or empty).`);
     }
+    const cta = (s.me_cta_url ?? '').trim();
+    if (cta && !(/^\/(?!\/)/.test(cta) || /^https?:\/\/\S+$/i.test(cta))) {
+      return setError('Button link must be a page on your site (starting with /) or a full link starting with https://');
+    }
     const cleanBudgets = budgets.map((b) => b.trim()).filter(Boolean);
     if (!cleanBudgets.length) return setError('Add at least one budget option.');
 
@@ -145,7 +158,7 @@ export default function SettingsAdmin() {
     setError('');
     setUploading(kind);
     const supabase = createClient();
-    const photo = kind === 'profile' || kind === 'hero' || kind === 'aboutme';
+    const photo = kind !== 'resume' && kind !== 'logo';
     const file = photo ? await compressImage(original, kind === 'profile' ? 1200 : 1800) : original;
     const ext = kind === 'resume' ? 'pdf' : file.name.split('.').pop();
     // Logos keep their format (SVG/PNG with transparency).
@@ -229,14 +242,39 @@ export default function SettingsAdmin() {
 
         {/* Personal site */}
         <Group title="ANYISRAEL.COM — PERSONAL SITE">
+          <div>
+            <p className="text-xs text-[var(--mist)] mb-3">
+              Home page photos — they slowly crossfade into each other and melt into the black. Upload saves straight away.
+              Portrait photos on a dark background blend best.
+            </p>
+            <div className="grid grid-cols-3 gap-4">
+              {(
+                [
+                  ['hero', 'Photo 1 (shows first)', s.me_hero_photo],
+                  ['hero2', 'Photo 2', s.me_hero_photo_2],
+                  ['hero3', 'Photo 3', s.me_hero_photo_3],
+                ] as const
+              ).map(([kind, label, src]) => (
+                <PhotoPick
+                  key={kind}
+                  label={label}
+                  src={src}
+                  busy={uploading === kind}
+                  disabled={!!uploading}
+                  onPick={(f) => upload(kind, f)}
+                  onRemove={kind === 'hero' ? undefined : () => set(UPLOAD_KEY[kind], '')}
+                />
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-[var(--mist)]">“Remove” takes a photo out of the rotation (then press Save).</p>
+          </div>
+          <Field label="Headline — each sentence on its own line, the last one in red *" v={s.me_headline} on={(v) => set('me_headline', v)} />
+          <Field label="Line under the headline" v={s.me_intro} on={(v) => set('me_intro', v)} area />
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Button text *" v={s.me_cta_label} on={(v) => set('me_cta_label', v)} />
+            <Field label="Button link — /contact?topic=Coaching or a booking link (https://…) *" v={s.me_cta_url} on={(v) => set('me_cta_url', v)} />
+          </div>
           <div className="grid grid-cols-2 gap-4">
-            <PhotoPick
-              label="Hero photo (saves on upload)"
-              src={s.me_hero_photo}
-              busy={uploading === 'hero'}
-              disabled={!!uploading}
-              onPick={(f) => upload('hero', f)}
-            />
             <PhotoPick
               label="“About me” section photo"
               src={s.me_about_photo}
@@ -246,9 +284,8 @@ export default function SettingsAdmin() {
             />
           </div>
           <Field label="Tagline (also the scrolling ribbon) *" v={s.me_tagline} on={(v) => set('me_tagline', v)} />
-          <Field label="Intro under your name" v={s.me_intro} on={(v) => set('me_intro', v)} area />
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Quote on your photo" v={s.me_quote} on={(v) => set('me_quote', v)} />
+            <Field label="Quote (About page)" v={s.me_quote} on={(v) => set('me_quote', v)} />
             <Field label="Location" v={s.me_location} on={(v) => set('me_location', v)} />
           </div>
           <Field
@@ -390,12 +427,14 @@ function PhotoPick({
   busy,
   disabled,
   onPick,
+  onRemove,
 }: {
   label: string;
   src: string;
   busy: boolean;
   disabled: boolean;
   onPick: (f: File) => void;
+  onRemove?: () => void;
 }) {
   return (
     <div>
@@ -417,6 +456,11 @@ function PhotoPick({
         onChange={(e) => e.target.files?.[0] && onPick(e.target.files[0])}
         className="mt-2 w-full text-xs text-[var(--mist)]"
       />
+      {onRemove && src && (
+        <button type="button" onClick={onRemove} className="mt-1 mono-label text-[var(--mist)] hover:text-[var(--danger)]">
+          Remove
+        </button>
+      )}
     </div>
   );
 }
