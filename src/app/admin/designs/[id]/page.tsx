@@ -9,6 +9,7 @@ import { checkSave, refreshSite } from '@/lib/admin-client';
 import { compressImage, storagePath } from '@/lib/image-compress';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import type { Design, DesignCategory } from '@/types';
+import { adm } from '@/lib/links';
 
 const CATEGORIES: DesignCategory[] = [
   'Brand Identity',
@@ -154,7 +155,7 @@ export default function DesignEditor({ params }: { params: Promise<{ id: string 
     setSaving(false);
     if (res.error) return setError(res.error.message);
     refreshSite();
-    router.push('/admin/designs');
+    router.push(adm('/designs'));
     router.refresh();
   }
 
@@ -167,7 +168,7 @@ export default function DesignEditor({ params }: { params: Promise<{ id: string 
       .map((u) => storagePath(u, 'project-media'))
       .filter((p): p is string => !!p);
     if (files.length) await supabase.storage.from('project-media').remove(files);
-    router.push('/admin/designs');
+    router.push(adm('/designs'));
   }
 
   if (loading) return <p className="text-[var(--mist)]">Loading…</p>;
@@ -175,7 +176,7 @@ export default function DesignEditor({ params }: { params: Promise<{ id: string 
   return (
     <div className="max-w-2xl">
       <Link
-        href="/admin/designs"
+        href={adm('/designs')}
         className="group inline-flex items-center gap-2 mono-label text-[var(--mist)] hover:text-[var(--platinum)]"
       >
         <ArrowLeft className="w-4 h-4" /> ALL DESIGNS

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { MonoLabel } from '@/components/site/MonoLabel';
+import { adm } from '@/lib/links';
 
 async function getData() {
   try {
@@ -61,12 +62,12 @@ async function getData() {
 export default async function AdminOverview() {
   const d = await getData();
   const stats = [
-    { label: 'UNREAD MESSAGES', value: d.unreadMsgs, href: '/admin/messages', hot: d.unreadMsgs > 0 },
-    { label: 'NEW INQUIRIES', value: d.newInquiries, href: '/admin/inquiries', hot: d.newInquiries > 0 },
-    { label: 'NEW CLIENT BRIEFS', value: d.newBriefs, href: '/admin/briefs', hot: d.newBriefs > 0 },
-    { label: 'ENROLMENTS AWAITING PAYMENT', value: d.pendingEnrol, href: '/admin/enrolments', hot: d.pendingEnrol > 0 },
-    { label: 'PAGE VIEWS (7D)', value: d.views7, href: '/admin/analytics' },
-    { label: 'NEW SUBSCRIBERS (7D)', value: d.newSubs, href: '/admin/subscribers' },
+    { label: 'UNREAD MESSAGES', value: d.unreadMsgs, href: adm('/messages'), hot: d.unreadMsgs > 0 },
+    { label: 'NEW INQUIRIES', value: d.newInquiries, href: adm('/inquiries'), hot: d.newInquiries > 0 },
+    { label: 'NEW CLIENT BRIEFS', value: d.newBriefs, href: adm('/briefs'), hot: d.newBriefs > 0 },
+    { label: 'ENROLMENTS AWAITING PAYMENT', value: d.pendingEnrol, href: adm('/enrolments'), hot: d.pendingEnrol > 0 },
+    { label: 'PAGE VIEWS (7D)', value: d.views7, href: adm('/analytics') },
+    { label: 'NEW SUBSCRIBERS (7D)', value: d.newSubs, href: adm('/subscribers') },
   ];
 
   return (
@@ -92,7 +93,7 @@ export default async function AdminOverview() {
       <div className="mt-10 rounded-md border border-[var(--steel)] bg-[var(--graphite)]">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--steel)]">
           <MonoLabel className="text-[var(--platinum)]">LATEST INQUIRIES</MonoLabel>
-          <Link href="/admin/inquiries" className="mono-label text-[var(--mist)] hover:text-[var(--platinum)]">
+          <Link href={adm('/inquiries')} className="mono-label text-[var(--mist)] hover:text-[var(--platinum)]">
             View all →
           </Link>
         </div>
@@ -105,7 +106,7 @@ export default async function AdminOverview() {
             {d.latest.map((i) => (
               <li key={i.id}>
                 <Link
-                  href={`/admin/inquiries/${i.id}`}
+                  href={adm(`/inquiries/${i.id}`)}
                   className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-[var(--steel)]/30 transition-colors"
                 >
                   <div className="min-w-0">

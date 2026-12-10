@@ -23,6 +23,7 @@ import {
   type BriefStatus,
 } from '@/lib/brief';
 import type { ClientBrief } from '@/types';
+import { adm } from '@/lib/links';
 
 export default function BriefDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -79,7 +80,7 @@ export default function BriefDetail({ params }: { params: Promise<{ id: string }
     const res = await supabase.from('client_briefs').delete().eq('id', id);
     if (!checkSave(res, { publicChange: false })) return;
     if (all.size) await supabase.storage.from(BRIEF_BUCKET).remove([...all]);
-    router.push('/admin/briefs');
+    router.push(adm('/briefs'));
   }
 
   // Build the brief as a file you can keep, print or hand to Claude as the build spec.
@@ -133,7 +134,7 @@ export default function BriefDetail({ params }: { params: Promise<{ id: string }
   return (
     <div className="max-w-4xl">
       <Link
-        href="/admin/briefs"
+        href={adm('/briefs')}
         className="group inline-flex items-center gap-2 mono-label text-[var(--mist)] hover:text-[var(--platinum)]"
       >
         <ArrowLeft className="w-4 h-4" /> ALL BRIEFS
@@ -258,7 +259,7 @@ export default function BriefDetail({ params }: { params: Promise<{ id: string }
                 </table>
                 <p className="mt-3 text-xs text-[var(--mist)]">
                   Calculated from your current{' '}
-                  <Link href="/admin/briefs/pricing" className="underline hover:text-[var(--platinum)]">
+                  <Link href={adm('/briefs/pricing')} className="underline hover:text-[var(--platinum)]">
                     pricing
                   </Link>
                   . The client never sees this.

@@ -4,11 +4,12 @@ import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { adm } from '@/lib/links';
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get('next') || '/admin';
+  const next = searchParams.get('next') || '';
   const notAdmin = searchParams.get('error') === 'not_admin';
 
   const [email, setEmail] = useState('');
@@ -36,8 +37,10 @@ function LoginForm() {
       setLoading(false);
       return;
     }
-    // Only allow same-site redirects after login.
-    router.push(next.startsWith('/admin') ? next : '/admin');
+    // Only allow same-site admin pages after login (no //evil.com, no public pages).
+    const onAdminHost = /^admin\./i.test(window.location.hostname);
+    const local = next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\');
+    router.push(local && (onAdminHost || /^\/admin(\/|$)/.test(next)) ? next : adm('/'));
     router.refresh();
   }
 

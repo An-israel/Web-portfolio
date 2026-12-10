@@ -30,30 +30,31 @@ import { cn } from '@/lib/utils';
 import { checkSave } from '@/lib/admin-client';
 import { AdminNotices } from '@/components/admin/AdminNotices';
 import type { AvailabilityStatus } from '@/types';
+import { adm } from '@/lib/links';
 
 type NavItem = { section: string } | { href: string; label: string; icon: typeof Inbox; exact: boolean };
 
 const NAV: NavItem[] = [
-  { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
-  { href: '/admin/messages', label: 'Messages', icon: Mail, exact: false },
+  { href: adm('/'), label: 'Overview', icon: LayoutDashboard, exact: true },
+  { href: adm('/messages'), label: 'Messages', icon: Mail, exact: false },
   { section: 'PORTFOLIO' },
-  { href: '/admin/inquiries', label: 'Inquiries', icon: Inbox, exact: false },
-  { href: '/admin/briefs', label: 'Client Briefs', icon: ClipboardList, exact: false },
-  { href: '/admin/projects', label: 'Projects', icon: FolderOpen, exact: false },
-  { href: '/admin/designs', label: 'Designs', icon: ImageIcon, exact: false },
-  { href: '/admin/courses', label: 'Courses', icon: GraduationCap, exact: false },
-  { href: '/admin/enrolments', label: 'Enrolments', icon: Users, exact: false },
-  { href: '/admin/testimonials', label: 'Testimonials', icon: MessageSquareQuote, exact: false },
+  { href: adm('/inquiries'), label: 'Inquiries', icon: Inbox, exact: false },
+  { href: adm('/briefs'), label: 'Client Briefs', icon: ClipboardList, exact: false },
+  { href: adm('/projects'), label: 'Projects', icon: FolderOpen, exact: false },
+  { href: adm('/designs'), label: 'Designs', icon: ImageIcon, exact: false },
+  { href: adm('/courses'), label: 'Courses', icon: GraduationCap, exact: false },
+  { href: adm('/enrolments'), label: 'Enrolments', icon: Users, exact: false },
+  { href: adm('/testimonials'), label: 'Testimonials', icon: MessageSquareQuote, exact: false },
   { section: 'ANYISRAEL.COM' },
-  { href: '/admin/links', label: 'Link in bio', icon: Link2, exact: false },
-  { href: '/admin/subscribers', label: 'Subscribers', icon: UserPlus, exact: false },
-  { href: '/admin/coaching-offers', label: 'Mindset coaching', icon: Sparkles, exact: false },
-  { href: '/admin/speaking', label: 'Speaking', icon: Mic, exact: false },
-  { href: '/admin/resources', label: 'Resources', icon: BookOpen, exact: false },
-  { href: '/admin/brands', label: 'Brands', icon: BadgeCheck, exact: false },
+  { href: adm('/links'), label: 'Link in bio', icon: Link2, exact: false },
+  { href: adm('/subscribers'), label: 'Subscribers', icon: UserPlus, exact: false },
+  { href: adm('/coaching-offers'), label: 'Mindset coaching', icon: Sparkles, exact: false },
+  { href: adm('/speaking'), label: 'Speaking', icon: Mic, exact: false },
+  { href: adm('/resources'), label: 'Resources', icon: BookOpen, exact: false },
+  { href: adm('/brands'), label: 'Brands', icon: BadgeCheck, exact: false },
   { section: 'SITE' },
-  { href: '/admin/settings', label: 'Settings', icon: Settings, exact: false },
-  { href: '/admin/analytics', label: 'Analytics', icon: BarChart3, exact: false },
+  { href: adm('/settings'), label: 'Settings', icon: Settings, exact: false },
+  { href: adm('/analytics'), label: 'Analytics', icon: BarChart3, exact: false },
 ];
 
 const AVAIL: AvailabilityStatus[] = ['Available', 'Limited', 'Booked'];
@@ -64,7 +65,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [open, setOpen] = useState(false);
   const [availability, setAvailability] = useState<AvailabilityStatus>('Available');
 
-  const isLogin = pathname === '/admin/login';
+  // /login on admin.anyisrael.com, /admin/login elsewhere.
+  const isLogin = pathname === '/admin/login' || pathname === '/login';
 
   useEffect(() => {
     if (isLogin) return;
@@ -92,7 +94,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   async function logout() {
     const supabase = createClient();
     await supabase.auth.signOut();
-    router.push('/admin/login');
+    router.push(adm('/login'));
   }
 
   const active = (href: string, exact: boolean) =>
@@ -110,7 +112,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         )}
       >
         <div className="h-16 px-6 flex items-center border-b border-[var(--steel)]">
-          <Link href="/admin" className="mono-label text-[var(--platinum)]">
+          <Link href={adm('/')} className="mono-label text-[var(--platinum)]">
             ANIEKAN ISRAEL
           </Link>
         </div>

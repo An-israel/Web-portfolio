@@ -13,6 +13,7 @@ import {
   type BriefPricing,
   type PriceItem,
 } from '@/lib/brief';
+import { adm } from '@/lib/links';
 
 type ListKey = 'site_types' | 'features' | 'addons';
 
@@ -71,7 +72,7 @@ export default function BriefPricingPage() {
   return (
     <div className="max-w-4xl pb-24">
       <Link
-        href="/admin/briefs"
+        href={adm('/briefs')}
         className="group inline-flex items-center gap-2 mono-label text-[var(--mist)] hover:text-[var(--platinum)]"
       >
         <ArrowLeft className="w-4 h-4" /> CLIENT BRIEFS

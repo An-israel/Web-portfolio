@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { CrudList } from '@/components/admin/CrudList';
+import { adm } from '@/lib/links';
 
 const KIND_LABEL: Record<string, string> = {
   link: 'Button',
@@ -54,7 +55,7 @@ export default function LinksAdmin() {
       />
       <p className="mt-8 max-w-3xl text-xs text-[var(--mist)]">
         The page also shows your photo, the bio and newsletter text from{' '}
-        <Link href="/admin/settings" className="underline hover:text-[var(--platinum)]">
+        <Link href={adm('/settings')} className="underline hover:text-[var(--platinum)]">
           Settings
         </Link>
         , your social links, and buttons to your website and portfolio.
