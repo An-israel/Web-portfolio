@@ -335,3 +335,32 @@ export interface Post {
   created_at: string;
   updated_at: string;
 }
+
+export interface Book {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string | null;
+  author: string;
+  cover_url: string | null;
+  price_text: string | null;
+  price_amount: number | null;
+  currency: string;
+  buy_url: string;
+  format: string | null;
+  pages: number | null;
+  tagline: string | null;
+  /** Paragraphs, one per line. */
+  description: string | null;
+  /** One per line. */
+  audience: string | null;
+  /** One per line: Title | description */
+  outcomes: string | null;
+  /** One per line; "# " starts a part heading. */
+  contents: string | null;
+  quote: string | null;
+  published: boolean;
+  sort_order: number;
+  created_at?: string;
+  updated_at?: string;
+}

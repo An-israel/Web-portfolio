@@ -23,5 +23,6 @@ export const SITE_NAV: NavLink[] = [
   { href: m('/speaking'), label: 'Speaking' },
   { href: m('/resources'), label: 'Resources' },
   { href: m('/blog'), label: 'Blog' },
+  { href: m('/books'), label: 'Books' },
   { href: p('/'), label: 'Portfolio' },
 ];

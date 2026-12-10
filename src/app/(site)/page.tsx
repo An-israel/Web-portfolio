@@ -15,6 +15,7 @@ import {
   fetchSpeakingEvents,
   fetchTestimonials,
   fetchTrustedBrands,
+  fetchBooks,
 } from '@/lib/data/queries';
 import { parsePipeLines, parseStats } from '@/lib/data/site';
 import { showcaseImages } from '@/lib/showcase';
@@ -31,14 +32,16 @@ export const metadata: Metadata = {
 const PILLAR_LINKS = [m('/coaching'), p('/'), m('/speaking'), m('/contact?topic=Brand%20strategy')];
 
 export default async function Home() {
-  const [settings, featured, events, brands, resources, testimonials] = await Promise.all([
+  const [settings, featured, events, brands, resources, testimonials, books] = await Promise.all([
     fetchSiteSettings(),
     fetchFeaturedProjects(),
     fetchSpeakingEvents(),
     fetchTrustedBrands(),
     fetchResources(),
     fetchTestimonials(),
+    fetchBooks(),
   ]);
+  const book = books[0];
   const pillars = parsePipeLines(settings.me_pillars);
   const stats = parseStats(settings.me_stats);
   const story = settings.about_story.split('\n').filter((x) => x.trim());
@@ -179,6 +182,33 @@ export default async function Home() {
                 tags: x.stack,
               }))}
             />
+          </div>
+        </section>
+      )}
+
+      {/* ---------- BOOK ---------- */}
+      {book && (
+        <section className="px-4 sm:px-6 pt-36">
+          <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 overflow-hidden rounded-[40px] border border-white/10 bg-[radial-gradient(circle_at_80%_30%,rgba(255,0,0,0.2),transparent_60%)] p-8 sm:p-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16 lg:p-16">
+            <div>
+              <MonoLabel className="text-[var(--red)]">MY BOOK</MonoLabel>
+              <h2 className="mt-5 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-white">{book.title}</h2>
+              {book.subtitle && <p className="mt-4 font-display text-xl font-semibold text-white/85">{book.subtitle}</p>}
+              {book.tagline && <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">{book.tagline}</p>}
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Link href={m(`/books/${book.slug}`)} className="btn-primary">
+                  Get the book{book.price_text ? ` — ${book.price_text}` : ''} <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link href={m(`/books/${book.slug}`)} className="btn-ghost">
+                  What’s inside <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+            {book.cover_url && (
+              <Link href={m(`/books/${book.slug}`)} className="relative mx-auto block aspect-[1000/1358] w-full max-w-[320px] -rotate-3 overflow-hidden rounded-[4px_14px_14px_4px] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.95)] ring-1 ring-white/10 transition-transform duration-700 hover:rotate-0">
+                <Image src={book.cover_url} alt={`${book.title} book cover`} fill sizes="320px" className="object-cover" />
+              </Link>
+            )}
           </div>
         </section>
       )}

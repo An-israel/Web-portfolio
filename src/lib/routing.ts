@@ -22,7 +22,7 @@ const stripAdmin = (pathname: string) => pathname.slice('/admin'.length) || '/';
 // Old addresses (before the split) that now live on the portfolio.
 const LEGACY = /^\/(work|designs|services|hire|brief)(\/|$)/;
 // Pages that belong to the personal site (anyisrael.com).
-const PERSONAL = /^\/(about|coaching|speaking|resources|contact|links|go|blog)(\/|$)/;
+const PERSONAL = /^\/(about|coaching|speaking|resources|contact|links|go|blog|books)(\/|$)/;
 
 /**
  * @param adminUrl  NEXT_PUBLIC_ADMIN_URL (e.g. https://admin.anyisrael.com). When set,

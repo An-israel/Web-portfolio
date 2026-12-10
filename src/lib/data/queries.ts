@@ -7,6 +7,7 @@ import {
   getProjectBySlug as seedBySlug,
   mergeSettings,
 } from '@/lib/data/site';
+import { DEFAULT_BOOKS } from '@/lib/data/books';
 import type {
   WorkProject,
   SiteSettings,
@@ -19,6 +20,7 @@ import type {
   TrustedBrand,
   LinkItem,
   Post,
+  Book,
 } from '@/types';
 
 // ------------------------------------------------------------
@@ -242,4 +244,28 @@ export async function fetchPostBySlug(slug: string): Promise<Post | null> {
   } catch {
     return null;
   }
+}
+
+// ---------- Books ----------
+// Falls back to the built-in book until migration 0014 has been run.
+
+export async function fetchBooks(): Promise<Book[]> {
+  if (!SUPABASE_CONFIGURED) return DEFAULT_BOOKS;
+  try {
+    const { data, error } = await createPublicClient()
+      .from('books')
+      .select('*')
+      .eq('published', true)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
+    if (error || !data) return DEFAULT_BOOKS;
+    return data as unknown as Book[];
+  } catch {
+    return DEFAULT_BOOKS;
+  }
+}
+
+export async function fetchBookBySlug(slug: string): Promise<Book | null> {
+  const all = await fetchBooks();
+  return all.find((b) => b.slug === slug) ?? null;
 }

@@ -3,7 +3,7 @@
 // production values so nothing silently points at a dead domain.
 // ------------------------------------------------------------
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://swiftcreator.vercel.app').replace(/\/+$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://anyisrael.com').replace(/\/+$/, '');
 
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'aniekaneazy@gmail.com';
 
