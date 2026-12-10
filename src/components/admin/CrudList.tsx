@@ -37,7 +37,7 @@ export function CrudList({
   summary,
   intro,
 }: {
-  table: 'speaking_events' | 'coaching_offers' | 'resources' | 'trusted_brands' | 'link_items';
+  table: 'speaking_events' | 'coaching_offers' | 'resources' | 'trusted_brands' | 'link_items' | 'books';
   title: string;
   /** Singular, lower-case: "event", "offer"… */
   label: string;

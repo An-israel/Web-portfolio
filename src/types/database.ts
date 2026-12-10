@@ -187,6 +187,12 @@ type PostRow = {
   mode: 'original' | 'linkout' | 'republish'; original_url: string | null; outlet: string | null; seo_title: string | null;
   seo_description: string | null; published: boolean; published_at: string; created_at: string; updated_at: string;
 };
+type BookRow = {
+  id: string; slug: string; title: string; subtitle: string | null; author: string; cover_url: string | null;
+  price_text: string | null; price_amount: number | null; currency: string; buy_url: string; format: string | null;
+  pages: number | null; tagline: string | null; description: string | null; audience: string | null; outcomes: string | null;
+  contents: string | null; quote: string | null; published: boolean; sort_order: number; created_at: string; updated_at: string;
+};
 
 type WithDefaults<T, Optional extends keyof T> = Omit<T, Optional> &
   Partial<Pick<T, Optional>>;
@@ -382,6 +388,12 @@ export type Database = {
           'id' | 'kind' | 'description' | 'url' | 'image_url' | 'price' | 'button_label' | 'clicks' | 'published' | 'sort_order' | 'created_at' | 'updated_at'
         >;
         Update: Partial<LinkItemRow>;
+        Relationships: [];
+      };
+      books: {
+        Row: BookRow;
+        Insert: Partial<BookRow> & Pick<BookRow, 'slug' | 'title' | 'buy_url'>;
+        Update: Partial<BookRow>;
         Relationships: [];
       };
       posts: {

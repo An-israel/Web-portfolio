@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { fetchAllProjects, fetchDesigns, fetchPosts } from '@/lib/data/queries';
+import { fetchAllProjects, fetchBooks, fetchDesigns, fetchPosts } from '@/lib/data/queries';
 import { SITE_URL } from '@/lib/site-config';
 import { m, p } from '@/lib/links';
 import { FREE_RESOURCES } from '@/lib/free-resources';
@@ -9,7 +9,7 @@ export const revalidate = 3600;
 const abs = (href: string) => (/^https?:\/\//.test(href) ? href : `${SITE_URL}${href}`);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, designs, posts] = await Promise.all([fetchAllProjects(), fetchDesigns(), fetchPosts()]);
+  const [projects, designs, posts, books] = await Promise.all([fetchAllProjects(), fetchDesigns(), fetchPosts(), fetchBooks()]);
   const now = new Date();
   const page = (href: string, priority: number, changeFrequency: 'weekly' | 'monthly' = 'monthly') => ({
     url: abs(href),
@@ -28,6 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page(m('/contact'), 0.7),
     page(m('/links'), 0.6, 'weekly'),
     page(m('/blog'), 0.8, 'weekly'),
+    page(m('/books'), 0.8),
+    ...books.map((b) => page(m(`/books/${b.slug}`), 0.9)),
     // Only articles whose home is this site (republished pieces point to their original).
     ...posts
       .filter((x) => x.mode === 'original')
