@@ -12,7 +12,8 @@ export const SITE_SETTINGS: SiteSettings = {
     "I'm Aniekan — a designer and full-stack engineer. I design brands and build fast, modern websites and web apps for businesses, from the first logo sketch to the live site.",
   email: "aniekaneazy@gmail.com",
   github_url: null,
-  x_url: null,
+  // Same username everywhere: an_yisrael (Admin → Settings overrides these).
+  x_url: "https://x.com/an_yisrael",
   linkedin_url: null,
   availability_status: "Available",
   resume_url: null,
@@ -82,8 +83,8 @@ export const SITE_SETTINGS: SiteSettings = {
   links_bio: 'Designer • Mindset coach • Speaker. Helping you think bigger and take massive action.',
   links_newsletter_title: 'Join the Massive Action letter',
   links_newsletter_text: 'One short email a week on mindset, skills and building things that matter. No spam.',
-  instagram_url: null,
-  tiktok_url: null,
+  instagram_url: 'https://www.instagram.com/an_yisrael',
+  tiktok_url: 'https://www.tiktok.com/@an_yisrael',
   youtube_url: null
 };
 
