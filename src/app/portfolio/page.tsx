@@ -62,7 +62,7 @@ export default async function PortfolioHome() {
   const stats = [
     { label: 'Products shipped', value: settings.stats.products_shipped },
     { label: 'Years building', value: settings.stats.years_building },
-    { label: 'Stack depth', value: settings.stats.stack_depth },
+    { label: 'Disciplines: design, web, AI', value: settings.stats.stack_depth },
     { label: 'Response time', value: settings.stats.response_time },
   ];
 
@@ -197,7 +197,7 @@ export default async function PortfolioHome() {
       <section className="px-4 sm:px-6 pt-36">
         <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-6">
           <Reveal className="glass rounded-[28px] p-8 sm:p-10 grid grid-cols-2 gap-8">
-            {stats.map((s) => (
+            {stats.filter((s) => s.value?.trim()).map((s) => (
               <div key={s.label}>
                 <p className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">{s.value}</p>
                 <p className="mt-2 text-sm text-[var(--mist)]">{s.label}</p>

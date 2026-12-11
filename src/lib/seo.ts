@@ -75,3 +75,22 @@ export function breadcrumbLd(items: { name: string; href: string }[]) {
 
 /** Wrap one or more nodes as a JSON-LD @graph. */
 export const graph = (...nodes: object[]) => ({ '@context': 'https://schema.org', '@graph': nodes });
+
+/**
+ * A search-result description (≤ max chars) built from whole sentences, so Google
+ * never shows a sentence cut off mid-way. Sentences are added while they fit; only
+ * if the very first one is too long is it trimmed at a word boundary.
+ */
+export function metaDescription(text: string, max = 158): string {
+  const sentences = text.replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g) ?? [];
+  let out = '';
+  for (const raw of sentences) {
+    const s = raw.trim();
+    const next = out ? `${out} ${s}` : s;
+    if (next.length > max) break;
+    out = next;
+  }
+  if (out) return out;
+  const t = text.trim();
+  return t.length <= max ? t : `${t.slice(0, max - 1).replace(/[\s,;:—–-]+\S*$/, '')}…`;
+}

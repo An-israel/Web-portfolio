@@ -7,7 +7,7 @@ import { MonoLabel } from '@/components/site/MonoLabel';
 import { JsonLd } from '@/components/site/JsonLd';
 import { fetchBookBySlug, fetchBooks, fetchSiteSettings } from '@/lib/data/queries';
 import { splitLines, splitPairs } from '@/lib/data/books';
-import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
+import { PERSON_ID, absUrl, breadcrumbLd, graph, metaDescription } from '@/lib/seo';
 import { m } from '@/lib/links';
 import type { Book } from '@/types';
 
@@ -24,7 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = await fetchBookBySlug(slug);
   if (!b) return {};
-  const description = short(`${b.subtitle ? b.subtitle + '. ' : ''}${b.tagline ?? ''}`);
+  const description = metaDescription(
+    `${b.subtitle ? b.subtitle + '.' : ''} ${b.tagline ?? ''} ${b.price_text ? `${b.price_text} ${b.format ?? 'book'} by ${b.author}.` : ''}`
+  );
   return {
     title: `${b.title} — Book by ${b.author}`,
     description,

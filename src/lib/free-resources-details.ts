@@ -7,6 +7,12 @@ export interface FreeResourceDetails {
   steps: number;
   pages: number;
   kb: number;
+  /** What the PDF is; defaults to a prompt pack (if it has prompts) or a guide. */
+  kind?: 'excerpt';
+  /** For a book excerpt: the book's slug, linked as "get the full book". */
+  book?: string;
+  /** Hand-written search description, used instead of one built from the intro. */
+  seo?: string;
 }
 
 export const FREE_RESOURCE_DETAILS: Record<string, FreeResourceDetails> = {
@@ -1322,6 +1328,9 @@ export const FREE_RESOURCE_DETAILS: Record<string, FreeResourceDetails> = {
     kb: 198,
   },
   "are-you-the-problem-free-chapter": {
+    kind: "excerpt",
+    book: "are-you-the-problem",
+    seo: "Read a free chapter of Are You the Problem? by Aniekan Israel: the mental patterns that keep talented people stuck, and the shifts that get you moving.",
     intro:
       "This is a free excerpt from 'Are You the Problem?' — Aniekan Israel's book on the mental patterns that keep talented people stuck, and the thinking shifts that unlock movement. If this chapter resonates, the full book is available at anyisrael.com.",
     outline: [

@@ -18,9 +18,9 @@ export const SITE_SETTINGS: SiteSettings = {
   availability_status: "Available",
   resume_url: null,
   stats: {
-    products_shipped: "6+",
-    years_building: "4+",
-    stack_depth: "FRONTEND → INFRA",
+    products_shipped: "20+",
+    years_building: "6+",
+    stack_depth: "3",
     response_time: "< 24H",
   },
   budget_options: [
@@ -54,7 +54,7 @@ export const SITE_SETTINGS: SiteSettings = {
     "Backend: Supabase, PostgreSQL, Node, Edge Functions, RLS\n" +
     "AI: LLM APIs, Prompt systems, Agent orchestration, Image pipelines",
   about_timeline:
-    "2022 | Designing on a phone.\n" +
+    "2020 | Designing on a phone.\n" +
     "2024 | First full products — shipped through the blackouts.\n" +
     "2025 | SkryveAI, NexxosHQ, SceneForge.\n" +
     "2026 | Building websites, brands and products for clients worldwide.",
@@ -73,7 +73,7 @@ export const SITE_SETTINGS: SiteSettings = {
     'Massive Action | Dreams without action are just wishes. I believe in relentless execution.\n' +
     'Authenticity | Being real beats being perfect. I show up as my true self.\n' +
     'Excellence | Good enough is never enough. I pursue mastery in everything.',
-  me_stats: '20+ | Speaking events\n1000+ | Lives impacted\n6+ | Products shipped\n5+ | Years experience',
+  me_stats: '20+ | Speaking events\n1000+ | Lives impacted\n20+ | Products shipped\n6+ | Years experience',
   me_quote: 'Massive thoughts. Massive action.',
   me_location: 'Nigeria · Worldwide',
   me_hero_photo: '/photos/aniekan-red-shirt.webp',
