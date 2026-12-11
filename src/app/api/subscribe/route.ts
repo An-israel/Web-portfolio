@@ -45,6 +45,7 @@ export async function POST(req: NextRequest) {
           resource_title: item.title,
         });
         if (log.error) console.error('[subscribe] download log:', log.error.message);
+        if (d.link_id) await supabase.rpc('bump_link_click', { item: d.link_id });
       }
       // Never block the download on a database hiccup — the email step already happened.
       return NextResponse.json({ ok: true, url: downloadPath(item.slug, makeDownloadToken(item.slug)) });
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
 
     const supabase = createAdminClient();
 
-    let freebie: { id: string; title: string; url: string | null } | null = null;
+    let freebie: { id: string; title: string | null; url: string | null } | null = null;
     if (d.freebie_id) {
       const { data } = await supabase
         .from('link_items')
@@ -68,7 +69,7 @@ export async function POST(req: NextRequest) {
     const { error } = await supabase.from('subscribers').insert({
       email: d.email,
       name: d.name || null,
-      source: freebie ? freebie.title : 'newsletter',
+      source: freebie ? freebie.title || 'Freebie' : 'newsletter',
       freebie_id: freebie?.id ?? null,
     });
     // 23505 = already subscribed: that's fine, they still get the download.
@@ -77,6 +78,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false }, { status: 500 });
     }
 
+    if (!freebie && d.link_id) await supabase.rpc('bump_link_click', { item: d.link_id });
     if (freebie) {
       await supabase.rpc('bump_link_click', { item: freebie.id });
       return NextResponse.json({ ok: true, url: freebie.url });

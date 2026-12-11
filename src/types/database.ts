@@ -1,3 +1,4 @@
+import type { LinkKind } from './index';
 // Hand-authored to match supabase/migrations/0001_portfolio_schema.sql.
 // Keeps the typed Supabase clients honest across the app.
 
@@ -172,8 +173,9 @@ type ContactMessageRow = {
   id: string; name: string; email: string; phone: string | null; topic: string | null; message: string; is_read: boolean; created_at: string;
 };
 type LinkItemRow = {
-  id: string; kind: 'link' | 'banner' | 'product' | 'freebie'; title: string; description: string | null; url: string | null;
+  id: string; kind: LinkKind; title: string | null; description: string | null; url: string | null;
   image_url: string | null; price: string | null; button_label: string | null; clicks: number; published: boolean;
+  ref: string | null; starts_at: string | null; ends_at: string | null;
   sort_order: number; created_at: string; updated_at: string;
 };
 type SubscriberRow = {
@@ -385,7 +387,7 @@ export type Database = {
         Row: LinkItemRow;
         Insert: WithDefaults<
           LinkItemRow,
-          'id' | 'kind' | 'description' | 'url' | 'image_url' | 'price' | 'button_label' | 'clicks' | 'published' | 'sort_order' | 'created_at' | 'updated_at'
+          'id' | 'kind' | 'title' | 'description' | 'url' | 'image_url' | 'price' | 'button_label' | 'clicks' | 'published' | 'ref' | 'starts_at' | 'ends_at' | 'sort_order' | 'created_at' | 'updated_at'
         >;
         Update: Partial<LinkItemRow>;
         Relationships: [];

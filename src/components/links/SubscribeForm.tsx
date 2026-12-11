@@ -13,11 +13,20 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  */
 export function SubscribeForm({
   freebieId,
+  resource,
+  linkId,
   cta = 'Subscribe',
   compact,
   autoFocus,
+  preview,
 }: {
   freebieId?: string;
+  /** Slug of one of the 100 free resources: returns its signed download. */
+  resource?: string;
+  /** The /links card this form sits on (counts the sign-up as a click). */
+  linkId?: string;
+  /** Admin live preview: looks real, never submits. */
+  preview?: boolean;
   cta?: string;
   compact?: boolean;
   autoFocus?: boolean;
@@ -36,6 +45,7 @@ export function SubscribeForm({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (preview) return;
     setError('');
     if (!EMAIL_RE.test(email.trim())) return setError('Enter a valid email address.');
     setState('sending');
@@ -47,6 +57,8 @@ export function SubscribeForm({
           email: email.trim(),
           name: name.trim() || undefined,
           freebie_id: freebieId,
+          resource,
+          link_id: linkId,
           website: hp,
           elapsed_ms: opened.current ? Date.now() - opened.current : undefined,
         }),
@@ -74,7 +86,7 @@ export function SubscribeForm({
           <span className="grid h-6 w-6 place-items-center rounded-full bg-[var(--red)]">
             <Check className="w-3.5 h-3.5" />
           </span>
-          {freebieId ? 'Unlocked — enjoy!' : 'You’re in. Check your inbox soon.'}
+          {freebieId || resource ? 'Unlocked — enjoy!' : 'You’re in. Check your inbox soon.'}
         </p>
         {download && (
           <a
@@ -86,7 +98,7 @@ export function SubscribeForm({
             <Download className="w-4 h-4" /> Download now
           </a>
         )}
-        {freebieId && !download && (
+        {(freebieId || resource) && !download && (
           <p className="mt-2 text-xs text-white/60">I’ll send it to your email shortly.</p>
         )}
       </div>

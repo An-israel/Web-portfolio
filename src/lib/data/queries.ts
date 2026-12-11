@@ -22,6 +22,7 @@ import type {
   Post,
   Book,
 } from '@/types';
+import { isLive, resolveCard, type LinkCatalog, type LinkRow } from '@/lib/link-cards';
 
 // ------------------------------------------------------------
 // Server-side public reads (cookie-free, so pages can be cached).
@@ -185,8 +186,21 @@ export const fetchTrustedBrands = () => publishedRows<TrustedBrand>('trusted_bra
 // ---------- Link in bio ----------
 
 /** Public columns only — destination URLs stay on the server (see /go/[id] and /api/subscribe). */
-export const LINK_PUBLIC_COLUMNS = 'id, kind, title, description, image_url, price, button_label';
+export const LINK_PUBLIC_COLUMNS = 'id, kind, title, description, image_url, price, button_label, ref, starts_at, ends_at';
 
+/** The site items link cards can point at — only fetched for the kinds in use. */
+export async function fetchLinkCatalog(kinds: Iterable<string>): Promise<LinkCatalog> {
+  const need = new Set(kinds);
+  const [books, courses, coaching, posts] = await Promise.all([
+    need.has('book') ? fetchBooks() : [],
+    need.has('course') ? fetchCourses() : [],
+    need.has('coaching') ? fetchCoachingOffers() : [],
+    need.has('post') ? fetchPosts() : [],
+  ]);
+  return { books, courses, coaching, posts };
+}
+
+/** Cards for /links: published, inside their schedule, filled in from the site. */
 export async function fetchLinkItems(): Promise<LinkItem[]> {
   if (!SUPABASE_CONFIGURED) return [];
   try {
@@ -197,16 +211,10 @@ export async function fetchLinkItems(): Promise<LinkItem[]> {
       .order('sort_order', { ascending: true })
       .order('created_at', { ascending: false });
     if (error || !data) return [];
-    // Copy only the public fields, so a destination URL can never reach the browser.
-    return (data as unknown as LinkItem[]).map((r) => ({
-      id: r.id,
-      kind: r.kind,
-      title: r.title,
-      description: r.description,
-      image_url: r.image_url,
-      price: r.price,
-      button_label: r.button_label,
-    }));
+    const rows = (data as unknown as LinkRow[]).filter((r) => isLive(r));
+    const catalog = await fetchLinkCatalog(rows.map((r) => r.kind));
+    // resolveCard returns only public fields, so a destination URL never reaches the browser.
+    return rows.map((r) => resolveCard(r, catalog)?.card).filter((c): c is LinkItem => Boolean(c));
   } catch {
     return [];
   }

@@ -6,7 +6,7 @@ import { Gift, X } from 'lucide-react';
 import { SubscribeForm } from './SubscribeForm';
 import type { LinkItem } from '@/types';
 
-export function FreebieCard({ item }: { item: LinkItem }) {
+export function FreebieCard({ item, preview }: { item: LinkItem; preview?: boolean }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -23,7 +23,7 @@ export function FreebieCard({ item }: { item: LinkItem }) {
         </div>
         <div className="min-w-0 flex-1 py-1">
           <span className="inline-block rounded-full bg-[var(--red)] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-white">
-            Free
+            {item.badge || 'Free'}
           </span>
           <p className="mt-1.5 font-display text-[17px] font-semibold leading-snug text-white">{item.title}</p>
           {item.description && <p className="mt-0.5 text-[13px] leading-snug text-white/60 line-clamp-2">{item.description}</p>}
@@ -38,7 +38,15 @@ export function FreebieCard({ item }: { item: LinkItem }) {
               <X className="w-4 h-4" />
             </button>
           </div>
-          <SubscribeForm freebieId={item.id} cta="Get it" compact autoFocus />
+          <SubscribeForm
+            freebieId={item.kind === 'freebie' ? item.id : undefined}
+            resource={item.resource ?? undefined}
+            linkId={item.kind === 'resource' ? item.id : undefined}
+            cta="Get it"
+            compact
+            autoFocus={!preview}
+            preview={preview}
+          />
         </div>
       ) : (
         <button
