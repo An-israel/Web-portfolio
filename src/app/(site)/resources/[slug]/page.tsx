@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Check, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, FileText } from 'lucide-react';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import { JsonLd } from '@/components/site/JsonLd';
 import { ResourceDownloadButton } from '@/components/site/ResourceDownloadButton';
 import { FREE_RESOURCES, categoryLabel, findFreeResource } from '@/lib/free-resources';
 import { FREE_RESOURCE_DETAILS } from '@/lib/free-resources-details';
-import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
+import { PERSON_ID, absUrl, breadcrumbLd, graph, metaDescription } from '@/lib/seo';
 import { m } from '@/lib/links';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,17 +18,13 @@ export function generateStaticParams() {
   return FREE_RESOURCES.map((x) => ({ slug: x.slug }));
 }
 
-const describe = (title: string, subtitle: string, intro: string) => {
-  const s = `${subtitle}. ${intro}`;
-  return s.length <= 158 ? s : `${s.slice(0, 155).replace(/\s+\S*$/, '')}…`;
-};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const x = findFreeResource(slug);
   if (!x) return {};
   const d = FREE_RESOURCE_DETAILS[slug];
-  const description = describe(x.title, x.subtitle, d?.intro ?? '');
+  const description = d?.seo ?? metaDescription(`${x.subtitle}. ${d?.intro ?? ''}`);
   return {
     title: `${x.title} — Free PDF`,
     description,
@@ -52,10 +48,12 @@ export default async function ResourcePage({ params }: Props) {
   const related = FREE_RESOURCES.filter((r) => r.category === x.category && r.slug !== x.slug)
     .sort((a, b) => Math.abs(a.n - x.n) - Math.abs(b.n - x.n))
     .slice(0, 4);
+  const excerpt = d.kind === 'excerpt';
+  const kindLabel = excerpt ? 'book excerpt' : d.prompts ? 'prompt pack' : 'guide';
   const facts = [
     `${d.pages}-page PDF`,
-    d.prompts ? `${d.prompts} copy-paste prompts` : null,
-    d.steps ? `${d.steps} step-by-step actions` : null,
+    d.prompts && !excerpt ? `${d.prompts} copy-paste ${d.prompts === 1 ? 'prompt' : 'prompts'}` : null,
+    d.steps ? `${d.steps} step-by-step ${d.steps === 1 ? 'action' : 'actions'}` : null,
     'Free — instant download',
   ].filter(Boolean) as string[];
 
@@ -73,7 +71,7 @@ export default async function ResourcePage({ params }: Props) {
       isAccessibleForFree: true,
       encodingFormat: 'application/pdf',
       numberOfPages: d.pages,
-      learningResourceType: d.prompts ? 'Prompt pack' : 'Guide',
+      learningResourceType: excerpt ? 'Book excerpt' : d.prompts ? 'Prompt pack' : 'Guide',
       about: categoryLabel(x.category),
       keywords: [categoryLabel(x.category), ...d.outline.slice(0, 5)].join(', '),
       author: { '@id': PERSON_ID },
@@ -135,9 +133,17 @@ export default async function ResourcePage({ params }: Props) {
 
               <section className="mt-14" aria-labelledby="about">
                 <h2 id="about" className="font-display text-2xl font-bold tracking-tight text-white">
-                  About this {d.prompts ? 'prompt pack' : 'guide'}
+                  About this {kindLabel}
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-white/70">{d.intro}</p>
+                {d.book && (
+                  <Link
+                    href={m(`/books/${d.book}`)}
+                    className="mt-5 inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4 hover:text-[var(--red)]"
+                  >
+                    Get the full book <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
               </section>
 
               {d.outline.length > 0 && (

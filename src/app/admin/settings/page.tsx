@@ -324,7 +324,7 @@ export default function SettingsAdmin() {
             <div className="grid grid-cols-2 gap-3">
               <Field label="Products shipped" v={stats.products_shipped} on={(v) => setStats({ ...stats, products_shipped: v })} />
               <Field label="Years building" v={stats.years_building} on={(v) => setStats({ ...stats, years_building: v })} />
-              <Field label="Stack depth" v={stats.stack_depth} on={(v) => setStats({ ...stats, stack_depth: v })} />
+              <Field label="Disciplines (number)" v={stats.stack_depth} on={(v) => setStats({ ...stats, stack_depth: v })} />
               <Field label="Response time" v={stats.response_time} on={(v) => setStats({ ...stats, response_time: v })} />
             </div>
           </div>

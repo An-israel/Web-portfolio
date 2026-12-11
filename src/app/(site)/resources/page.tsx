@@ -4,6 +4,7 @@ import { PageHero } from '@/components/site/PageHero';
 import { ResourceGrid } from '@/components/site/ResourceGrid';
 import { SectionHead } from '@/components/site/SectionHead';
 import { FreeResourceLibrary } from '@/components/site/FreeResourceLibrary';
+import { ResourceCards } from '@/components/site/ResourceCards';
 import { fetchResources } from '@/lib/data/queries';
 import { FREE_RESOURCES } from '@/lib/free-resources';
 import { m } from '@/lib/links';
@@ -51,7 +52,7 @@ export default async function ResourcesPage() {
       />
       <section className="px-4 sm:px-6">
         <div className="mx-auto max-w-[1280px]">
-          <Suspense>
+          <Suspense fallback={<ResourceCards items={FREE_RESOURCES} />}>
             <FreeResourceLibrary />
           </Suspense>
         </div>
