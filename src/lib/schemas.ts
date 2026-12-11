@@ -84,6 +84,8 @@ export const subscribeApiSchema = z.object({
   email: z.string().trim().toLowerCase().email('Enter a valid email').max(200),
   name: z.string().trim().max(120).optional().or(z.literal('')),
   freebie_id: z.string().uuid().optional(),
+  /** The /links card the sign-up came from (resource / signup cards), for its click count. */
+  link_id: z.string().uuid().optional(),
   /** Slug of one of the 100 free resources (src/lib/free-resources.ts). */
   resource: z.string().regex(/^[a-z0-9-]{1,120}$/).optional(),
   website: z.string().max(0).optional(), // honeypot — must be empty

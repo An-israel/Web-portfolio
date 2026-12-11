@@ -293,17 +293,39 @@ export interface ContactMessage {
   created_at: string;
 }
 
-export type LinkKind = 'link' | 'banner' | 'product' | 'freebie';
+export type LinkKind =
+  | 'link'
+  | 'banner'
+  | 'product'
+  | 'freebie'
+  | 'book'
+  | 'course'
+  | 'coaching'
+  | 'post'
+  | 'resource'
+  | 'signup';
 
-/** A link-in-bio entry as the public page sees it (no destination URL, no click count). */
+/** How a card looks on /links (several kinds share a look). */
+export type LinkDisplay = 'button' | 'banner' | 'product' | 'freebie' | 'signup';
+
+/**
+ * A link-in-bio card ready to show: catalog cards (book, course…) are already
+ * filled in from the item they point at. Never carries the destination URL —
+ * clicks go through /go/[id] and downloads through /api/subscribe.
+ */
 export interface LinkItem {
   id: string;
   kind: LinkKind;
+  display: LinkDisplay;
   title: string;
   description: string | null;
   image_url: string | null;
   price: string | null;
   button_label: string | null;
+  /** Small label above the title, e.g. "Book", "Course", "Free". */
+  badge: string | null;
+  /** For kind 'resource': the free resource's slug (email gate → signed download). */
+  resource: string | null;
 }
 
 export interface Subscriber {
