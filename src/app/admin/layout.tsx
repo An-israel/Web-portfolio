@@ -24,6 +24,8 @@ import {
   PenLine,
   BookMarked,
   UserPlus,
+  MessagesSquare,
+  MousePointerClick,
   Menu,
   X,
 } from 'lucide-react';
@@ -49,6 +51,7 @@ const NAV: NavItem[] = [
   { href: adm('/testimonials'), label: 'Testimonials', icon: MessageSquareQuote, exact: false },
   { section: 'ANYISRAEL.COM' },
   { href: adm('/blog'), label: 'Blog', icon: PenLine, exact: false },
+  { href: adm('/comments'), label: 'Comments', icon: MessagesSquare, exact: false },
   { href: adm('/books'), label: 'Books', icon: BookMarked, exact: false },
   { href: adm('/links'), label: 'Link in bio', icon: Link2, exact: false },
   { href: adm('/subscribers'), label: 'Subscribers', icon: UserPlus, exact: false },
@@ -58,6 +61,7 @@ const NAV: NavItem[] = [
   { href: adm('/brands'), label: 'Brands', icon: BadgeCheck, exact: false },
   { section: 'SITE' },
   { href: adm('/settings'), label: 'Settings', icon: Settings, exact: false },
+  { href: adm('/downloads'), label: 'Downloads & clicks', icon: MousePointerClick, exact: false },
   { href: adm('/analytics'), label: 'Analytics', icon: BarChart3, exact: false },
 ];
 

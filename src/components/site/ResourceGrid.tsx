@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import { ArrowUpRight, Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { m } from '@/lib/links';
 import type { Resource } from '@/types';
 
 /** Category pills + resource cards (free downloads and paid products). */
@@ -51,7 +52,7 @@ export function ResourceGrid({ items }: { items: Resource[] }) {
               <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white">{r.title}</h3>
               {r.description && <p className="mt-3 text-[var(--mist)] leading-relaxed flex-1">{r.description}</p>}
               {r.file_url && (
-                <a href={r.file_url} target="_blank" rel="noopener noreferrer" className={cn('mt-6 self-start', r.is_free ? 'btn-ghost' : 'btn-primary')}>
+                <a href={m(`/out/resource/${r.id}`)} target="_blank" rel="noopener nofollow" className={cn('mt-6 self-start', r.is_free ? 'btn-ghost' : 'btn-primary')}>
                   {r.is_free ? (
                     <>
                       Get it free <Download className="w-4 h-4" />
