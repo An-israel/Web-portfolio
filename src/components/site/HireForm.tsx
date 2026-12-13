@@ -67,16 +67,16 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
 
   function validateStep(s: number): boolean {
     const e: Record<string, string> = {};
-    if (s === 1 && !form.project_type) e.project_type = 'Pick what you need so I can scope it.';
+    if (s === 1 && !form.project_type) e.project_type = 'Pick what you need so we can scope it.';
     if (s === 2) {
       if (!isSalaryRole && !form.budget_range) e.budget_range = 'Choose a budget range.';
       if (!form.timeline) e.timeline = 'Choose a timeline.';
       if (form.description.trim().length < 30)
-        e.description = 'Give me at least a sentence or two (30+ characters).';
+        e.description = 'Give us at least a sentence or two (30+ characters).';
     }
     if (s === 3) {
-      if (!form.full_name.trim()) e.full_name = 'Tell me your name.';
-      if (!EMAIL_RE.test(form.email)) e.email = 'Enter a valid email so I can reply.';
+      if (!form.full_name.trim()) e.full_name = 'Tell us your name.';
+      if (!EMAIL_RE.test(form.email)) e.email = 'Enter a valid email so we can reply.';
     }
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -146,7 +146,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
   );
 
   const whatsAppSummary = [
-    `Hi Aniekan, I tried to send this from your website:`,
+    `Hi SwiftCreator, I tried to send this from your website:`,
     `Need: ${form.project_type}`,
     `Budget: ${isSalaryRole ? 'Salary role' : form.budget_range || '—'}`,
     `Timeline: ${form.timeline || '—'}`,
@@ -162,7 +162,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
           <PulseLine className="mb-10" />
           <h1 className="font-display text-5xl sm:text-6xl text-[var(--platinum)]">Received.</h1>
           <p className="mt-6 text-lg text-[var(--mist)]">
-            I read every inquiry personally. You&apos;ll hear from me within 24 hours — check{' '}
+            We read every inquiry personally. You&apos;ll hear from us within 24 hours — check{' '}
             <span className="text-[var(--platinum)]">{form.email}</span>.
           </p>
           <Link
@@ -190,7 +190,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
             </MonoLabel>
           </div>
           <ul className="mt-10 space-y-3">
-            {['Direct line — no account managers', 'Reply within 24 hours', 'NDA-friendly'].map(
+            {['Business websites live in 24 hours', 'Talk directly to the team — no account managers', 'Reply within 24 hours', 'NDA-friendly'].map(
               (line) => (
                 <li key={line} className="flex items-center gap-3">
                   <Check className="w-4 h-4 text-[var(--silver)] shrink-0" />
@@ -342,7 +342,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
               {submitError === 'failed' ? (
                 <div className="mt-6 rounded-md border border-[var(--danger)]/50 p-4">
                   <p className="text-sm text-[var(--platinum)]">
-                    Your message didn&apos;t send — nothing was saved. Please try again, or send it to me
+                    Your message didn&apos;t send — nothing was saved. Please try again, or send it to us
                     directly on WhatsApp (your answers are filled in for you).
                   </p>
                   <a
@@ -398,7 +398,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
               <button
                 onClick={submit}
                 disabled={submitting}
-                className="w-full rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-white px-6 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
+                className="w-full rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-[var(--on-red)] px-6 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
               >
                 {submitting ? 'Sending…' : 'Send inquiry'}
               </button>

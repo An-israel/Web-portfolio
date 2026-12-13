@@ -57,7 +57,7 @@ export function ContactForm({ whatsapp }: { whatsapp: string }) {
   if (state === 'sent') {
     return (
       <div className="glass rounded-[32px] p-10 sm:p-14">
-        <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--red)] text-white">
+        <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--red)] text-[var(--on-red)]">
           <Check className="w-7 h-7" />
         </span>
         <h2 className="mt-8 font-display text-4xl font-bold tracking-tight text-white">Message received.</h2>

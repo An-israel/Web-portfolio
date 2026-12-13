@@ -22,7 +22,7 @@ export function FreebieCard({ item, preview }: { item: LinkItem; preview?: boole
           )}
         </div>
         <div className="min-w-0 flex-1 py-1">
-          <span className="inline-block rounded-full bg-[var(--red)] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-white">
+          <span className="inline-block rounded-full bg-[var(--red)] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--on-red)]">
             {item.badge || 'Free'}
           </span>
           <p className="mt-1.5 font-display text-[17px] font-semibold leading-snug text-white">{item.title}</p>
@@ -51,7 +51,7 @@ export function FreebieCard({ item, preview }: { item: LinkItem; preview?: boole
       ) : (
         <button
           onClick={() => setOpen(true)}
-          className="mt-3 w-full rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-[var(--red)] hover:text-white"
+          className="mt-3 w-full rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-[var(--red)] hover:text-[var(--on-red)]"
         >
           {item.button_label || 'Get it free'}
         </button>

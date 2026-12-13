@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!design) return { title: 'Not found' };
   return {
     title: `${design.title} — Design`,
-    description: design.summary || `${design.category} design by Aniekan Israel.`,
+    description: design.summary || `${design.category} design by SwiftCreator.`,
     alternates: { canonical: p(`/designs/${design.slug}`) },
   };
 }

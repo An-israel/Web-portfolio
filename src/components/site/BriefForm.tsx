@@ -210,7 +210,7 @@ function BriefFormInner({
         body: JSON.stringify(form),
       });
       if (res.status === 409) {
-        setSubmitError('This brief has already been submitted. Reach out to me if you need to change anything.');
+        setSubmitError('This brief has already been submitted. Reach out to us if you need to change anything.');
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
@@ -243,7 +243,7 @@ function BriefFormInner({
               href={p('/designs')}
               className="rounded-full border border-white/30 px-7 py-3.5 text-sm font-medium text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--obsidian)] transition-colors"
             >
-              See my design work
+              See our design work
             </Link>
             <Link
               href={p('/coaching')}
@@ -270,7 +270,7 @@ function BriefFormInner({
             Hi {firstName}, let&apos;s plan your website.
           </h1>
           <p className="mt-5 text-[var(--mist)]">
-            The more detail you give, the better I can shape your site. Your answers save
+            The more detail you give, the better we can shape your site. Your answers save
             automatically on this device — close the tab and come back to this link anytime.
           </p>
           <ol className="mt-8 hidden lg:block space-y-2">
@@ -325,7 +325,7 @@ function BriefFormInner({
               <Field label="Industry *" value={form.industry} onChange={(v) => set('industry', v)} error={errors.industry} placeholder="e.g. Fashion, Real estate, Restaurant, Consulting" />
               <Field label="Slogan / tagline" value={form.tagline} onChange={(v) => set('tagline', v)} placeholder="If you have one" />
               <Area
-                label="Tell me about your business *"
+                label="Tell us about your business *"
                 hint="What do you do, what do you sell or offer, how did you start, and what makes you different? Write as much as you like."
                 rows={8}
                 value={form.business_description}
@@ -345,7 +345,7 @@ function BriefFormInner({
               </div>
               <Field label="Current website (if any)" value={form.existing_website} onChange={(v) => set('existing_website', v)} placeholder="https://" />
               <Area label="Social media handles / links" value={form.socials} onChange={(v) => set('socials', v)} rows={2} placeholder="Instagram, Facebook, TikTok, LinkedIn…" />
-              <Area label="Competitors or similar businesses" value={form.competitors} onChange={(v) => set('competitors', v)} rows={2} hint="Names or links — helps me see your market." />
+              <Area label="Competitors or similar businesses" value={form.competitors} onChange={(v) => set('competitors', v)} rows={2} hint="Names or links — helps us see your market." />
             </div>
           )}
 
@@ -404,7 +404,7 @@ function BriefFormInner({
 
           {step === 3 && (
             <div className="space-y-10">
-              <Group label="Websites you like" hint="Share links to sites you love (any industry) and tell me exactly what you like — the colours, layout, fonts, photos, how it feels.">
+              <Group label="Websites you like" hint="Share links to sites you love (any industry) and tell us exactly what you like — the colours, layout, fonts, photos, how it feels.">
                 <div className="space-y-4">
                   {form.inspirations.map((insp, i) => (
                     <div key={i} className="rounded-md border border-[var(--steel)] p-4 space-y-3">
@@ -451,7 +451,7 @@ function BriefFormInner({
               </Group>
 
               <Field label="Brand colours" value={form.colors} onChange={(v) => set('colors', v)} placeholder="e.g. navy and gold, or ‘use my logo colours’" />
-              <Area label="Describe the look you want" hint="Paint me a picture — how should people feel when they land on your site?" rows={5} value={form.look_notes} onChange={(v) => set('look_notes', v)} />
+              <Area label="Describe the look you want" hint="Paint us a picture — how should people feel when they land on your site?" rows={5} value={form.look_notes} onChange={(v) => set('look_notes', v)} />
               <Area label="Anything you don’t like?" rows={3} value={form.dislikes} onChange={(v) => set('dislikes', v)} placeholder="Colours, styles or websites to avoid" />
 
               <Group label="Upload files" hint="Your logo, brand guide, photos, or screenshots of designs you like. Images or PDFs, up to 10MB each.">
@@ -463,7 +463,7 @@ function BriefFormInner({
           {step === 4 && (
             <div className="space-y-10">
               <p className="text-[var(--mist)]">
-                Beyond the website, I also help businesses look their best everywhere. Tick anything
+                Beyond the website, we also help businesses look their best everywhere. Tick anything
                 you&apos;d like included — I&apos;ll add it to your proposal.
               </p>
 
@@ -488,7 +488,7 @@ function BriefFormInner({
               </Group>
 
               {showcase.length > 0 && (
-                <Group label="Some of my design work">
+                <Group label="Some of our design work">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {showcase.map((d) => (
                       <Link key={d.slug} href={p(`/designs/${d.slug}`)} target="_blank" className="group block">
@@ -528,7 +528,7 @@ function BriefFormInner({
                   className={inputCls('mt-3')}
                 />
               </Group>
-              <Area label="Anything else I should know?" rows={4} value={form.anything_else} onChange={(v) => set('anything_else', v)} />
+              <Area label="Anything else we should know?" rows={4} value={form.anything_else} onChange={(v) => set('anything_else', v)} />
 
               <div>
                 <MonoLabel>QUICK CHECK</MonoLabel>
@@ -582,7 +582,7 @@ function BriefFormInner({
               <button
                 onClick={submit}
                 disabled={submitting}
-                className="flex-1 sm:flex-none rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-white px-8 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
+                className="flex-1 sm:flex-none rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-[var(--on-red)] px-8 py-4 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
               >
                 {submitting ? 'Sending…' : 'Send my brief'}
               </button>

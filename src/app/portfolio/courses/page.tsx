@@ -17,7 +17,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Courses — Web Development, Design, Content & Video',
   description:
-    'Learn directly from Aniekan Israel — web development, graphic design, content & copywriting, and videography. Practical, project-based training that gets you job-ready.',
+    'SwiftCreator Academy: learn directly from founder Aniekan Israel — web development, graphic design, content & copywriting, and videography. Practical, project-based training that gets you job-ready.',
   alternates: { canonical: p('/courses') },
 };
 
@@ -33,7 +33,7 @@ export default async function CoachingPage() {
   const jsonLd = graph(
     {
       '@type': 'ItemList',
-      name: 'Courses by Aniekan Israel',
+      name: 'SwiftCreator Academy — courses by Aniekan Israel',
       itemListElement: courses.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
@@ -59,7 +59,7 @@ export default async function CoachingPage() {
       {/* Hero */}
       <PageHero
         eyebrow="COURSES"
-        title="Learn the skills I use to"
+        title="Learn the skills we use to"
         accent="ship."
         intro="Practical, project-based coaching — no fluff. You finish with real skills and work you can show. Pick a track, secure your spot, and let’s build."
       />
@@ -147,8 +147,8 @@ export default async function CoachingPage() {
         <div className="max-w-[760px] mx-auto px-6 lg:px-8 py-16 text-center">
           <PulseLine className="mb-8 max-w-sm mx-auto" />
           <p className="text-[var(--mist)]">
-            Questions before you enrol? Message me on WhatsApp at{' '}
-            <span className="text-[var(--platinum)]">{settings.whatsapp_number}</span> — I reply
+            Questions before you enrol? Message us on WhatsApp at{' '}
+            <span className="text-[var(--platinum)]">{settings.whatsapp_number}</span> — we reply
             personally.
           </p>
         </div>

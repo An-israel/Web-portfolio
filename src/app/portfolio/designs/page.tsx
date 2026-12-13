@@ -9,7 +9,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Designs',
-  description: 'Brand identities, posters, social campaigns and interfaces designed by Aniekan Israel.',
+  description: 'Brand identities, posters, social campaigns and interfaces designed by SwiftCreator.',
   alternates: { canonical: p('/designs') },
 };
 

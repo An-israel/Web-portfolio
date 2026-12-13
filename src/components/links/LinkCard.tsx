@@ -41,7 +41,7 @@ export function LinkCard({ item, preview }: { item: LinkItem; preview?: boolean 
               <p className="mt-2 font-display text-xl font-bold leading-tight text-white">{item.title}</p>
               {item.description && <p className="mt-1 text-[13px] text-white/70 line-clamp-2">{item.description}</p>}
             </div>
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-black transition-all group-hover:rotate-45 group-hover:bg-[var(--red)] group-hover:text-white">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-black transition-all group-hover:rotate-45 group-hover:bg-[var(--red)] group-hover:text-[var(--on-red)]">
               <ArrowUpRight className="h-5 w-5" />
             </span>
           </div>
@@ -72,7 +72,7 @@ export function LinkCard({ item, preview }: { item: LinkItem; preview?: boolean 
           </div>
           <a
             href={href}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-[var(--red)] hover:text-white"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-[var(--red)] hover:text-[var(--on-red)]"
           >
             {item.button_label || 'Buy now'} <ArrowUpRight className="h-4 w-4" />
           </a>

@@ -65,7 +65,7 @@ export function ImageSlider({ images, title, aspect = 'aspect-[16/10]' }: { imag
               onClick={() => go(active + d)}
               aria-label={d < 0 ? 'Previous image' : 'Next image'}
               className={cn(
-                'glass absolute top-1/2 -translate-y-1/2 h-12 w-12 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[var(--red)]',
+                'glass absolute top-1/2 -translate-y-1/2 h-12 w-12 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[var(--red)] hover:text-[var(--on-red)]',
                 d < 0 ? 'left-5' : 'right-5'
               )}
             >
