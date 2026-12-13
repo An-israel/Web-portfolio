@@ -1,5 +1,5 @@
 // ------------------------------------------------------------
-// What I sell to clients. Drives the home Services section, the
+// What SwiftCreator sells to clients. Drives the home Services section, the
 // /services page, and the “What do you need?” options on /hire.
 // ------------------------------------------------------------
 
@@ -15,9 +15,9 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     key: 'website',
-    title: 'Business website',
-    summary: 'A fast, professional website that explains what you do and turns visitors into enquiries.',
-    includes: ['Custom design — no templates', 'Mobile-first and fast', 'Contact form & WhatsApp button', 'SEO basics and Google setup'],
+    title: 'Business website in 24 hours',
+    summary: 'A fast, professional website that explains what you do and turns visitors into enquiries — live within 24 hours of getting your content.',
+    includes: ['Custom design — no templates', 'Live in 24 hours', 'Mobile-first, fast, WhatsApp button', 'SEO basics and Google setup'],
     idealFor: 'Service businesses, consultants, clinics, agencies, churches and NGOs.',
   },
   {
@@ -43,6 +43,14 @@ export const SERVICES: Service[] = [
     monthly: true,
   },
   {
+    key: 'ads',
+    title: 'Ads that bring customers',
+    summary: 'Scroll-stopping ad designs and campaigns on Instagram, Facebook and TikTok, pointed at a page built to convert.',
+    includes: ['Ad strategy & audience setup', 'Ad designs & short videos', 'Campaign management', 'Clear monthly reporting'],
+    idealFor: 'Businesses posting every day but not getting enough enquiries or sales.',
+    monthly: true,
+  },
+  {
     key: 'webapp',
     title: 'Web apps & AI products',
     summary: 'Custom platforms, dashboards and AI tools — from idea to a live product.',
@@ -52,7 +60,7 @@ export const SERVICES: Service[] = [
   {
     key: 'care',
     title: 'Website care & hosting',
-    summary: 'I keep your site online, secure and up to date so you never touch the tech.',
+    summary: 'We keep your site online, secure and up to date so you never touch the tech.',
     includes: ['Domain, hosting & business email', 'Updates, backups & security', 'Small content changes', 'Monthly check-ups'],
     idealFor: 'Anyone who wants their website handled for them.',
     monthly: true,

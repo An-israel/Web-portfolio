@@ -76,7 +76,9 @@
 
   /* The brand red — used sparingly */
   --red: #ff0000;
-  --red-soft: rgba(255, 0, 0, 0.14);
+  --red-rgb: 255, 0, 0;          /* same colour, for rgba() glows */
+  --red-soft: rgba(var(--red-rgb), 0.14);
+  --on-red: #ffffff;             /* text on an accent background */
 
   /* Glass */
   --glass: rgba(255, 255, 255, 0.05);
@@ -214,7 +216,7 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-4px);
   background: var(--glass-strong);
   border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 80px -30px rgba(255, 0, 0, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 80px -30px rgba(var(--red-rgb), 0.25);
 }
 
 /* Ambient light behind the glass: a soft red glow and a white haze */
@@ -224,7 +226,7 @@ h1, h2, h3, h4, h5, h6 {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60vw 50vh at 85% -10%, rgba(255, 0, 0, 0.16), transparent 70%),
+    radial-gradient(60vw 50vh at 85% -10%, rgba(var(--red-rgb), 0.16), transparent 70%),
     radial-gradient(50vw 50vh at -10% 110%, rgba(255, 255, 255, 0.06), transparent 70%),
     var(--obsidian);
 }
@@ -243,7 +245,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.9rem;
   transition: background 0.25s, color 0.25s, transform 0.25s;
 }
-.btn-primary:hover { background: var(--red); color: #fff; transform: translateY(-1px); }
+.btn-primary:hover { background: var(--red); color: var(--on-red); transform: translateY(-1px); }
 .btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -308,13 +310,13 @@ html.lenis, html.lenis body { height: auto; }
   height: 6px;
   border-radius: 9999px;
   background: var(--red);
-  box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.5);
+  box-shadow: 0 0 0 0 rgba(var(--red-rgb), 0.5);
   animation: dot-pulse 2s ease-out infinite;
 }
 @keyframes dot-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.45); }
-  70%  { box-shadow: 0 0 0 8px rgba(255, 0, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(var(--red-rgb), 0.45); }
+  70%  { box-shadow: 0 0 0 8px rgba(var(--red-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--red-rgb), 0); }
 }
 
 /* Reveal-on-scroll baseline (JS toggles .is-visible) */
@@ -340,7 +342,7 @@ html.lenis, html.lenis body { height: auto; }
 ::-webkit-scrollbar-thumb:hover { background: var(--mist); }
 
 /* Selection */
-::selection { background: var(--red); color: #fff; }
+::selection { background: var(--red); color: var(--on-red); }
 
 /* Focus — silver outline, always visible for keyboard */
 :focus-visible {
@@ -416,7 +418,7 @@ html.lenis, html.lenis body { height: auto; }
   }
   .link-button:hover {
     transform: translateY(-2px);
-    border-color: rgba(255, 0, 0, 0.6);
+    border-color: rgba(var(--red-rgb), 0.6);
     background-color: rgba(255, 255, 255, 0.07);
   }
   .link-button:active {
@@ -491,3 +493,14 @@ html.lenis, html.lenis body { height: auto; }
 .post-body pre { background: #0a0a0a; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 1.1em 1.3em; overflow-x: auto; font-size: 0.9rem; line-height: 1.6; }
 .post-body pre code { background: none; padding: 0; }
 .post-body hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.15); margin: 2.5em 0; }
+
+/* ------------------------------------------------------------
+   SwiftCreator (the portfolio / agency site): golden yellow
+   instead of red. Everything that uses var(--red) follows.
+   ------------------------------------------------------------ */
+.theme-swift {
+  --red: #ffd159;
+  --red-rgb: 255, 209, 89;
+  --red-soft: rgba(var(--red-rgb), 0.14);
+  --on-red: #0a0a0a;
+}

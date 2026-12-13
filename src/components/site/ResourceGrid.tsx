@@ -42,7 +42,7 @@ export function ResourceGrid({ items }: { items: Resource[] }) {
                   <span className="font-display text-7xl font-bold text-white/10">{r.title.charAt(0)}</span>
                 </div>
               )}
-              <span className={cn('absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold', r.is_free ? 'bg-white text-black' : 'bg-[var(--red)] text-white')}>
+              <span className={cn('absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold', r.is_free ? 'bg-white text-black' : 'bg-[var(--red)] text-[var(--on-red)]')}>
                 {r.is_free ? 'Free' : r.price || 'Paid'}
               </span>
             </div>

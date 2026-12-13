@@ -24,7 +24,7 @@ export function LinksView({ s, items, preview }: { s: SiteSettings; items: LinkI
   // The two built-in buttons that are always useful, after your own entries.
   const builtIn = [
     { href: m('/') || '/', title: 'My website', sub: 'anyisrael.com' },
-    { href: p('/'), title: 'Portfolio', sub: 'Websites, brands & apps I’ve built' },
+    { href: p('/'), title: 'SwiftCreator', sub: 'My studio — websites in 24 hours, design & ads' },
   ];
 
   return (
@@ -54,7 +54,7 @@ export function LinksView({ s, items, preview }: { s: SiteSettings; items: LinkI
                       target={x.name === 'mail' ? undefined : '_blank'}
                       rel="noopener noreferrer"
                       aria-label={x.label}
-                      className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition-all hover:-translate-y-0.5 hover:border-[var(--red)] hover:bg-[var(--red)] hover:text-white"
+                      className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition-all hover:-translate-y-0.5 hover:border-[var(--red)] hover:bg-[var(--red)] hover:text-[var(--on-red)]"
                     >
                       <SocialIcon name={x.name} className="h-[18px] w-[18px]" />
                     </a>

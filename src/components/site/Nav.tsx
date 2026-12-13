@@ -7,9 +7,14 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { p } from '@/lib/links';
 import { PORTFOLIO_NAV, type NavLink } from '@/lib/nav';
+import { SwiftLogo } from './SwiftLogo';
 
-/** Wordmark, or the uploaded logo from Settings. */
-export function Brand({ logoUrl, className }: { logoUrl?: string | null; className?: string }) {
+/** Which brand a page belongs to: the personal site, or SwiftCreator (the portfolio). */
+export type SiteBrand = 'personal' | 'swift';
+
+/** Wordmark, or the uploaded logo from Settings. The portfolio is the SwiftCreator brand. */
+export function Brand({ logoUrl, className, brand = 'personal' }: { logoUrl?: string | null; className?: string; brand?: SiteBrand }) {
+  if (brand === 'swift') return <SwiftLogo className={className} />;
   return logoUrl ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={logoUrl} alt="Aniekan Israel" className={cn('h-7 w-auto', className)} />
@@ -25,8 +30,10 @@ export function Nav({
   links = PORTFOLIO_NAV,
   home = p('/'),
   cta = { href: p('/hire'), label: 'Start a project' },
+  brand = 'personal',
 }: {
   logoUrl?: string | null;
+  brand?: SiteBrand;
   links?: NavLink[];
   home?: string;
   cta?: NavLink;
@@ -66,7 +73,7 @@ export function Nav({
           )}
         >
           <Link href={home} aria-label="Home" onClick={() => setMobileOpen(false)}>
-            <Brand logoUrl={logoUrl} />
+            <Brand logoUrl={logoUrl} brand={brand} />
           </Link>
 
           <div className="hidden md:flex items-center gap-1">

@@ -93,7 +93,7 @@ export function SubscribeForm({
             href={download}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-[var(--red)] hover:text-white transition-colors"
+            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-[var(--red)] hover:text-[var(--on-red)] transition-colors"
           >
             <Download className="w-4 h-4" /> Download now
           </a>
@@ -135,7 +135,7 @@ export function SubscribeForm({
           disabled={state === 'sending'}
           className={cn(
             'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black',
-            'hover:bg-[var(--red)] hover:text-white transition-colors disabled:opacity-60'
+            'hover:bg-[var(--red)] hover:text-[var(--on-red)] transition-colors disabled:opacity-60'
           )}
         >
           {state === 'sending' ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}

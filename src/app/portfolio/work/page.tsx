@@ -9,7 +9,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Work',
-  description: 'Websites, online stores and web apps — designed and built end to end by Aniekan Israel.',
+  description: 'Websites, online stores and web apps — designed and built end to end by SwiftCreator.',
   alternates: { canonical: p('/work') },
 };
 
@@ -32,7 +32,7 @@ export default async function WorkIndexPage() {
         eyebrow="SELECTED WORK"
         title="Products, not"
         accent="promises."
-        intro="Client websites, online stores and products I've designed and built end to end — every one of them live."
+        intro="Client websites, online stores and products we’ve designed and built end to end. Every one of them is live."
       />
       <FilteredShowcase
         items={items}

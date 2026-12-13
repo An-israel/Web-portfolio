@@ -9,12 +9,16 @@ export function ogCard({
   title,
   subtitle,
   image,
+  brand = 'personal',
 }: {
   eyebrow: string;
   title: string;
   subtitle?: string | null;
   image?: string | null;
+  /** 'swift' = the SwiftCreator portfolio: gold accent and agency name. */
+  brand?: 'personal' | 'swift';
 }) {
+  const swift = brand === 'swift';
   const host = SITE_URL.replace(/^https?:\/\//, '');
   // Covers kept in /public (e.g. /covers/x.png) need an absolute URL here.
   const src = image?.startsWith('/') ? `${SITE_URL}${image}` : image;
@@ -53,8 +57,8 @@ export function ogCard({
             ) : null}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', fontSize: 22, letterSpacing: 3, color: '#c7cbd1' }}>
-            <div style={{ display: 'flex', width: 10, height: 10, borderRadius: 10, background: '#c7cbd1', marginRight: 14 }} />
-            ANIEKAN ISRAEL · {host.toUpperCase()}
+            <div style={{ display: 'flex', width: 10, height: 10, borderRadius: 10, background: swift ? '#FFD159' : '#c7cbd1', marginRight: 14 }} />
+            {swift ? 'SWIFTCREATOR · WEBSITES LIVE IN 24 HOURS' : `ANIEKAN ISRAEL · ${host.toUpperCase()}`}
           </div>
         </div>
         {src ? (

@@ -7,9 +7,9 @@ import type { WorkProject, SiteSettings } from "@/types";
 // ------------------------------------------------------------
 
 export const SITE_SETTINGS: SiteSettings = {
-  hero_headline: "Websites and brands that win you customers.",
+  hero_headline: "Your website. Live in 24 hours.",
   hero_subline:
-    "I'm Aniekan — a designer and full-stack engineer. I design brands and build fast, modern websites and web apps for businesses, from the first logo sketch to the live site.",
+    "SwiftCreator is a design and web studio. We build professional websites in 24 hours, design brands people trust, and run ads that bring customers.",
   email: "aniekaneazy@gmail.com",
   github_url: null,
   // Same username everywhere: an_yisrael (Admin → Settings overrides these).
@@ -43,7 +43,7 @@ export const SITE_SETTINGS: SiteSettings = {
   payment_name: "Aniekan Israel",
   whatsapp_number: "07048083756",
   home_approach:
-    "Most people hire a designer, then a developer, then someone to fix what fell between them. I'm all three — brand, interface and the engineering underneath — so your website looks right, works right and ships on time. Self-taught, starting on a phone in Nigeria, now building products used in production.",
+    "Most businesses hire a designer, then a developer, then someone for ads, and pay for everything that falls between them. At SwiftCreator one team handles your brand, your website and your ads, so it all works together and goes live fast.",
   about_principles:
     "Architecture first | Decisions about data, security, and structure come before the first pixel or component. It’s cheaper to think than to rewrite.\n" +
     "Design and code are one craft | I don’t hand a design off to an engineer — I’m both. The interface and the data model get decided together, so the product feels whole.\n" +

@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Start a Project',
   description:
-    'Tell me what you need — a website, online store, brand identity or web app. Direct line, reply within 24 hours.',
+    'Tell SwiftCreator what you need: a website live in 24 hours, a brand identity, ads, an online store or a web app. Fast replies.',
   alternates: { canonical: p('/hire') },
 };
 

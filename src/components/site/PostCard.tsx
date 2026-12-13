@@ -28,7 +28,7 @@ export function PostCard({ post, large }: { post: Post; large?: boolean }) {
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="absolute inset-0 flex items-end bg-[radial-gradient(circle_at_85%_10%,rgba(255,0,0,0.35),transparent_55%)] p-6">
+          <div className="absolute inset-0 flex items-end bg-[radial-gradient(circle_at_85%_10%,rgba(var(--red-rgb),0.35),transparent_55%)] p-6">
             <span className="font-display text-3xl font-bold leading-tight tracking-tight text-white/90 line-clamp-3">{post.title}</span>
           </div>
         )}

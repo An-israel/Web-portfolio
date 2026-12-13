@@ -78,7 +78,7 @@ function ShowcaseChapter({ item, index }: { item: ShowcaseItem; index: number })
         <Link
           href={item.href}
           aria-label={`Open ${item.title}`}
-          className="group/arrow hidden sm:inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-500 hover:bg-[var(--red)] hover:border-[var(--red)] hover:rotate-45"
+          className="group/arrow hidden sm:inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-500 hover:bg-[var(--red)] hover:border-[var(--red)] hover:rotate-45 hover:text-[var(--on-red)]"
         >
           <ArrowUpRight className="w-7 h-7" />
         </Link>
@@ -116,7 +116,7 @@ function ShowcaseChapter({ item, index }: { item: ShowcaseItem; index: number })
             </div>
           ))
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_70%_20%,rgba(255,0,0,0.18),transparent_60%)]">
+          <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_70%_20%,rgba(var(--red-rgb),0.18),transparent_60%)]">
             <span className="font-display text-[clamp(10rem,30vw,24rem)] font-bold leading-none text-white/[0.06] select-none">
               {item.title.charAt(0)}
             </span>

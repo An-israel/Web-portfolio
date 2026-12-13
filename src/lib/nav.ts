@@ -13,7 +13,7 @@ export const PORTFOLIO_NAV: NavLink[] = [
   { href: p('/designs'), label: 'Designs' },
   { href: p('/services'), label: 'Services' },
   { href: p('/courses'), label: 'Courses' },
-  { href: m('/about'), label: 'About' },
+  { href: `${p('/')}#founder`, label: 'About' },
 ];
 
 /** Personal site (anyisrael.com) navigation. */
@@ -24,5 +24,5 @@ export const SITE_NAV: NavLink[] = [
   { href: m('/resources'), label: 'Resources' },
   { href: m('/blog'), label: 'Blog' },
   { href: m('/books'), label: 'Books' },
-  { href: p('/'), label: 'Portfolio' },
+  { href: p('/'), label: 'SwiftCreator' },
 ];

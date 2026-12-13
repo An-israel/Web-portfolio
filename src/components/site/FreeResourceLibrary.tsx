@@ -324,7 +324,7 @@ export function GetResource({ item, onClose }: { item: FreeResource; onClose: ()
                   <button
                     type="submit"
                     disabled={state === 'sending'}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-[var(--red)] hover:text-white disabled:opacity-60"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-[var(--red)] hover:text-[var(--on-red)] disabled:opacity-60"
                   >
                     {state === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
                     Download free PDF

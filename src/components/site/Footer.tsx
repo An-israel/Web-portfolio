@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { MonoLabel } from './MonoLabel';
-import { Brand } from './Nav';
+import { Brand, type SiteBrand } from './Nav';
+import { SWIFT, swiftWhatsApp } from '@/lib/swift';
 import { PORTFOLIO_NAV, type NavLink } from '@/lib/nav';
 import { fetchSiteSettings } from '@/lib/data/queries';
 import { p } from '@/lib/links';
@@ -10,10 +11,12 @@ export async function Footer({
   links = [...PORTFOLIO_NAV, { href: p('/hire'), label: 'Start a project' }],
   cta = { href: p('/hire'), label: 'Start a project' },
   blurb = 'Brand design, websites and web apps — designed and built end to end.',
+  brand = 'personal',
 }: {
   links?: NavLink[];
   cta?: NavLink;
   blurb?: string;
+  brand?: SiteBrand;
 } = {}) {
   const settings = await fetchSiteSettings();
 
@@ -42,16 +45,22 @@ export async function Footer({
             <Link href={cta.href} className="btn-primary">
               {cta.label} <ArrowUpRight className="w-4 h-4" />
             </Link>
-            <a href={`mailto:${settings.email}`} className="btn-ghost">
-              {settings.email}
-            </a>
+            {brand === 'swift' && settings.whatsapp_number ? (
+              <a href={swiftWhatsApp(settings.whatsapp_number)} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                Chat us on WhatsApp
+              </a>
+            ) : (
+              <a href={`mailto:${settings.email}`} className="btn-ghost">
+                {settings.email}
+              </a>
+            )}
           </div>
         </div>
 
         <div className="glass rounded-[28px] p-8 sm:p-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
             <div className="col-span-2 md:col-span-1">
-              <Brand logoUrl={settings.logo_url} />
+              <Brand logoUrl={settings.logo_url} brand={brand} />
               <p className="mt-4 text-sm text-[var(--mist)] max-w-xs">
                 {blurb}
               </p>
@@ -77,6 +86,11 @@ export async function Footer({
               <a href={`mailto:${settings.email}`} className="text-sm text-white/75 hover:text-white transition-colors break-all">
                 {settings.email}
               </a>
+              {brand === 'swift' && settings.whatsapp_number && (
+                <a href={swiftWhatsApp(settings.whatsapp_number)} target="_blank" rel="noopener noreferrer" className="mt-2.5 block text-sm text-white/75 hover:text-white transition-colors">
+                  WhatsApp ↗
+                </a>
+              )}
               {socials.length > 0 && (
                 <ul className="mt-4 space-y-2.5">
                   {socials.map((s) => (
@@ -102,7 +116,9 @@ export async function Footer({
             </div>
           </div>
           <div className="mt-12 pt-6 border-t border-[var(--steel)] flex flex-wrap items-center justify-between gap-3">
-            <MonoLabel className="text-[var(--mist)]">© {new Date().getFullYear()} ANIEKAN ISRAEL</MonoLabel>
+            <MonoLabel className="text-[var(--mist)]">
+              © {new Date().getFullYear()} {brand === 'swift' ? `${SWIFT.name.toUpperCase()} · FOUNDED BY ${SWIFT.founder.toUpperCase()}` : 'ANIEKAN ISRAEL'}
+            </MonoLabel>
             <MonoLabel className="text-[var(--mist)]">LAGOS · WORLDWIDE</MonoLabel>
           </div>
         </div>

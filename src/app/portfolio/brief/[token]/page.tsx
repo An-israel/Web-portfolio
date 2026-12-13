@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Project Brief',
-  description: 'Tell me about your business and the website you want.',
+  description: 'Tell us about your business and the website you want.',
   robots: { index: false, follow: false },
 };
 
@@ -28,8 +28,8 @@ export default async function BriefPage({ params }: { params: Promise<{ token: s
           <PulseLine className="mb-10" />
           <h1 className="font-display text-5xl sm:text-6xl text-[var(--platinum)]">Brief received.</h1>
           <p className="mt-6 text-lg text-[var(--mist)]">
-            Thanks, {brief.client_name.split(' ')[0]} — your brief has already been submitted. I&apos;ll be
-            in touch soon. Need to change something? Just message me.
+            Thanks, {brief.client_name.split(' ')[0]} — your brief has already been submitted. We&apos;ll be
+            in touch soon. Need to change something? Just message us.
           </p>
           <Link
             href={p('/')}

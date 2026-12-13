@@ -11,15 +11,15 @@ import { p } from '@/lib/links';
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Business websites, online stores, brand identity, ongoing brand design, web apps and website care — designed and built end to end by Aniekan Israel.',
+    'Business websites, online stores, brand identity, ongoing brand design, web apps and website care — designed and built end to end by SwiftCreator. Business websites go live in 24 hours.',
   alternates: { canonical: p('/services') },
 };
 
 const STEPS = [
-  ['Tell me what you need', 'Fill in a short form, or I’ll send you a detailed project brief to complete at your own pace.'],
-  ['Get a clear quote', 'I review everything and come back with a plan, timeline and price — usually within 24 hours.'],
-  ['Design, then build', 'You see the design first. Once you’re happy, I build it and keep you updated as it comes together.'],
-  ['Launch and beyond', 'We go live, I show you how to manage it, and I’m on hand for care, updates and new ideas.'],
+  ['Tell us what you need', 'Chat us on WhatsApp or fill in a short form. For bigger projects we send a detailed brief to complete at your own pace.'],
+  ['Get a clear quote', 'We review everything and come back with a plan, timeline and price, usually within a few hours.'],
+  ['Design, then build', 'You see the design first. Once you’re happy, we build it fast and keep you updated as it comes together.'],
+  ['Launch and beyond', 'We go live (a business website within 24 hours), show you how to manage it, and stay on hand for care, ads and new ideas.'],
 ] as const;
 
 export default function ServicesPage() {
@@ -90,10 +90,10 @@ export default function ServicesPage() {
         <div className="max-w-[760px] mx-auto px-6 lg:px-8 py-24 text-center">
           <PulseLine className="mb-8 max-w-sm mx-auto" />
           <h2 className="font-display text-3xl sm:text-4xl text-[var(--platinum)]">Not sure what you need?</h2>
-          <p className="mt-4 text-[var(--mist)]">Tell me about your business and I’ll recommend the right mix.</p>
+          <p className="mt-4 text-[var(--mist)]">Tell us about your business and we’ll recommend the right mix.</p>
           <Link
             href={p('/hire')}
-            className="mt-8 inline-block rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-white px-7 py-3.5 text-sm font-semibold hover:opacity-90"
+            className="mt-8 inline-block rounded-full bg-white text-[#000] hover:bg-[var(--red)] hover:text-[var(--on-red)] px-7 py-3.5 text-sm font-semibold hover:opacity-90"
           >
             Start your project
           </Link>
