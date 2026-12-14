@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { Check, ArrowLeft, ArrowRight, Upload, X, Loader2, FileText, Plus } from 'lucide-react';
+import { Check, Upload, X, Loader2, FileText, Plus } from 'lucide-react';
 import { MonoLabel } from '@/components/site/MonoLabel';
 import { PulseLine } from '@/components/site/PulseLine';
 import { createClient } from '@/lib/supabase/client';
@@ -563,7 +563,6 @@ function BriefFormInner({
                 onClick={() => go(step - 1)}
                 className="group inline-flex items-center gap-2 mono-label text-[var(--mist)] hover:text-[var(--platinum)] transition-colors"
               >
-                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
                 Back
               </button>
             ) : (
@@ -576,7 +575,6 @@ function BriefFormInner({
                 className="group inline-flex items-center gap-2 rounded-md border border-[var(--steel)] hover:border-[var(--silver)] px-6 py-3 text-sm font-medium text-[var(--platinum)] transition-colors"
               >
                 Continue
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
             ) : (
               <button

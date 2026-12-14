@@ -19,7 +19,7 @@ export default async function WorkIndexPage() {
     key: x.id,
     href: p(`/work/${x.slug}`),
     title: x.title,
-    eyebrow: `${x.category}${x.year ? ` · ${x.year}` : ''}`,
+    eyebrow: `${x.category}${x.year ? `, ${x.year}` : ''}`,
     summary: x.one_liner,
     images: showcaseImages(x.cover_image_url, x.gallery_urls),
     tags: x.stack,

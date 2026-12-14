@@ -37,7 +37,7 @@ export const SITE_SETTINGS: SiteSettings = {
   about_intro:
     "I'm Aniekan Israel — I design and build digital products end to end, from the brand and interface down to the backend that runs them.",
   about_story:
-    "I started on a phone in Nigeria — no degree handed to me, no bootcamp. Just relentless building: first design, then full-stack engineering, learning each craft by shipping real things into the world.\n\nToday I'm a final-year student at the University of Nigeria running production software and design work side by side — multi-tenant SaaS, AI pipelines, brand systems, and interfaces used by real people.\n\nMost people pick one lane. I hold the whole picture — strategy, design, frontend, backend, and infrastructure — so nothing falls through the seams. Massive thoughts, massive execution.",
+    "I started on a phone in Nigeria — no degree handed to me, no bootcamp. Just relentless building: first design, then full-stack engineering, learning each craft by finishing work and putting it out into the world.\n\nToday I'm a final-year student at the University of Nigeria running production software and design work side by side — multi-tenant SaaS, AI pipelines, brand systems, and interfaces people use every day.\n\nMost people pick one lane. I hold the whole picture — strategy, design, frontend, backend, and infrastructure — so nothing falls through the seams. Massive thoughts, massive execution.",
   payment_bank: "OPay",
   payment_account: "7048083756",
   payment_name: "Aniekan Israel",
@@ -47,7 +47,7 @@ export const SITE_SETTINGS: SiteSettings = {
   about_principles:
     "Architecture first | Decisions about data, security, and structure come before the first pixel or component. It’s cheaper to think than to rewrite.\n" +
     "Design and code are one craft | I don’t hand a design off to an engineer — I’m both. The interface and the data model get decided together, so the product feels whole.\n" +
-    "Ship, then sharpen | A live product teaches more than a perfect plan. I get it real, then refine against reality.",
+    "Ship, then sharpen | A live product teaches more than a perfect plan. I get it live, then refine it against what users actually do.",
   about_toolbox:
     "Design: Figma, Brand Identity, UI/UX, Typography, Social / Print\n" +
     "Frontend: React, Next.js, TypeScript, Tailwind\n" +

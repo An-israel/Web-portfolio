@@ -24,5 +24,5 @@ export const SITE_NAV: NavLink[] = [
   { href: m('/resources'), label: 'Resources' },
   { href: m('/blog'), label: 'Blog' },
   { href: m('/books'), label: 'Books' },
-  { href: p('/'), label: 'SwiftCreator' },
+  { href: p('/'), label: 'Portfolio' },
 ];

@@ -19,7 +19,7 @@ export default async function DesignsPage() {
     key: d.id,
     href: p(`/designs/${d.slug}`),
     title: d.title,
-    eyebrow: [d.category, d.client, d.year].filter(Boolean).join(' · '),
+    eyebrow: [d.category, d.client, d.year].filter(Boolean).join(', '),
     summary: d.summary,
     images: showcaseImages(d.cover_image_url, d.gallery_urls),
     tags: d.tools,

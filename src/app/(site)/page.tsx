@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
-import { Reveal } from '@/components/site/Reveal';
 import { Showcase } from '@/components/site/Showcase';
 import { Testimonials } from '@/components/site/Testimonials';
 import { HeroPhotos } from '@/components/site/HeroPhotos';
@@ -62,10 +59,6 @@ export default async function Home() {
       <section className="relative flex min-h-[100svh] items-end overflow-hidden lg:items-center">
         {/* Photos — melt into the black on the left and bottom */}
         <div className="absolute inset-x-0 top-0 h-[66svh] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[62%]">
-          <div
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_35%,rgba(255,0,0,0.28),transparent_62%)]"
-            aria-hidden="true"
-          />
           <HeroPhotos photos={heroPhotos} alt="Aniekan Israel" />
         </div>
 
@@ -82,11 +75,11 @@ export default async function Home() {
           <div className="mt-9">
             {ctaExternal ? (
               <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                {settings.me_cta_label} <ArrowUpRight className="w-4 h-4" />
+                {settings.me_cta_label}
               </a>
             ) : (
               <Link href={ctaHref} className="btn-primary">
-                {settings.me_cta_label} <ArrowUpRight className="w-4 h-4" />
+                {settings.me_cta_label}
               </Link>
             )}
           </div>
@@ -99,7 +92,7 @@ export default async function Home() {
           {[...marquee, ...marquee, ...marquee, ...marquee].map((w, i) => (
             <span key={i} className="flex items-center font-display text-3xl sm:text-5xl font-bold tracking-tight text-white/90 px-6 sm:px-10">
               {w}
-              <span className="ml-12 sm:ml-20 text-[var(--red)] text-2xl">✦</span>
+              <span className="ml-12 sm:ml-20 font-normal text-white/25">/</span>
             </span>
           ))}
         </div>
@@ -109,18 +102,19 @@ export default async function Home() {
       <section className="px-4 sm:px-6 pt-32">
         <div className="mx-auto max-w-[1280px]">
           <SectionHead eyebrow="WHAT I DO" title="Four ways I help you" accent="grow." />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16">
             {pillars.map(([title, body], i) => (
-              <Reveal key={title}>
-                <Link href={PILLAR_LINKS[i] ?? m('/contact')} className="glass glass-hover group flex h-full flex-col rounded-[32px] p-8 sm:p-12 min-h-[300px]">
-                  <span className="font-mono text-xs tracking-[0.2em] text-[var(--red)]">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-auto pt-16 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">{title}</h3>
-                  <p className="mt-4 text-[var(--mist)] sm:text-lg leading-relaxed max-w-md">{body}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:text-[var(--red)] transition-colors">
-                    Learn more <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </span>
+              <div key={title} className="border-t border-white/15 pt-8 pb-14">
+                <h3 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                  <Link href={PILLAR_LINKS[i] ?? m('/contact')} className="hover:text-[var(--red)] transition-colors">
+                    {title}
+                  </Link>
+                </h3>
+                <p className="mt-4 text-[var(--mist)] sm:text-lg leading-relaxed max-w-md">{body}</p>
+                <Link href={PILLAR_LINKS[i] ?? m('/contact')} className="text-link mt-6 inline-block">
+                  Learn more
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -129,7 +123,7 @@ export default async function Home() {
       {/* ---------- ABOUT ---------- */}
       <section className="px-4 sm:px-6 pt-36">
         <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 items-center">
-          <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[40px] border border-[var(--glass-border)]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[40px] border border-[var(--glass-border)]">
             <Image
               src={settings.me_about_photo || '/photos/aniekan-glasses-desk.webp'}
               alt="Aniekan Israel at work"
@@ -137,31 +131,31 @@ export default async function Home() {
               sizes="(max-width: 1024px) 90vw, 560px"
               className="object-cover"
             />
-          </Reveal>
+          </div>
           <div>
-            <Reveal>
-              <MonoLabel className="text-[var(--mist)]">
-                <span className="text-[var(--red)]">●</span> ABOUT ME
-              </MonoLabel>
-              <h2 className="mt-5 font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[0.95] tracking-[-0.035em] text-white">
+            <div>
+              <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[0.95] tracking-[-0.035em] text-white">
                 {settings.about_headline}
               </h2>
               <p className="mt-7 text-lg text-white/75 leading-relaxed">{settings.about_intro}</p>
               {story[0] && <p className="mt-5 text-lg text-[var(--mist)] leading-relaxed">{story[0]}</p>}
-            </Reveal>
-            <Reveal className="mt-10 grid grid-cols-2 gap-4">
-              {stats.map(([value, label]) => (
-                <div key={label} className="glass rounded-2xl p-5">
-                  <p className="font-display text-3xl sm:text-4xl font-bold text-white">{value}</p>
-                  <p className="mt-1 text-sm text-[var(--mist)]">{label}</p>
-                </div>
-              ))}
-            </Reveal>
-            <Reveal className="mt-10">
+            </div>
+            {stats.length > 0 && (
+              <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/15 pt-8 sm:grid-cols-4">
+                {stats.map(([value, label]) => (
+                  <div key={label}>
+                    <dt className="sr-only">{label}</dt>
+                    <dd className="font-display text-3xl font-bold text-white">{value}</dd>
+                    <dd className="mt-1 text-sm text-[var(--mist)]">{label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div className="mt-10">
               <Link href={m('/about')} className="btn-ghost">
-                Read my story <ArrowRight className="w-4 h-4" />
+                Read my story
               </Link>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
@@ -176,7 +170,7 @@ export default async function Home() {
                 key: x.id,
                 href: p(`/work/${x.slug}`),
                 title: x.title,
-                eyebrow: `${x.category}${x.year ? ` · ${x.year}` : ''}`,
+                eyebrow: `${x.category}${x.year ? `, ${x.year}` : ''}`,
                 summary: x.one_liner,
                 images: showcaseImages(x.cover_image_url, x.gallery_urls),
                 tags: x.stack,
@@ -189,18 +183,17 @@ export default async function Home() {
       {/* ---------- BOOK ---------- */}
       {book && (
         <section className="px-4 sm:px-6 pt-36">
-          <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 overflow-hidden rounded-[40px] border border-white/10 bg-[radial-gradient(circle_at_80%_30%,rgba(255,0,0,0.2),transparent_60%)] p-8 sm:p-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16 lg:p-16">
+          <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 border-t border-white/15 pt-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
             <div>
-              <MonoLabel className="text-[var(--red)]">MY BOOK</MonoLabel>
-              <h2 className="mt-5 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-white">{book.title}</h2>
+              <h2 className="font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-white">{book.title}</h2>
               {book.subtitle && <p className="mt-4 font-display text-xl font-semibold text-white/85">{book.subtitle}</p>}
               {book.tagline && <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">{book.tagline}</p>}
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link href={m(`/books/${book.slug}`)} className="btn-primary">
-                  Get the book{book.price_text ? ` — ${book.price_text}` : ''} <ArrowUpRight className="w-4 h-4" />
+                  Get the book{book.price_text ? `, ${book.price_text}` : ''}
                 </Link>
                 <Link href={m(`/books/${book.slug}`)} className="btn-ghost">
-                  What’s inside <ArrowRight className="w-4 h-4" />
+                  What’s inside
                 </Link>
               </div>
             </div>
@@ -220,17 +213,15 @@ export default async function Home() {
             <SectionHead eyebrow="SPEAKING" title="On stage and in the" accent="room." href={m('/speaking')} cta="All talks" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {events.slice(0, 3).map((e) => (
-                <Reveal key={e.id} className="glass glass-hover overflow-hidden rounded-[28px]">
-                  <div className="relative aspect-[4/3] bg-[#0a0a0a]">
+                <div key={e.id}>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-[#0a0a0a]">
                     {e.image_url && <Image src={e.image_url} alt={e.title} fill sizes="(max-width: 768px) 100vw, 420px" className="object-cover" />}
                   </div>
-                  <div className="p-6">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--mist)]">
-                      {[e.event_name, e.event_date && new Date(e.event_date).getFullYear()].filter(Boolean).join(' · ')}
-                    </p>
-                    <h3 className="mt-2 font-display text-xl font-bold text-white">{e.title}</h3>
-                  </div>
-                </Reveal>
+                  <h3 className="mt-5 font-display text-xl font-bold text-white">{e.title}</h3>
+                  <p className="mt-1 text-sm text-[var(--mist)]">
+                    {[e.event_name, e.event_date && new Date(e.event_date).getFullYear()].filter(Boolean).join(', ')}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
@@ -265,24 +256,22 @@ export default async function Home() {
             <SectionHead eyebrow="RESOURCES" title="Tools to help you" accent="start." href={m('/resources')} cta="All resources" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {resources.slice(0, 3).map((r) => (
-                <Reveal key={r.id}>
-                  <Link href={m('/resources')} className="glass glass-hover group block h-full overflow-hidden rounded-[28px]">
-                    <div className="relative aspect-[4/3] bg-[#0a0a0a]">
+                <div key={r.id}>
+                  <Link href={m('/resources')} className="group block">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-[#0a0a0a]">
                       {r.image_url && <Image src={r.image_url} alt={r.title} fill sizes="(max-width: 768px) 100vw, 420px" className="object-cover" />}
                     </div>
-                    <div className="p-6">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--red)]">{r.is_free ? 'Free' : r.price || 'Paid'}</p>
-                      <h3 className="mt-2 font-display text-xl font-bold text-white">{r.title}</h3>
-                    </div>
+                    <h3 className="mt-5 font-display text-xl font-bold text-white group-hover:text-[var(--red)] transition-colors">{r.title}</h3>
+                    <p className="mt-1 text-sm text-[var(--mist)]">{r.is_free ? 'Free' : r.price || 'Paid'}</p>
                   </Link>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>
         </section>
       )}
 
-      <Testimonials items={testimonials} label="KIND WORDS" />
+      <Testimonials items={testimonials} />
     </>
   );
 }

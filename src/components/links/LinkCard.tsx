@@ -74,7 +74,7 @@ export function LinkCard({ item, preview }: { item: LinkItem; preview?: boolean 
             href={href}
             className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-[var(--red)] hover:text-[var(--on-red)]"
           >
-            {item.button_label || 'Buy now'} <ArrowUpRight className="h-4 w-4" />
+            {item.button_label || 'Buy now'}
           </a>
         </div>
       );

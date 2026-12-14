@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Heart, Loader2, MessageCircle } from 'lucide-react';
+import { Heart, Loader2, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // Likes + comments under a blog post. Data comes from /api/blog/[slug]/…
@@ -270,7 +270,7 @@ function CommentForm({ slug, onAdded }: { slug: string; onAdded: (c: Comment) =>
         <p className="text-xs text-white/45">Your email stays private. You&apos;ll also get my newsletter; unsubscribe any time.</p>
         <button type="submit" disabled={state === 'sending'} className="btn-primary disabled:opacity-60">
           {state === 'sending' && <Loader2 className="h-4 w-4 animate-spin" />}
-          Post comment <ArrowUpRight className="h-4 w-4" />
+          Post comment
         </button>
       </div>
     </form>

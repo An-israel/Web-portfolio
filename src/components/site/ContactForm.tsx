@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ArrowUpRight, Check, Loader2, MessageCircle } from 'lucide-react';
+import { Check, Loader2, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { whatsAppTo } from '@/lib/brief';
 
@@ -122,7 +122,7 @@ export function ContactForm({ whatsapp }: { whatsapp: string }) {
 
       <button type="submit" disabled={state === 'sending'} className="btn-primary w-full sm:w-auto disabled:opacity-60">
         {state === 'sending' ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-        Send message <ArrowUpRight className="w-4 h-4" />
+        Send message
       </button>
     </form>
   );

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { JsonLd } from '@/components/site/JsonLd';
 import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 import { Check } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
 import { PageHero } from '@/components/site/PageHero';
 import { Reveal } from '@/components/site/Reveal';
 import { PulseLine } from '@/components/site/PulseLine';
@@ -112,7 +111,7 @@ export default async function CoachingPage() {
 
                     {course.curriculum.length > 0 && (
                       <div className="mt-6">
-                        <MonoLabel className="text-[var(--mist)]">WHAT YOU’LL LEARN</MonoLabel>
+                        <p className="text-sm font-semibold text-white">What you’ll learn</p>
                         <ul className="mt-3 space-y-2">
                           {course.curriculum.map((item) => (
                             <li key={item} className="flex items-start gap-2.5 text-sm text-[var(--platinum)]">

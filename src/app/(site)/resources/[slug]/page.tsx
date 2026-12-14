@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Check, FileText } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
+import { ArrowLeft, Check, FileText } from 'lucide-react';
 import { JsonLd } from '@/components/site/JsonLd';
 import { ResourceDownloadButton } from '@/components/site/ResourceDownloadButton';
 import { FREE_RESOURCES, categoryLabel, findFreeResource } from '@/lib/free-resources';
@@ -110,10 +109,7 @@ export default async function ResourcePage({ params }: Props) {
             </div>
 
             <div>
-              <MonoLabel className="text-[var(--red)]">
-                FREE PDF · {categoryLabel(x.category).toUpperCase()} · NO. {String(x.n).padStart(3, '0')}
-              </MonoLabel>
-              <h1 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.035em] text-white">
+              <h1 className="font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.035em] text-white">
                 {x.title}
               </h1>
               <p className="mt-5 text-xl leading-relaxed text-white/75">{x.subtitle}.</p>
@@ -141,7 +137,7 @@ export default async function ResourcePage({ params }: Props) {
                     href={m(`/books/${d.book}`)}
                     className="mt-5 inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4 hover:text-[var(--red)]"
                   >
-                    Get the full book <ArrowRight className="h-4 w-4" />
+                    Get the full book
                   </Link>
                 )}
               </section>

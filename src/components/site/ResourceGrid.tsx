@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { m } from '@/lib/links';
 import type { Resource } from '@/types';
@@ -39,7 +39,7 @@ export function ResourceGrid({ items }: { items: Resource[] }) {
               {r.image_url ? (
                 <Image src={r.image_url} alt={r.title} fill sizes="(max-width: 640px) 100vw, 420px" className="object-cover" />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_70%_20%,rgba(255,0,0,0.2),transparent_60%)]">
+                <div className="absolute inset-0 flex items-center justify-center bg-[#111]">
                   <span className="font-display text-7xl font-bold text-white/10">{r.title.charAt(0)}</span>
                 </div>
               )}
@@ -59,7 +59,7 @@ export function ResourceGrid({ items }: { items: Resource[] }) {
                     </>
                   ) : (
                     <>
-                      Buy now <ArrowUpRight className="w-4 h-4" />
+                      Buy now
                     </>
                   )}
                 </a>

@@ -1,23 +1,17 @@
-import { MonoLabel } from '@/components/site/MonoLabel';
-import { Reveal } from '@/components/site/Reveal';
 import type { Testimonial } from '@/types';
 
 /** Published testimonials from admin. Renders nothing when there are none. */
-export function Testimonials({ items, label }: { items: Testimonial[]; label: string }) {
+export function Testimonials({ items }: { items: Testimonial[]; label?: string }) {
   if (items.length === 0) return null;
   return (
     <section className="border-t border-[var(--steel)]">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-8 py-24">
-        <Reveal>
-          <MonoLabel>{label}</MonoLabel>
-          <h2 className="mt-4 font-display text-4xl sm:text-5xl text-[var(--platinum)]">
-            What clients say.
-          </h2>
-        </Reveal>
+        <h2 className="font-display text-4xl sm:text-5xl text-[var(--platinum)]">
+          What clients say
+        </h2>
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((t, i) => (
-            <Reveal key={t.id} delay={(i % 3) * 80}>
-              <figure className="h-full flex flex-col glass rounded-[24px] p-7">
+          {items.map((t) => (
+            <figure key={t.id} className="h-full flex flex-col border-t border-white/15 pt-7">
                 <blockquote className="flex-1 text-[var(--platinum)] leading-relaxed whitespace-pre-line">
                   “{t.quote}”
                 </blockquote>
@@ -34,13 +28,12 @@ export function Testimonials({ items, label }: { items: Testimonial[]; label: st
                     <span className="block text-sm text-[var(--platinum)]">{t.author_name}</span>
                     {(t.author_role || t.author_company) && (
                       <span className="block text-xs text-[var(--mist)]">
-                        {[t.author_role, t.author_company].filter(Boolean).join(' · ')}
+                        {[t.author_role, t.author_company].filter(Boolean).join(', ')}
                       </span>
                     )}
                   </span>
                 </figcaption>
-              </figure>
-            </Reveal>
+            </figure>
           ))}
         </div>
       </div>
