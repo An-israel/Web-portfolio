@@ -4,8 +4,7 @@ import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
+import { ArrowLeft } from 'lucide-react';
 import { Paragraphs } from '@/components/site/Paragraphs';
 import { Reveal } from '@/components/site/Reveal';
 import { fetchDesignBySlug, fetchDesigns } from '@/lib/data/queries';
@@ -80,18 +79,15 @@ export default async function DesignDetail({ params }: PageProps) {
 
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 items-end">
           <div>
-            <MonoLabel className="text-[var(--mist)]">
-              <span className="text-[var(--red)]">●</span> {design.category.toUpperCase()}
-            </MonoLabel>
-            <h1 className="mt-5 font-display text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.92] tracking-[-0.04em] text-white">
+            <h1 className="font-display text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.92] tracking-[-0.04em] text-white">
               {design.title}
             </h1>
             {design.summary && <p className="mt-6 text-lg sm:text-xl text-[var(--mist)] max-w-2xl leading-relaxed">{design.summary}</p>}
           </div>
-          <dl className="glass rounded-[28px] p-6 sm:p-8 grid grid-cols-2 gap-6">
+          <dl className="border-t border-white/15 pt-6 grid grid-cols-2 gap-6">
             {meta.map(([k, v]) => (
               <div key={k} className={k === 'Tools' ? 'col-span-2' : undefined}>
-                <dt className="text-xs uppercase tracking-[0.16em] text-[var(--mist)]">{k}</dt>
+                <dt className="text-sm text-[var(--mist)]">{k}</dt>
                 <dd className="mt-1.5 text-white font-medium">{v}</dd>
               </div>
             ))}
@@ -118,10 +114,9 @@ export default async function DesignDetail({ params }: PageProps) {
         </div>
 
         {design.story && (
-          <Reveal className="mt-10 glass rounded-[28px] p-8 sm:p-12 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 md:gap-12">
+          <Reveal className="mt-16 border-t border-white/15 pt-12 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 md:gap-12">
             <div>
-              <MonoLabel className="text-[var(--red)]">THE STORY</MonoLabel>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white">Behind the piece.</h2>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-white">Behind the piece</h2>
             </div>
             <div className="space-y-5 text-lg text-white/75 leading-relaxed max-w-[65ch]">
               <Paragraphs text={design.story} />
@@ -131,10 +126,10 @@ export default async function DesignDetail({ params }: PageProps) {
 
         {next && next.slug !== design.slug && (
           <Reveal className="mt-24">
-            <Link href={p(`/designs/${next.slug}`)} className="glass glass-hover group grid grid-cols-1 sm:grid-cols-[1fr_auto] items-center gap-8 rounded-[36px] p-8 sm:p-12">
+            <Link href={p(`/designs/${next.slug}`)} className="group grid grid-cols-1 sm:grid-cols-[1fr_auto] items-center gap-8 border-t border-white/15 pt-10">
               <div>
-                <MonoLabel className="text-[var(--mist)]">NEXT DESIGN</MonoLabel>
-                <p className="mt-4 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-none tracking-[-0.04em] text-white group-hover:text-[var(--red)] transition-colors">
+                <p className="text-sm text-[var(--mist)]">Next design</p>
+                <p className="mt-3 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-none tracking-[-0.04em] text-white group-hover:text-[var(--red)] transition-colors">
                   {next.title}
                 </p>
               </div>
@@ -142,9 +137,7 @@ export default async function DesignDetail({ params }: PageProps) {
                 <div className="relative h-40 w-full sm:w-64 overflow-hidden rounded-2xl">
                   <Image src={showcaseImages(next.cover_image_url, next.gallery_urls)[0]} alt="" fill sizes="256px" className="object-cover" />
                 </div>
-              ) : (
-                <ArrowUpRight className="w-10 h-10 text-white" />
-              )}
+              ) : null}
             </Link>
           </Reveal>
         )}

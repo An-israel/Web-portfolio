@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import { MonoLabel } from './MonoLabel';
 import { Brand, type SiteBrand } from './Nav';
 import { SWIFT, swiftWhatsApp } from '@/lib/swift';
 import { PORTFOLIO_NAV, type NavLink } from '@/lib/nav';
@@ -34,16 +32,15 @@ export async function Footer({
     <footer className="relative mt-auto px-4 sm:px-6 pb-6 pt-32">
       <div className="mx-auto max-w-[1280px]">
         {/* Closing statement */}
-        <div className="reveal text-center pb-24">
-          <MonoLabel className="text-[var(--mist)]">HAVE AN IDEA?</MonoLabel>
-          <h2 className="mt-6 font-display text-[clamp(2.75rem,8vw,7.5rem)] font-bold leading-[0.95] tracking-tight text-white">
+        <div className="text-center pb-24">
+          <h2 className="font-display text-[clamp(2.75rem,8vw,7.5rem)] font-bold leading-[0.95] tracking-tight text-white">
             Let&apos;s build something
             <br />
             people <span className="text-[var(--red)]">remember.</span>
           </h2>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
             <Link href={cta.href} className="btn-primary">
-              {cta.label} <ArrowUpRight className="w-4 h-4" />
+              {cta.label}
             </Link>
             {brand === 'swift' && settings.whatsapp_number ? (
               <a href={swiftWhatsApp(settings.whatsapp_number)} target="_blank" rel="noopener noreferrer" className="btn-ghost">
@@ -57,7 +54,7 @@ export async function Footer({
           </div>
         </div>
 
-        <div className="glass rounded-[28px] p-8 sm:p-12">
+        <div className="border-t border-white/15 pt-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
             <div className="col-span-2 md:col-span-1">
               <Brand logoUrl={settings.logo_url} brand={brand} />
@@ -66,9 +63,7 @@ export async function Footer({
               </p>
             </div>
             <div>
-              <MonoLabel as="p" className="mb-4 text-[var(--mist)]">
-                Navigate
-              </MonoLabel>
+              <p className="mb-4 text-sm text-[var(--mist)]">Navigate</p>
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.href}>
@@ -80,15 +75,13 @@ export async function Footer({
               </ul>
             </div>
             <div>
-              <MonoLabel as="p" className="mb-4 text-[var(--mist)]">
-                Contact
-              </MonoLabel>
+              <p className="mb-4 text-sm text-[var(--mist)]">Contact</p>
               <a href={`mailto:${settings.email}`} className="text-sm text-white/75 hover:text-white transition-colors break-all">
                 {settings.email}
               </a>
               {brand === 'swift' && settings.whatsapp_number && (
                 <a href={swiftWhatsApp(settings.whatsapp_number)} target="_blank" rel="noopener noreferrer" className="mt-2.5 block text-sm text-white/75 hover:text-white transition-colors">
-                  WhatsApp ↗
+                  WhatsApp
                 </a>
               )}
               {socials.length > 0 && (
@@ -96,7 +89,7 @@ export async function Footer({
                   {socials.map((s) => (
                     <li key={s.label}>
                       <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-sm text-white/75 hover:text-white transition-colors">
-                        {s.label} ↗
+                        {s.label}
                       </a>
                     </li>
                   ))}
@@ -104,22 +97,17 @@ export async function Footer({
               )}
             </div>
             <div>
-              <MonoLabel as="p" className="mb-4 text-[var(--mist)]">
-                Status
-              </MonoLabel>
-              <div className="flex items-center gap-2">
-                <span className="pulse-dot" aria-hidden="true" />
-                <span className="text-sm text-white">
-                  {settings.availability_status === 'Available' ? 'Taking new projects' : settings.availability_status}
-                </span>
-              </div>
+              <p className="mb-4 text-sm text-[var(--mist)]">Availability</p>
+              <p className="text-sm text-white">
+                {settings.availability_status === 'Available' ? 'Taking new projects' : settings.availability_status}
+              </p>
             </div>
           </div>
           <div className="mt-12 pt-6 border-t border-[var(--steel)] flex flex-wrap items-center justify-between gap-3">
-            <MonoLabel className="text-[var(--mist)]">
-              © {new Date().getFullYear()} {brand === 'swift' ? `${SWIFT.name.toUpperCase()} · FOUNDED BY ${SWIFT.founder.toUpperCase()}` : 'ANIEKAN ISRAEL'}
-            </MonoLabel>
-            <MonoLabel className="text-[var(--mist)]">LAGOS · WORLDWIDE</MonoLabel>
+            <p className="text-sm text-[var(--mist)]">
+              © {new Date().getFullYear()} {brand === 'swift' ? `${SWIFT.name}, founded by ${SWIFT.founder}` : 'Aniekan Israel'}
+            </p>
+            <p className="text-sm text-[var(--mist)]">Based in Lagos, working worldwide</p>
           </div>
         </div>
       </div>

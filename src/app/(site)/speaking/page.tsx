@@ -3,7 +3,7 @@ import { JsonLd } from '@/components/site/JsonLd';
 import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, CalendarDays, MapPin } from 'lucide-react';
+import { CalendarDays, MapPin } from 'lucide-react';
 import { Reveal } from '@/components/site/Reveal';
 import { PageHero } from '@/components/site/PageHero';
 import { SectionHead } from '@/components/site/SectionHead';
@@ -66,7 +66,7 @@ export default async function SpeakingPage() {
         intro="Keynotes, panels and workshops on mindset, personal development and building profitable skills — for conferences, campuses, churches and teams."
       >
         <Link href={m('/contact?topic=Speaking')} className="btn-primary mt-10">
-          Book me to speak <ArrowUpRight className="w-4 h-4" />
+          Book me to speak
         </Link>
       </PageHero>
 
@@ -96,7 +96,7 @@ export default async function SpeakingPage() {
             </>
           ) : (
             upcoming.length === 0 && (
-              <Reveal className="glass rounded-[32px] p-10 sm:p-16 text-center">
+              <Reveal className="border-t border-white/15 pt-10">
                 <p className="font-display text-3xl font-bold text-white">Talks will be listed here soon.</p>
                 <p className="mt-3 text-[var(--mist)]">Planning an event? I&apos;d love to hear about it.</p>
               </Reveal>
@@ -115,7 +115,7 @@ function EventCard({ e, wide }: { e: SpeakingEvent; wide?: boolean }) {
         {e.image_url ? (
           <Image src={e.image_url} alt={e.title} fill sizes="(max-width: 768px) 100vw, 640px" className="object-cover" />
         ) : (
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,0,0,0.25),transparent_60%)]" />
+          <div className="absolute inset-0 bg-[#111]" />
         )}
       </div>
       <div className="p-8 sm:p-10">
@@ -136,7 +136,7 @@ function EventCard({ e, wide }: { e: SpeakingEvent; wide?: boolean }) {
         {e.description && <p className="mt-3 text-[var(--mist)] leading-relaxed whitespace-pre-line">{e.description}</p>}
         {e.registration_url && (
           <a href={e.registration_url} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-6">
-            Register <ArrowUpRight className="w-4 h-4" />
+            Register
           </a>
         )}
       </div>

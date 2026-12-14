@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface ShowcaseItem {
@@ -62,25 +61,17 @@ function ShowcaseChapter({ item, index }: { item: ShowcaseItem; index: number })
   return (
     <article className="py-16 sm:py-28 border-t border-white/10 first:border-t-0 first:pt-4">
       {/* Title row */}
-      <header className="reveal flex items-end justify-between gap-6 mb-8 sm:mb-12">
+      <header className="flex items-end justify-between gap-6 mb-8 sm:mb-12">
         <div className="min-w-0">
-          <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-white/55">
-            <span className="text-[var(--red)]">({String(index + 1).padStart(2, '0')})</span>
-            <span className="mx-3 text-white/25">/</span>
-            {item.eyebrow}
-          </p>
-          <h3 className="mt-4 font-display text-[clamp(2.4rem,6.5vw,6rem)] font-bold leading-[0.95] tracking-[-0.04em] text-white">
+          <p className="text-sm text-white/55">{item.eyebrow}</p>
+          <h3 className="mt-3 font-display text-[clamp(2.4rem,6.5vw,6rem)] font-bold leading-[0.95] tracking-[-0.04em] text-white">
             <Link href={item.href} className="hover:text-[var(--red)] transition-colors duration-500">
               {item.title}
             </Link>
           </h3>
         </div>
-        <Link
-          href={item.href}
-          aria-label={`Open ${item.title}`}
-          className="group/arrow hidden sm:inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-500 hover:bg-[var(--red)] hover:border-[var(--red)] hover:rotate-45 hover:text-[var(--on-red)]"
-        >
-          <ArrowUpRight className="w-7 h-7" />
+        <Link href={item.href} className="text-link hidden shrink-0 sm:inline-block">
+          View project
         </Link>
       </header>
 
@@ -90,7 +81,7 @@ function ShowcaseChapter({ item, index }: { item: ShowcaseItem; index: number })
         href={item.href}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="chapter-media group relative block overflow-hidden rounded-[24px] sm:rounded-[40px] bg-[#0a0a0a] aspect-[4/5] sm:aspect-[16/9]"
+        className="group relative block overflow-hidden rounded-[24px] sm:rounded-[40px] bg-[#0a0a0a] aspect-[4/5] sm:aspect-[16/9]"
       >
         {images.length > 0 ? (
           images.map((src, n) => (
@@ -116,7 +107,7 @@ function ShowcaseChapter({ item, index }: { item: ShowcaseItem; index: number })
             </div>
           ))
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_70%_20%,rgba(var(--red-rgb),0.18),transparent_60%)]">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#0d0d0d]">
             <span className="font-display text-[clamp(10rem,30vw,24rem)] font-bold leading-none text-white/[0.06] select-none">
               {item.title.charAt(0)}
             </span>

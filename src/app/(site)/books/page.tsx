@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { PageHero } from '@/components/site/PageHero';
 import { JsonLd } from '@/components/site/JsonLd';
 import { fetchBooks } from '@/lib/data/queries';
@@ -51,7 +50,7 @@ export default async function BooksPage() {
                   <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                     {b.price_text && <span className="font-display text-xl font-bold text-white">{b.price_text}</span>}
                     <span className="inline-flex items-center gap-1 font-semibold text-white group-hover:text-[var(--red)]">
-                      See the book <ArrowRight className="h-4 w-4" />
+                      See the book
                     </span>
                   </p>
                 </div>

@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowUpRight, Check, ShieldCheck, Smartphone, Zap } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
+import { Check, ShieldCheck, Smartphone, Zap } from 'lucide-react';
 import { JsonLd } from '@/components/site/JsonLd';
 import { fetchBookBySlug, fetchBooks, fetchSiteSettings } from '@/lib/data/queries';
 import { splitLines, splitPairs } from '@/lib/data/books';
@@ -131,7 +130,6 @@ export default async function BookPage({ params }: Props) {
       <section className="px-4 sm:px-6 pt-32 sm:pt-40">
         <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
           <div className="relative mx-auto w-full max-w-[380px] lg:order-2 lg:max-w-[440px]">
-            <div className="absolute -inset-10 bg-[radial-gradient(circle_at_50%_40%,rgba(255,0,0,0.35),transparent_65%)] blur-2xl" aria-hidden="true" />
             {b.cover_url && (
               <div className="relative aspect-[1000/1358] overflow-hidden rounded-[6px_18px_18px_6px] shadow-[0_50px_120px_-30px_rgba(0,0,0,0.9),-12px_0_0_-6px_rgba(255,255,255,0.06)] ring-1 ring-white/10">
                 <Image src={b.cover_url} alt={`${b.title} by ${b.author} — book cover`} fill priority sizes="(max-width: 1024px) 80vw, 440px" className="object-cover" />
@@ -141,9 +139,9 @@ export default async function BookPage({ params }: Props) {
           </div>
 
           <div className="lg:order-1">
-            <MonoLabel className="text-[var(--red)]">THE BOOK · {b.author.toUpperCase()}</MonoLabel>
-            <h1 className="mt-5 font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-white">{b.title}</h1>
+            <h1 className="font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-white">{b.title}</h1>
             {b.subtitle && <p className="mt-4 font-display text-xl font-semibold text-white/85 sm:text-2xl">{b.subtitle}</p>}
+            <p className="mt-2 text-[var(--mist)]">by {b.author}</p>
             {b.tagline && <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">{b.tagline}</p>}
 
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -152,7 +150,7 @@ export default async function BookPage({ params }: Props) {
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60">
               <li className="flex items-center gap-1.5"><Zap className="h-4 w-4 text-[var(--red)]" /> Instant download</li>
-              <li className="flex items-center gap-1.5"><Smartphone className="h-4 w-4 text-[var(--red)]" /> {b.format ?? 'eBook'}{b.pages ? ` · ${b.pages} pages` : ''}</li>
+              <li className="flex items-center gap-1.5"><Smartphone className="h-4 w-4 text-[var(--red)]" /> {b.format ?? 'eBook'}{b.pages ? `, ${b.pages} pages` : ''}</li>
               <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-[var(--red)]" /> Secure checkout on {store}</li>
             </ul>
           </div>
@@ -164,14 +162,13 @@ export default async function BookPage({ params }: Props) {
         <section className="px-4 sm:px-6 pt-32">
           <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
             <div>
-              <MonoLabel className="text-[var(--mist)]">WHO IT’S FOR</MonoLabel>
-              <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold leading-[1] tracking-[-0.035em] text-white">
+              <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold leading-[1] tracking-[-0.035em] text-white">
                 This book is for you if…
               </h2>
             </div>
-            <ul className="space-y-3">
+            <ul className="divide-y divide-white/10 border-y border-white/10">
               {audience.map((a) => (
-                <li key={a} className="glass flex items-start gap-4 rounded-2xl px-5 py-4">
+                <li key={a} className="flex items-start gap-4 py-4">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--red)]"><Check className="h-3.5 w-3.5 text-white" /></span>
                   <span className="text-lg text-white/85">{a}</span>
                 </li>
@@ -198,15 +195,15 @@ export default async function BookPage({ params }: Props) {
       {outcomes.length > 0 && (
         <section className="px-4 sm:px-6 pt-32">
           <div className="mx-auto max-w-[1180px]">
-            <MonoLabel className="text-[var(--mist)]">WHAT YOU’LL LEARN</MonoLabel>
-            <h2 className="mt-4 max-w-3xl font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold leading-[1] tracking-[-0.035em] text-white">
+            <h2 className="max-w-3xl font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold leading-[1] tracking-[-0.035em] text-white">
               {outcomes.length} shifts that change how you think — and what you get.
             </h2>
-            <ol className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <ol className="mt-14 grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
               {outcomes.map(([t, d], i) => (
-                <li key={t} className="glass rounded-[24px] p-7">
-                  <span className="font-display text-3xl font-bold text-[var(--red)]">{i + 1}</span>
-                  <h3 className="mt-3 font-display text-xl font-bold text-white">{t}</h3>
+                <li key={t} className="border-t border-white/15 pt-6 pb-10">
+                  <h3 className="font-display text-xl font-bold text-white">
+                    <span className="text-[var(--red)]">{i + 1}.</span> {t}
+                  </h3>
                   {d && <p className="mt-2 leading-relaxed text-white/65">{d}</p>}
                 </li>
               ))}
@@ -220,7 +217,7 @@ export default async function BookPage({ params }: Props) {
         <section className="px-4 sm:px-6 pt-32">
           <figure className="mx-auto max-w-[980px] text-center">
             <blockquote className="font-display text-[clamp(2rem,5vw,4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white">“{b.quote}”</blockquote>
-            <figcaption className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-white/50">From the dedication</figcaption>
+            <figcaption className="mt-6 text-sm text-white/50">From the dedication</figcaption>
           </figure>
         </section>
       )}
@@ -230,16 +227,15 @@ export default async function BookPage({ params }: Props) {
         <section className="px-4 sm:px-6 pt-32">
           <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
             <div>
-              <MonoLabel className="text-[var(--mist)]">INSIDE THE BOOK</MonoLabel>
-              <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold leading-[1] tracking-[-0.035em] text-white">What’s inside</h2>
+              <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold leading-[1] tracking-[-0.035em] text-white">What’s inside</h2>
               <p className="mt-5 text-lg text-white/65">Every chapter ends with reflection questions and action steps. Reading without action is entertainment; reading with action is transformation.</p>
             </div>
-            <div className="glass rounded-[28px] p-6 sm:p-9">
+            <div>
               {contents.map((line, i) =>
                 line.startsWith('# ') ? (
-                  <h3 key={i} className="mt-7 font-mono text-[12px] uppercase tracking-[0.16em] text-[var(--red)] first:mt-0">{line.slice(2)}</h3>
+                  <h3 key={i} className="mt-8 font-display text-lg font-bold text-white first:mt-0">{line.slice(2)}</h3>
                 ) : (
-                  <p key={i} className="mt-3 border-b border-white/10 pb-3 text-white/85 last:border-0">{line}</p>
+                  <p key={i} className="mt-3 border-b border-white/10 pb-3 text-white/75 last:border-0">{line}</p>
                 )
               )}
             </div>
@@ -249,18 +245,17 @@ export default async function BookPage({ params }: Props) {
 
       {/* ---------- AUTHOR ---------- */}
       <section className="px-4 sm:px-6 pt-32">
-        <div className="glass mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-8 rounded-[32px] p-6 sm:grid-cols-[180px_minmax(0,1fr)] sm:p-10">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-8 border-t border-white/15 pt-12 sm:grid-cols-[180px_minmax(0,1fr)]">
           <div className="relative mx-auto aspect-square w-40 overflow-hidden rounded-full border border-white/15 sm:w-full">
             <Image src={s.profile_image_url || '/photos/aniekan-red-shirt.webp'} alt={b.author} fill sizes="180px" className="object-cover" />
           </div>
           <div>
-            <MonoLabel className="text-[var(--mist)]">ABOUT THE AUTHOR</MonoLabel>
-            <h2 className="mt-3 font-display text-3xl font-bold text-white">{b.author}</h2>
+            <h2 className="font-display text-3xl font-bold text-white">About {b.author}</h2>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/70">
               Designer, mindset coach and speaker helping ambitious young people transform their mindset, build profitable skills and create lives of purpose and impact. He writes as someone a few steps ahead — figuring it out aloud and showing you the map as it unfolds.
             </p>
             <Link href={m('/about')} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-white underline underline-offset-4 hover:text-[var(--red)]">
-              More about Aniekan <ArrowUpRight className="h-4 w-4" />
+              More about Aniekan
             </Link>
           </div>
         </div>
@@ -286,7 +281,7 @@ export default async function BookPage({ params }: Props) {
 
       {/* ---------- FINAL CTA ---------- */}
       <section className="px-4 sm:px-6 pt-32 pb-24 sm:pb-8">
-        <div className="mx-auto max-w-[980px] rounded-[32px] border border-[var(--red)]/40 bg-[radial-gradient(circle_at_50%_0%,rgba(255,0,0,0.22),transparent_70%)] p-8 text-center sm:p-14">
+        <div className="mx-auto max-w-[980px] border-t border-white/15 pt-16 text-center">
           <h2 className="font-display text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1] tracking-[-0.035em] text-white">You did not pick this up to stay the same.</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">Get {b.title} today{b.price_text ? ` for ${b.price_text}` : ''} and start the rewiring tonight.</p>
           <div className="mt-8 flex justify-center"><BuyButton href={buyHref} label={buyLabel} big /></div>
@@ -294,9 +289,9 @@ export default async function BookPage({ params }: Props) {
       </section>
 
       {/* Sticky buy bar on phones */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black/85 px-4 pt-3 backdrop-blur-md sm:hidden" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}>
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black px-4 pt-3 sm:hidden" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}>
         <a href={buyHref} target="_blank" rel="noopener nofollow" className="btn-primary w-full justify-center">
-          {buyLabel} <ArrowUpRight className="h-4 w-4" />
+          {buyLabel}
         </a>
       </div>
     </>
@@ -306,7 +301,7 @@ export default async function BookPage({ params }: Props) {
 function BuyButton({ href, label, big }: { href: string; label: string; big?: boolean }) {
   return (
     <a href={href} target="_blank" rel="noopener nofollow" className={big ? 'btn-primary !px-8 !py-4 !text-base' : 'btn-primary'}>
-      {label} <ArrowUpRight className="h-4 w-4" />
+      {label}
     </a>
   );
 }

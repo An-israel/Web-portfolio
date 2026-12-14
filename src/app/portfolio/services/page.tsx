@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Check } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
+import { Check } from 'lucide-react';
 import { PageHero } from '@/components/site/PageHero';
 import { Reveal } from '@/components/site/Reveal';
-import { PulseLine } from '@/components/site/PulseLine';
 import { SERVICES } from '@/lib/data/services';
 import { p } from '@/lib/links';
 
@@ -33,13 +31,13 @@ export default function ServicesPage() {
       />
 
       <section>
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-2 gap-x-16">
           {SERVICES.map((s, i) => (
             <Reveal key={s.key} delay={(i % 2) * 80}>
-              <div id={s.key} className="h-full flex flex-col glass rounded-[24px] p-7 scroll-mt-28">
+              <div id={s.key} className="h-full flex flex-col border-t border-white/15 pt-8 pb-14 scroll-mt-28">
                 <div className="flex items-start justify-between gap-4">
                   <h2 className="font-display text-2xl text-[var(--platinum)]">{s.title}</h2>
-                  {s.monthly && <MonoLabel className="text-[var(--mist)] shrink-0 mt-2">MONTHLY</MonoLabel>}
+                  {s.monthly && <span className="shrink-0 mt-1.5 text-sm text-[var(--mist)]">Monthly plan</span>}
                 </div>
                 <p className="mt-3 text-[var(--mist)]">{s.summary}</p>
                 <ul className="mt-6 space-y-2">
@@ -51,7 +49,7 @@ export default function ServicesPage() {
                   ))}
                 </ul>
                 <p className="mt-6 text-sm text-[var(--mist)]">
-                  <span className="mono-label text-[var(--mist)]">IDEAL FOR — </span>
+                  <span className="text-white/80">Ideal for: </span>
                   {s.idealFor}
                 </p>
                 <div className="mt-8 flex-1 flex items-end">
@@ -60,7 +58,6 @@ export default function ServicesPage() {
                     className="group inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-medium text-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--obsidian)] transition-colors"
                   >
                     Start this project
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>
               </div>
@@ -71,14 +68,13 @@ export default function ServicesPage() {
 
       <section className="border-t border-[var(--steel)]">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8 py-20">
-          <Reveal>
-            <MonoLabel>HOW IT WORKS</MonoLabel>
-          </Reveal>
+          <h2 className="font-display text-3xl sm:text-4xl text-[var(--platinum)]">How it works</h2>
           <ol className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {STEPS.map(([title, body], i) => (
               <Reveal key={title} as="li" delay={i * 60}>
-                <MonoLabel className="text-[var(--mist)]">STEP {i + 1}</MonoLabel>
-                <h3 className="mt-2 font-display text-xl text-[var(--platinum)]">{title}</h3>
+                <h3 className="font-display text-xl text-[var(--platinum)]">
+                  <span className="text-[var(--mist)]">{i + 1}.</span> {title}
+                </h3>
                 <p className="mt-2 text-sm text-[var(--mist)] leading-relaxed">{body}</p>
               </Reveal>
             ))}
@@ -88,7 +84,6 @@ export default function ServicesPage() {
 
       <section className="border-t border-[var(--steel)]">
         <div className="max-w-[760px] mx-auto px-6 lg:px-8 py-24 text-center">
-          <PulseLine className="mb-8 max-w-sm mx-auto" />
           <h2 className="font-display text-3xl sm:text-4xl text-[var(--platinum)]">Not sure what you need?</h2>
           <p className="mt-4 text-[var(--mist)]">Tell us about your business and we’ll recommend the right mix.</p>
           <Link

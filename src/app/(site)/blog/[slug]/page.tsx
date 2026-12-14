@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { JsonLd } from '@/components/site/JsonLd';
 import { PostCard } from '@/components/site/PostCard';
 import { PostEngagement } from '@/components/site/PostEngagement';
@@ -96,11 +96,11 @@ export default async function PostPage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <article className="px-4 sm:px-6 pt-32 sm:pt-40">
         <header className="mx-auto max-w-[760px]">
-          <Link href={m('/blog')} className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55 hover:text-white">
+          <Link href={m('/blog')} className="inline-flex items-center gap-1.5 text-sm text-white/55 hover:text-white">
             <ArrowLeft className="h-3.5 w-3.5" /> Blog
           </Link>
-          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--red)]">
-            {post.topic} · <time dateTime={post.published_at}>{formatPostDate(post.published_at)}</time> · {readingMinutes(post.body_html)} min read
+          <p className="mt-8 text-sm text-white/55">
+            {post.topic}, <time dateTime={post.published_at}>{formatPostDate(post.published_at)}</time>, {readingMinutes(post.body_html)} min read
           </p>
           <h1 className="mt-4 font-display text-[clamp(2.4rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">{post.title}</h1>
           {post.excerpt && <p className="mt-6 text-xl leading-relaxed text-white/70">{post.excerpt}</p>}
@@ -148,12 +148,12 @@ export default async function PostPage({ params }: Props) {
             </a>
           </div>
           <PostEngagement slug={post.slug} />
-          <div className="glass mt-10 rounded-[24px] p-6 sm:p-8">
+          <div className="mt-14 border-t border-white/15 pt-10">
             <p className="font-display text-2xl font-bold text-white">Want help putting this into action?</p>
             <p className="mt-2 text-white/65">Book a consultation, or grab one of 100 free resources.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href={m('/contact?topic=Coaching')} className="btn-primary">
-                Book a consultation <ArrowUpRight className="h-4 w-4" />
+                Book a consultation
               </Link>
               <Link href={m('/resources')} className="btn-ghost">
                 Free resources

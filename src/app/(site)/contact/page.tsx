@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { Mail, MessageCircle } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
 import { PageHero } from '@/components/site/PageHero';
 import { ContactForm } from '@/components/site/ContactForm';
 import { fetchSiteSettings } from '@/lib/data/queries';
@@ -35,39 +33,40 @@ export default async function ContactPage() {
         intro="Coaching, a speaking invitation, a brand or a website — tell me what you need and I'll reply personally."
       />
       <section className="px-4 sm:px-6">
-        <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-5 items-start">
+        <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 items-start">
           <Suspense fallback={<div className="glass rounded-[32px] min-h-[520px]" />}>
             <ContactForm whatsapp={s.whatsapp_number} />
           </Suspense>
-          <div className="space-y-5">
-            <a href={`mailto:${s.email}`} className="glass glass-hover block rounded-[28px] p-8">
-              <Mail className="w-6 h-6 text-[var(--red)]" />
-              <MonoLabel className="mt-6 block text-[var(--mist)]">EMAIL</MonoLabel>
-              <p className="mt-1 text-lg text-white break-all">{s.email}</p>
-            </a>
-            <a
-              href={whatsAppTo(s.whatsapp_number, 'Hi Aniekan, ')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass glass-hover block rounded-[28px] p-8"
-            >
-              <MessageCircle className="w-6 h-6 text-[var(--red)]" />
-              <MonoLabel className="mt-6 block text-[var(--mist)]">WHATSAPP</MonoLabel>
-              <p className="mt-1 text-lg text-white">{s.whatsapp_number}</p>
-            </a>
+          <dl className="divide-y divide-white/15 border-y border-white/15 lg:mt-2">
+            <div className="py-6">
+              <dt className="text-sm text-[var(--mist)]">Email</dt>
+              <dd className="mt-1">
+                <a href={`mailto:${s.email}`} className="text-lg text-white break-all hover:text-[var(--red)] transition-colors">
+                  {s.email}
+                </a>
+              </dd>
+            </div>
+            <div className="py-6">
+              <dt className="text-sm text-[var(--mist)]">WhatsApp</dt>
+              <dd className="mt-1">
+                <a href={whatsAppTo(s.whatsapp_number, 'Hi Aniekan, ')} target="_blank" rel="noopener noreferrer" className="text-lg text-white hover:text-[var(--red)] transition-colors">
+                  {s.whatsapp_number}
+                </a>
+              </dd>
+            </div>
             {socials.length > 0 && (
-              <div className="glass rounded-[28px] p-8">
-                <MonoLabel className="text-[var(--mist)]">FOLLOW</MonoLabel>
-                <div className="mt-4 flex flex-wrap gap-2">
+              <div className="py-6">
+                <dt className="text-sm text-[var(--mist)]">Follow</dt>
+                <dd className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
                   {socials.map(([label, href]) => (
-                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-sm text-white hover:border-white">
-                      {label} ↗
+                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                      {label}
                     </a>
                   ))}
-                </div>
+                </dd>
               </div>
             )}
-          </div>
+          </dl>
         </div>
       </section>
     </>

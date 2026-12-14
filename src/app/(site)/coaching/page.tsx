@@ -3,8 +3,7 @@ import { JsonLd } from '@/components/site/JsonLd';
 import { PERSON_ID, absUrl, breadcrumbLd, graph } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, Clock } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
+import { Clock } from 'lucide-react';
 import { Reveal } from '@/components/site/Reveal';
 import { PageHero } from '@/components/site/PageHero';
 import { fetchCoachingOffers } from '@/lib/data/queries';
@@ -50,17 +49,17 @@ export default async function CoachingPage() {
         eyebrow="MINDSET COACHING"
         title="Think bigger. Act"
         accent="faster."
-        intro="Strategic coaching to help you break mental barriers, build real confidence and take massive action toward the life you want."
+        intro="Strategic coaching to help you break mental barriers, build lasting confidence and take massive action toward the life you want."
       />
 
       <section className="px-4 sm:px-6">
         <div className="mx-auto max-w-[1280px]">
           {offers.length === 0 ? (
-            <Reveal className="glass rounded-[32px] p-10 sm:p-16 text-center">
+            <Reveal className="border-t border-white/15 pt-10">
               <p className="font-display text-3xl sm:text-4xl font-bold text-white">New coaching programmes are on the way.</p>
               <p className="mt-4 text-[var(--mist)]">Want to start now? Book a 1:1 conversation.</p>
               <Link href={m('/contact?topic=Coaching')} className="btn-primary mt-8">
-                Book a conversation <ArrowUpRight className="w-4 h-4" />
+                Book a conversation
               </Link>
             </Reveal>
           ) : (
@@ -91,7 +90,7 @@ export default async function CoachingPage() {
                         rel={o.booking_url ? 'noopener noreferrer' : undefined}
                         className="btn-primary"
                       >
-                        Book now <ArrowUpRight className="w-4 h-4" />
+                        Book now
                       </a>
                     </div>
                   </div>
@@ -106,15 +105,15 @@ export default async function CoachingPage() {
       <section className="px-4 sm:px-6 pt-28">
         <div className="mx-auto max-w-[1280px]">
           <Reveal>
-            <Link href={p('/courses')} className="glass glass-hover group grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-6 rounded-[32px] p-10 sm:p-14">
+            <Link href={p('/courses')} className="group grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-6 border-t border-white/15 pt-10">
               <div>
-                <MonoLabel className="text-[var(--mist)]">WANT A SKILL, NOT JUST A MINDSET?</MonoLabel>
-                <p className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white group-hover:text-[var(--red)] transition-colors">
+                <p className="text-[var(--mist)]">Want a skill, not just a mindset?</p>
+                <p className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white group-hover:text-[var(--red)] transition-colors">
                   Learn web development, design, content and video.
                 </p>
               </div>
               <span className="btn-ghost">
-                See the courses <ArrowRight className="w-4 h-4" />
+                See the courses
               </span>
             </Link>
           </Reveal>

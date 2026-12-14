@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { p } from '@/lib/links';
 import { PORTFOLIO_NAV, type NavLink } from '@/lib/nav';
@@ -69,7 +69,7 @@ export function Nav({
         <nav
           className={cn(
             'mx-auto max-w-[1280px] h-16 rounded-full px-5 sm:px-7 flex items-center justify-between transition-all duration-500',
-            scrolled ? 'glass-strong !bg-[#000]/75 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]' : 'bg-transparent border border-transparent'
+            scrolled ? 'bg-black border border-white/10' : 'bg-transparent border border-transparent'
           )}
         >
           <Link href={home} aria-label="Home" onClick={() => setMobileOpen(false)}>
@@ -88,14 +88,13 @@ export function Nav({
                 )}
               >
                 {link.label}
-                {isActive(link.href) && <span className="absolute left-1/2 -bottom-0.5 h-1 w-1 -translate-x-1/2 rounded-full bg-[var(--red)]" />}
               </Link>
             ))}
           </div>
 
           <div className="flex items-center gap-2">
             <Link href={cta.href} className="hidden sm:inline-flex btn-primary !py-2.5 !px-5">
-              {cta.label} <ArrowUpRight className="w-4 h-4" />
+              {cta.label}
             </Link>
             <button
               className="md:hidden h-10 w-10 rounded-full glass flex items-center justify-center text-white"
@@ -116,7 +115,7 @@ export function Nav({
           mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         )}
       >
-        <div className="absolute inset-0 bg-[var(--obsidian)]/90 backdrop-blur-2xl" />
+        <div className="absolute inset-0 bg-[var(--obsidian)]" />
         <div className="relative h-full flex flex-col justify-center px-8 gap-2">
           {links.map((link, i) => (
             <Link
@@ -134,7 +133,7 @@ export function Nav({
             </Link>
           ))}
           <Link href={cta.href} onClick={() => setMobileOpen(false)} className="btn-primary mt-10 self-start">
-            {cta.label} <ArrowUpRight className="w-4 h-4" />
+            {cta.label}
           </Link>
         </div>
       </div>

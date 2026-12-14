@@ -1,14 +1,12 @@
-import { MonoLabel } from '@/components/site/MonoLabel';
-
 /** Big statement header used at the top of portfolio pages. */
 export function PageHero({
-  eyebrow,
   title,
   accent,
   intro,
   children,
 }: {
-  eyebrow: string;
+  /** Accepted for older call sites; not shown. */
+  eyebrow?: string;
   title: string;
   /** Last word(s) shown in the brand red. */
   accent?: string;
@@ -18,10 +16,7 @@ export function PageHero({
   return (
     <section className="px-4 sm:px-6 pt-40 sm:pt-48 pb-16 sm:pb-24">
       <div className="mx-auto max-w-[1280px]">
-        <MonoLabel className="text-[var(--mist)]">
-          <span className="text-[var(--red)]">●</span> {eyebrow}
-        </MonoLabel>
-        <h1 className="mt-6 font-display text-[clamp(3rem,9vw,8.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-white max-w-[14ch]">
+        <h1 className="font-display text-[clamp(3rem,9vw,8.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-white max-w-[14ch]">
           {title}
           {accent && <span className="text-[var(--red)]"> {accent}</span>}
         </h1>

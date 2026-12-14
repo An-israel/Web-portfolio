@@ -78,7 +78,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           )}
 
           {!first ? (
-            <div className="glass rounded-[32px] p-10 text-center sm:p-16">
+            <div className="border-t border-white/15 pt-10">
               <p className="font-display text-3xl font-bold text-white">The first article is on its way.</p>
               <p className="mt-3 text-white/60">
                 Meanwhile, grab one of the{' '}

@@ -199,37 +199,38 @@ h1, h2, h3, h4, h5, h6 {
 .glass {
   background: var(--glass);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 60px -30px rgba(0, 0, 0, 0.8);
 }
 .glass-strong {
   background: var(--glass-strong);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
 }
 .glass-hover {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s, border-color 0.3s, box-shadow 0.5s;
+  transition: border-color 0.2s;
 }
 .glass-hover:hover {
-  transform: translateY(-4px);
-  background: var(--glass-strong);
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 80px -30px rgba(var(--red-rgb), 0.25);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
-/* Ambient light behind the glass: a soft red glow and a white haze */
+/* Page background: flat black, no glows */
 .ambient {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(60vw 50vh at 85% -10%, rgba(var(--red-rgb), 0.16), transparent 70%),
-    radial-gradient(50vw 50vh at -10% 110%, rgba(255, 255, 255, 0.06), transparent 70%),
-    var(--obsidian);
+  background: var(--obsidian);
 }
+
+/* Plain underlined text link (section "see all" links) */
+.text-link {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
+}
+.text-link:hover { text-decoration-color: currentColor; }
 
 /* Primary button: pure white, red on hover */
 .btn-primary {
@@ -257,8 +258,6 @@ h1, h2, h3, h4, h5, h6 {
   color: #fff;
   padding: 0.95rem 1.6rem;
   font-size: 0.9rem;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   transition: border-color 0.25s, background 0.25s;
 }
 .btn-ghost:hover { border-color: #fff; background: var(--glass-strong); }
@@ -270,7 +269,7 @@ h1, h2, h3, h4, h5, h6 {
   from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
 }
-.page-enter { animation: page-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-enter { animation: none; }
 
 /* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }
@@ -310,31 +309,7 @@ html.lenis, html.lenis body { height: auto; }
   height: 6px;
   border-radius: 9999px;
   background: var(--red);
-  box-shadow: 0 0 0 0 rgba(var(--red-rgb), 0.5);
-  animation: dot-pulse 2s ease-out infinite;
 }
-@keyframes dot-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(var(--red-rgb), 0.45); }
-  70%  { box-shadow: 0 0 0 8px rgba(var(--red-rgb), 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--red-rgb), 0); }
-}
-
-/* Reveal-on-scroll baseline (JS toggles .is-visible) */
-@keyframes reveal-rise {
-  from { opacity: 0; transform: translateY(40px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      /* forwards only: before entering the viewport the element keeps its normal (visible) style */
-      animation: reveal-rise linear forwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
-}
-
 /* ---------- Scrollbar ---------- */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--obsidian); }
@@ -381,23 +356,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Slow float for hero imagery */
 @keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.float-y { animation: float-y 7s ease-in-out infinite; }
-
-/* ---------- Showcase chapters: the image unfolds as it enters ---------- */
-@keyframes chapter-unfold {
-  from { clip-path: inset(9% 7% 9% 7% round 40px); }
-  to { clip-path: inset(0 0 0 0 round 40px); }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .chapter-media {
-      /* forwards only: before it enters the viewport it keeps its normal (open) shape */
-      animation: chapter-unfold linear forwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-  }
-}
+.float-y { animation: none; }
 
 /* ---------- Link in bio (/links) ---------- */
 @layer components {

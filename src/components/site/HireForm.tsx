@@ -3,9 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Check, ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
-import { PulseLine } from '@/components/site/PulseLine';
+import { Check, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { HIRE_PROJECT_TYPES } from '@/lib/data/services';
 import { whatsAppTo } from '@/lib/brief';
@@ -159,7 +157,6 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
     return (
       <section className="min-h-screen flex items-center">
         <div className="max-w-[700px] mx-auto px-6 text-center py-32">
-          <PulseLine className="mb-10" />
           <h1 className="font-display text-5xl sm:text-6xl text-[var(--platinum)]">Received.</h1>
           <p className="mt-6 text-lg text-[var(--mist)]">
             We read every inquiry personally. You&apos;ll hear from us within 24 hours — check{' '}
@@ -183,31 +180,27 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
           <h1 className="font-display text-4xl sm:text-5xl text-[var(--platinum)]">
             Let&apos;s build something that matters.
           </h1>
-          <div className="mt-8 inline-flex items-center gap-2">
-            <span className="pulse-dot" aria-hidden="true" />
-            <MonoLabel>
-              AVAILABILITY — {settings.availability_status === 'Available' ? 'OPEN' : settings.availability_status.toUpperCase()} · RESPONDS &lt; 24H
-            </MonoLabel>
-          </div>
+          <p className="mt-8 text-sm text-[var(--mist)]">
+            {settings.availability_status === 'Available' ? 'Taking new projects' : settings.availability_status}. We reply within 24 hours.
+          </p>
           <ul className="mt-10 space-y-3">
             {['Business websites live in 24 hours', 'Talk directly to the team — no account managers', 'Reply within 24 hours', 'NDA-friendly'].map(
               (line) => (
                 <li key={line} className="flex items-center gap-3">
                   <Check className="w-4 h-4 text-[var(--silver)] shrink-0" />
-                  <MonoLabel className="text-[var(--mist)]">{line}</MonoLabel>
+                  <span className="text-sm text-[var(--mist)]">{line}</span>
                 </li>
               )
             )}
           </ul>
         </div>
-        <PulseLine className="hidden lg:block mt-12 max-w-xs" />
       </aside>
 
       <div className="px-6 lg:px-16 pt-28 lg:pt-32 pb-20">
         <div className="max-w-xl">
           <div className="mb-10">
             <div className="flex items-center justify-between mb-3">
-              <MonoLabel>STEP {String(step).padStart(2, '0')} / 04</MonoLabel>
+              <p className="text-sm text-[var(--mist)]">Step {step} of 4</p>
             </div>
             <div className="h-px bg-[var(--steel)] relative">
               <div
@@ -219,7 +212,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
 
           {step === 1 && (
             <div>
-              <MonoLabel>WHAT DO YOU NEED?</MonoLabel>
+              <p className="text-sm font-semibold text-white">What do you need?</p>
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {HIRE_PROJECT_TYPES.map(({ key, label: t }) => (
                   <button
@@ -243,7 +236,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
           {step === 2 && (
             <div className="space-y-8">
               <div>
-                <MonoLabel>BUDGET</MonoLabel>
+                <p className="text-sm font-semibold text-white">Budget</p>
                 {isSalaryRole ? (
                   <p className="mt-4 text-sm text-[var(--mist)]">
                     Full-time role — we&apos;ll talk compensation directly. No budget needed here.
@@ -261,7 +254,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
               </div>
 
               <div>
-                <MonoLabel>TIMELINE</MonoLabel>
+                <p className="text-sm font-semibold text-white">Timeline</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {TIMELINES.map((t) => (
                     <Pill key={t} active={form.timeline === t} onClick={() => set('timeline', t)}>
@@ -294,7 +287,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
 
           {step === 3 && (
             <div className="space-y-5">
-              <MonoLabel>ABOUT YOU</MonoLabel>
+              <p className="text-sm font-semibold text-white">About you</p>
               <Field label="Full name *" value={form.full_name} onChange={(v) => set('full_name', v)} error={errors.full_name} placeholder="Your name" />
               <Field label="Email *" value={form.email} onChange={(v) => set('email', v)} error={errors.email} placeholder="you@company.com" type="email" />
               <Field label="Company" value={form.company} onChange={(v) => set('company', v)} placeholder="Optional" />
@@ -322,7 +315,7 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
 
           {step === 4 && (
             <div>
-              <MonoLabel>REVIEW &amp; SEND</MonoLabel>
+              <p className="text-sm font-semibold text-white">Review and send</p>
               <dl className="mt-6 divide-y divide-[var(--steel)] border-y border-[var(--steel)]">
                 {summary.map((row) => (
                   <div key={row.label} className="py-3 flex items-start justify-between gap-4">
@@ -379,7 +372,6 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
                 onClick={back}
                 className="group inline-flex items-center gap-2 mono-label text-[var(--mist)] hover:text-[var(--platinum)] transition-colors"
               >
-                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
                 Back
               </button>
             ) : (
@@ -392,7 +384,6 @@ export function HireForm({ settings }: { settings: SiteSettings }) {
                 className="group inline-flex items-center gap-2 rounded-md border border-[var(--steel)] hover:border-[var(--silver)] px-6 py-3 text-sm font-medium text-[var(--platinum)] transition-colors"
               >
                 Continue
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
             ) : (
               <button

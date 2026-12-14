@@ -1,17 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { JsonLd } from '@/components/site/JsonLd';
-import { MonoLabel } from '@/components/site/MonoLabel';
-import { Reveal } from '@/components/site/Reveal';
 import { Showcase } from '@/components/site/Showcase';
 import { Testimonials } from '@/components/site/Testimonials';
 import { SectionHead } from '@/components/site/SectionHead';
 import { SwiftMark } from '@/components/site/SwiftLogo';
 import { PERSON_ID, absUrl, breadcrumbLd, graph, socialProfiles } from '@/lib/seo';
 import { SERVICES } from '@/lib/data/services';
-import { parseStats } from '@/lib/data/site';
 import { showcaseImages } from '@/lib/showcase';
 import { m, p } from '@/lib/links';
 import { SWIFT, swiftWhatsApp } from '@/lib/swift';
@@ -59,7 +56,6 @@ export default async function PortfolioHome() {
   const heroProject = featured.find((x) => x.cover_image_url);
   const heroShot = heroProject?.cover_image_url ?? null;
   const heroHost = heroProject?.live_url ? heroProject.live_url.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : 'yourbusiness.com';
-  const founderStats = parseStats(settings.me_stats).slice(0, 4);
   const book = books[0];
 
   const jsonLd = graph(
@@ -97,11 +93,7 @@ export default async function PortfolioHome() {
       <section className="relative px-4 sm:px-6 pt-32 sm:pt-36 pb-20">
         <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-14 lg:gap-12 items-center">
           <div>
-            <MonoLabel className="text-[var(--mist)]">
-              <span className="pulse-dot inline-block align-middle mr-2" />{' '}
-              {settings.availability_status === 'Available' ? 'TAKING NEW PROJECTS' : settings.availability_status.toUpperCase()} — LAGOS / WORLDWIDE
-            </MonoLabel>
-            <h1 className="mt-7 font-display text-[clamp(3rem,6.4vw,6.25rem)] font-bold leading-[0.93] tracking-[-0.045em] text-white">
+            <h1 className="font-display text-[clamp(3rem,6.4vw,6.25rem)] font-bold leading-[0.93] tracking-[-0.045em] text-white">
               {headLead} {headLast && <span className="text-[var(--red)]">{headLast}</span>}
             </h1>
             <p className="mt-8 text-lg sm:text-xl text-[var(--mist)] leading-relaxed max-w-xl">{settings.hero_subline}</p>
@@ -110,18 +102,17 @@ export default async function PortfolioHome() {
                 <MessageCircle className="w-4 h-4" /> Chat us on WhatsApp
               </a>
               <Link href={p('/hire')} className="btn-ghost">
-                Start a project <ArrowUpRight className="w-4 h-4" />
+                Start a project
               </Link>
             </div>
-            <Link href={p('/work')} className="mt-6 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors">
-              See our work <ArrowRight className="w-4 h-4" />
+            <Link href={p('/work')} className="text-link mt-6 inline-block">
+              See our work
             </Link>
           </div>
 
           {/* A real site we built, in a browser frame, with the 24-hour promise */}
           <div className="relative mx-auto w-full max-w-[520px]">
-            <div className="absolute -inset-8 rounded-[48px] bg-[radial-gradient(circle_at_70%_20%,rgba(var(--red-rgb),0.35),transparent_65%)] blur-2xl" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-[24px] border border-[var(--glass-border)] bg-[#0b0b0b] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
+            <div className="relative overflow-hidden rounded-[24px] border border-[var(--glass-border)] bg-[#0b0b0b]">
               <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
@@ -132,20 +123,17 @@ export default async function PortfolioHome() {
                 {heroShot ? (
                   <Image src={heroShot} alt={heroProject ? `${heroProject.title}, a client website built by SwiftCreator` : 'A client website built by SwiftCreator'} fill priority sizes="(max-width: 1024px) 90vw, 520px" className="object-cover object-top" />
                 ) : (
-                  <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_30%,rgba(var(--red-rgb),0.25),transparent_60%)]">
+                  <div className="absolute inset-0 grid place-items-center bg-[#111]">
                     <SwiftMark className="h-28 w-28" />
                   </div>
                 )}
               </div>
             </div>
-            <div className="glass !bg-[#000]/75 float-y absolute -left-4 sm:-left-10 bottom-8 rounded-2xl px-5 py-4">
-              <p className="font-mono text-2xl font-bold tracking-tight text-[var(--red)]">24:00:00</p>
-              <p className="text-xs text-[var(--mist)]">from brief to live website</p>
-            </div>
-            <div className="glass !bg-[#000]/75 float-y absolute -right-3 sm:-right-8 -top-5 rounded-2xl px-5 py-4" style={{ animationDelay: '-3s' }}>
-              <p className="font-display text-3xl font-bold text-white">{settings.stats.products_shipped}</p>
-              <p className="text-xs text-[var(--mist)]">products shipped</p>
-            </div>
+            {heroProject && (
+              <p className="mt-4 text-sm text-[var(--mist)]">
+                {heroProject.title}, built by SwiftCreator
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -156,7 +144,7 @@ export default async function PortfolioHome() {
           {[...MARQUEE, ...MARQUEE].map((w, i) => (
             <span key={i} className="flex items-center font-display text-3xl sm:text-5xl font-bold tracking-tight text-white/90 px-6 sm:px-10">
               {w}
-              <span className="ml-12 sm:ml-20 text-[var(--red)] text-2xl">✦</span>
+              <span className="ml-12 sm:ml-20 font-normal text-white/25">/</span>
             </span>
           ))}
         </div>
@@ -166,20 +154,15 @@ export default async function PortfolioHome() {
       <section className="px-4 sm:px-6 pt-32">
         <div className="mx-auto max-w-[1280px]">
           <SectionHead eyebrow="HOW IT WORKS" title="From brief to live in" accent="24 hours." />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.title} delay={i * 80}>
-                <div className="glass relative h-full overflow-hidden rounded-[28px] p-8">
-                  <span className="font-mono text-xs tracking-[0.2em] text-[var(--red)]">{s.hour.toUpperCase()}</span>
-                  <h3 className="mt-8 font-display text-3xl font-bold tracking-tight text-white">{s.title}</h3>
-                  <p className="mt-3 text-[var(--mist)] leading-relaxed">{s.text}</p>
-                  <span className="absolute -bottom-6 right-4 font-display text-[7rem] font-extrabold leading-none text-white/[0.04]" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                </div>
-              </Reveal>
+          <ol className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s) => (
+              <li key={s.title} className="border-t border-white/15 pt-6 pb-10">
+                <p className="text-sm text-[var(--red)]">{s.hour}</p>
+                <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-white">{s.title}</h3>
+                <p className="mt-3 text-[var(--mist)] leading-relaxed">{s.text}</p>
+              </li>
             ))}
-          </div>
+          </ol>
           <p className="mt-6 text-sm text-[var(--mist)]">
             The 24-hour clock starts when we have your content. Online stores and web apps get their own clear timeline before we start.
           </p>
@@ -190,13 +173,13 @@ export default async function PortfolioHome() {
       {featured.length > 0 && (
         <section className="px-4 sm:px-6 pt-32">
           <div className="mx-auto max-w-[1280px]">
-            <SectionHead eyebrow="SELECTED WORK" title="Built for real" accent="businesses." href={p('/work')} cta="All work" />
+            <SectionHead title="Recent client" accent="work." href={p('/work')} cta="All work" />
             <Showcase
               items={featured.map((x) => ({
                 key: x.id,
                 href: p(`/work/${x.slug}`),
                 title: x.title,
-                eyebrow: `${x.category}${x.year ? ` · ${x.year}` : ''}`,
+                eyebrow: `${x.category}${x.year ? `, ${x.year}` : ''}`,
                 summary: x.one_liner,
                 images: showcaseImages(x.cover_image_url, x.gallery_urls),
                 tags: x.stack,
@@ -210,21 +193,16 @@ export default async function PortfolioHome() {
       <section className="px-4 sm:px-6 pt-36">
         <div className="mx-auto max-w-[1280px]">
           <SectionHead eyebrow="WHAT WE DO" title="Everything your business needs" accent="online." href={p('/services')} cta="All services" />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SERVICES.map((s, i) => (
-              <Reveal key={s.key}>
-                <Link href={p(`/hire?service=${s.key}`)} className="glass glass-hover group flex h-full flex-col rounded-[28px] p-8 sm:p-9">
-                  <div className="flex items-start justify-between">
-                    <span className="font-mono text-xs tracking-[0.2em] text-[var(--red)]">{String(i + 1).padStart(2, '0')}</span>
-                    {s.monthly && <MonoLabel className="text-[var(--mist)]">MONTHLY</MonoLabel>}
-                  </div>
-                  <h3 className="mt-10 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">{s.title}</h3>
-                  <p className="mt-3 text-[var(--mist)] leading-relaxed flex-1">{s.summary}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:text-[var(--red)] transition-colors">
-                    Start this project <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </span>
+          <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((s) => (
+              <div key={s.key} className="flex flex-col border-t border-white/15 pt-6 pb-12">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">{s.title}</h3>
+                {s.monthly && <p className="mt-1 text-sm text-[var(--mist)]">Monthly plan</p>}
+                <p className="mt-3 text-[var(--mist)] leading-relaxed flex-1">{s.summary}</p>
+                <Link href={p(`/hire?service=${s.key}`)} className="text-link mt-6 self-start">
+                  Start this project
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -240,7 +218,7 @@ export default async function PortfolioHome() {
                 key: d.id,
                 href: p(`/designs/${d.slug}`),
                 title: d.title,
-                eyebrow: [d.category, d.client, d.year].filter(Boolean).join(' · '),
+                eyebrow: [d.category, d.client, d.year].filter(Boolean).join(', '),
                 summary: d.summary,
                 images: showcaseImages(d.cover_image_url, d.gallery_urls),
                 tags: d.tools,
@@ -250,71 +228,54 @@ export default async function PortfolioHome() {
         </section>
       )}
 
-      <Testimonials items={testimonials} label="KIND WORDS" />
+      <Testimonials items={testimonials} />
 
       {/* ---------- STATS + APPROACH ---------- */}
       <section className="px-4 sm:px-6 pt-36">
-        <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-6">
-          <Reveal className="glass rounded-[28px] p-8 sm:p-10 grid grid-cols-2 gap-8">
+        <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 border-t border-white/15 pt-12">
+          <div className="grid grid-cols-2 gap-8">
             {stats.filter((s) => s.value?.trim()).map((s) => (
               <div key={s.label}>
                 <p className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">{s.value}</p>
                 <p className="mt-2 text-sm text-[var(--mist)]">{s.label}</p>
               </div>
             ))}
-          </Reveal>
-          <Reveal className="glass rounded-[28px] p-8 sm:p-10">
-            <MonoLabel className="text-[var(--mist)]">
-              <span className="text-[var(--red)]">●</span> THE APPROACH
-            </MonoLabel>
-            <p className="mt-6 font-display text-2xl sm:text-[2rem] font-semibold leading-snug tracking-tight text-white whitespace-pre-line">
+          </div>
+          <div>
+            <p className="font-display text-2xl sm:text-[2rem] font-semibold leading-snug tracking-tight text-white whitespace-pre-line">
               {settings.home_approach}
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ---------- FOUNDER ---------- */}
       <section id="founder" className="scroll-mt-28 px-4 sm:px-6 pt-36">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 overflow-hidden rounded-[40px] border border-white/10 bg-[radial-gradient(circle_at_85%_20%,rgba(var(--red-rgb),0.16),transparent_60%)] p-8 sm:p-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:p-16">
-          <Reveal className="relative mx-auto w-full max-w-[380px]">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div className="relative mx-auto w-full max-w-[380px]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] border border-[var(--glass-border)]">
               <Image src="/photos/aniekan-black-tee.webp" alt={`${SWIFT.founder}, founder of ${SWIFT.name}`} fill sizes="(max-width: 1024px) 80vw, 380px" className="object-cover" />
             </div>
-            <span className="glass !bg-[#000]/75 absolute -bottom-4 left-6 rounded-full px-4 py-2 text-xs font-semibold text-white">
-              <span className="text-[var(--red)]">●</span> Founder &amp; lead designer
-            </span>
-          </Reveal>
-          <Reveal>
-            <MonoLabel className="text-[var(--red)]">THE FOUNDER</MonoLabel>
-            <h2 className="mt-4 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.02] tracking-tight text-white">
+          </div>
+          <div>
+            <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.02] tracking-tight text-white">
               Founded by {SWIFT.founder}.
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-[var(--mist)]">
-              Aniekan started designing on a phone in Nigeria and taught himself every craft by shipping real things: first design, then
+              Aniekan started designing on a phone in Nigeria and taught himself every craft by shipping work for clients: first design, then
               full-stack engineering. Today he leads SwiftCreator and personally oversees every project — the strategy, the design and the
               engineering underneath — so nothing falls between a designer, a developer and an agency.
             </p>
-            {founderStats.length > 0 && (
-              <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
-                {founderStats.map(([value, label]) => (
-                  <div key={label}>
-                    <dt className="font-display text-3xl font-bold text-white">{value}</dt>
-                    <dd className="mt-1 text-xs text-[var(--mist)]">{label}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            <ul className="mt-8 space-y-2.5 text-[15px] text-white/80">
+            <ul className="mt-8 list-disc space-y-2 pl-5 text-[15px] text-white/80 marker:text-white/40">
               {projects.length > 0 && (
                 <li>
-                  <span className="text-[var(--red)]">✦</span> Built {projects.slice(0, 5).map((x) => x.title).join(', ')}
+                  Built {projects.slice(0, 5).map((x) => x.title).join(', ')}
                   {projects.length > 5 ? ' and more' : ''}.
                 </li>
               )}
               {book && (
                 <li>
-                  <span className="text-[var(--red)]">✦</span> Author of{' '}
+                  Author of{' '}
                   <Link href={m(`/books/${book.slug}`)} className="underline underline-offset-4 hover:text-white">
                     {book.title}
                   </Link>
@@ -322,13 +283,13 @@ export default async function PortfolioHome() {
                 </li>
               )}
               <li>
-                <span className="text-[var(--red)]">✦</span> Speaker and mindset coach for young builders across Nigeria.
+                Speaker and mindset coach for young builders across Nigeria.
               </li>
             </ul>
-            <a href={m('/about')} className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[var(--red)] transition-colors">
-              Meet Aniekan at anyisrael.com <ArrowUpRight className="w-4 h-4" />
+            <a href={m('/about')} className="text-link mt-9 inline-block">
+              Meet Aniekan at anyisrael.com
             </a>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatPostDate, outletOf, readingMinutes, summaryOf } from '@/lib/blog';
 import { m } from '@/lib/links';
@@ -28,18 +27,17 @@ export function PostCard({ post, large }: { post: Post; large?: boolean }) {
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="absolute inset-0 flex items-end bg-[radial-gradient(circle_at_85%_10%,rgba(var(--red-rgb),0.35),transparent_55%)] p-6">
+          <div className="absolute inset-0 flex items-end bg-[#111] p-6">
             <span className="font-display text-3xl font-bold leading-tight tracking-tight text-white/90 line-clamp-3">{post.title}</span>
           </div>
         )}
         {post.mode !== 'original' && (
           <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-black/75 px-3 py-1 text-xs font-semibold text-white">
             {external ? 'Published on' : 'Originally on'} {outletOf(post)}
-            {external && <ArrowUpRight className="h-3.5 w-3.5" />}
           </span>
         )}
       </div>
-      <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">{meta.join(' · ')}</p>
+      <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">{meta.join(', ')}</p>
       <h3
         className={cn(
           'mt-2 font-display font-bold tracking-tight text-white transition-colors group-hover:text-[var(--red)]',

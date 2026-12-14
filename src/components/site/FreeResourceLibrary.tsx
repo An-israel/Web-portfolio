@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowRight, Check, Download, Loader2, Search, X } from 'lucide-react';
+import { Check, Download, Loader2, Search, X } from 'lucide-react';
 import { ResourceCards } from '@/components/site/ResourceCards';
 import { cn } from '@/lib/utils';
 import {
@@ -257,7 +257,7 @@ export function GetResource({ item, onClose }: { item: FreeResource; onClose: ()
             <p className="mt-4 text-[15px] leading-relaxed text-white/65">{item.subtitle}</p>
             {!onDetailPage(item) && (
               <Link href={`/resources/${item.slug}`} className="mt-3 inline-flex items-center gap-1 text-sm text-white/70 underline underline-offset-4 hover:text-white">
-                What’s inside <ArrowRight className="h-3.5 w-3.5" />
+                What’s inside
               </Link>
             )}
 
@@ -336,7 +336,7 @@ export function GetResource({ item, onClose }: { item: FreeResource; onClose: ()
               )}
               {reader && state === 'idle' && error && (
                 <button onClick={() => request(reader)} className="mt-3 inline-flex items-center gap-1 text-sm text-white underline">
-                  Try again <ArrowRight className="h-4 w-4" />
+                  Try again
                 </button>
               )}
             </div>

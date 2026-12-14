@@ -3,8 +3,6 @@ import { JsonLd } from '@/components/site/JsonLd';
 import { absUrl, breadcrumbLd, graph, personLd } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
-import { MonoLabel } from '@/components/site/MonoLabel';
 import { Reveal } from '@/components/site/Reveal';
 import { PageHero } from '@/components/site/PageHero';
 import { SectionHead } from '@/components/site/SectionHead';
@@ -65,18 +63,21 @@ export default async function AboutPage() {
                 </Reveal>
               ))}
             </div>
-            <Reveal className="mt-12 glass rounded-[28px] p-8">
-              <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">“{s.me_quote}”</p>
-              <p className="mt-3 text-sm text-[var(--mist)]">— the line I live by</p>
-            </Reveal>
-            <Reveal className="mt-6 grid grid-cols-2 gap-4">
-              {stats.map(([value, label]) => (
-                <div key={label} className="glass rounded-2xl p-5">
-                  <p className="font-display text-3xl sm:text-4xl font-bold text-white">{value}</p>
-                  <p className="mt-1 text-sm text-[var(--mist)]">{label}</p>
-                </div>
-              ))}
-            </Reveal>
+            <figure className="mt-12">
+              <blockquote className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">“{s.me_quote}”</blockquote>
+              <figcaption className="mt-3 text-sm text-[var(--mist)]">The line I live by</figcaption>
+            </figure>
+            {stats.length > 0 && (
+              <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/15 pt-8 sm:grid-cols-4">
+                {stats.map(([value, label]) => (
+                  <div key={label}>
+                    <dt className="sr-only">{label}</dt>
+                    <dd className="font-display text-3xl font-bold text-white">{value}</dd>
+                    <dd className="mt-1 text-sm text-[var(--mist)]">{label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
         </div>
       </section>
@@ -86,15 +87,14 @@ export default async function AboutPage() {
         <section className="px-4 sm:px-6 pt-36">
           <div className="mx-auto max-w-[1280px]">
             <SectionHead eyebrow="CORE VALUES" title="What I stand" accent="on." />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {values.map(([title, body], i) => (
-                <Reveal key={title} className="glass glass-hover rounded-[28px] p-8 sm:p-10 min-h-[260px] flex flex-col">
-                  <span className="font-mono text-xs tracking-[0.2em] text-[var(--red)]">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-auto pt-12 font-display text-3xl font-bold tracking-tight text-white">{title}</h3>
-                  <p className="mt-3 text-[var(--mist)] leading-relaxed">{body}</p>
-                </Reveal>
+            <dl className="divide-y divide-white/15 border-y border-white/15">
+              {values.map(([title, body]) => (
+                <div key={title} className="grid grid-cols-1 gap-2 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-12">
+                  <dt className="font-display text-3xl font-bold tracking-tight text-white">{title}</dt>
+                  <dd className="text-lg text-[var(--mist)] leading-relaxed">{body}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
       )}
@@ -102,10 +102,10 @@ export default async function AboutPage() {
       {/* How I work + toolbox */}
       {(principles.length > 0 || toolbox.length > 0) && (
         <section className="px-4 sm:px-6 pt-36">
-          <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-2 gap-16">
             {principles.length > 0 && (
-              <Reveal className="glass rounded-[32px] p-8 sm:p-12">
-                <MonoLabel className="text-[var(--red)]">HOW I WORK</MonoLabel>
+              <div>
+                <h2 className="font-display text-4xl font-bold tracking-tight text-white">How I work</h2>
                 <div className="mt-8 space-y-8">
                   {principles.map(([title, body]) => (
                     <div key={title}>
@@ -114,11 +114,11 @@ export default async function AboutPage() {
                     </div>
                   ))}
                 </div>
-              </Reveal>
+              </div>
             )}
             {toolbox.length > 0 && (
-              <Reveal className="glass rounded-[32px] p-8 sm:p-12">
-                <MonoLabel className="text-[var(--red)]">TOOLBOX</MonoLabel>
+              <div>
+                <h2 className="font-display text-4xl font-bold tracking-tight text-white">Toolbox</h2>
                 <div className="mt-8 space-y-7">
                   {toolbox.map((t) => (
                     <div key={t.group}>
@@ -133,7 +133,7 @@ export default async function AboutPage() {
                     </div>
                   ))}
                 </div>
-              </Reveal>
+              </div>
             )}
           </div>
         </section>
@@ -164,21 +164,21 @@ export default async function AboutPage() {
 
       {/* CTA */}
       <section className="px-4 sm:px-6 pt-36">
-        <div className="mx-auto max-w-[1280px] grid grid-cols-1 md:grid-cols-2 gap-5">
-          <Reveal>
-            <Link href={p('/')} className="glass glass-hover group block rounded-[32px] p-10 sm:p-12">
-              <MonoLabel className="text-[var(--mist)]">THE WORK</MonoLabel>
-              <p className="mt-4 font-display text-4xl font-bold tracking-tight text-white group-hover:text-[var(--red)] transition-colors">See my portfolio ↗</p>
+        <div className="mx-auto max-w-[1280px] grid grid-cols-1 md:grid-cols-2 gap-x-12 border-t border-white/15">
+          <div>
+            <Link href={p('/')} className="group block py-10">
+              <p className="text-sm text-[var(--mist)]">The work</p>
+              <p className="mt-3 font-display text-4xl font-bold tracking-tight text-white group-hover:text-[var(--red)] transition-colors">See my portfolio</p>
             </Link>
-          </Reveal>
-          <Reveal>
-            <Link href={m('/contact')} className="glass glass-hover group block rounded-[32px] p-10 sm:p-12">
-              <MonoLabel className="text-[var(--mist)]">LET&apos;S TALK</MonoLabel>
-              <p className="mt-4 inline-flex items-center gap-3 font-display text-4xl font-bold tracking-tight text-white group-hover:text-[var(--red)] transition-colors">
-                Work with me <ArrowUpRight className="w-8 h-8" />
+          </div>
+          <div>
+            <Link href={m('/contact')} className="group block py-10">
+              <p className="text-sm text-[var(--mist)]">Let&apos;s talk</p>
+              <p className="mt-3 inline-flex items-center gap-3 font-display text-4xl font-bold tracking-tight text-white group-hover:text-[var(--red)] transition-colors">
+                Work with me
               </p>
             </Link>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>
