@@ -85,6 +85,8 @@ export default async function BookPage({ params }: Props) {
   const store = hostOf(b.buy_url);
   const buyLabel = b.price_text ? `Buy now — ${b.price_text}` : `Buy on ${store}`;
   const qa = faqs(b);
+  // Buy clicks go through /out so Admin → Downloads & clicks can count them.
+  const buyHref = m(`/out/book/${b.slug}`);
   const url = absUrl(m(`/books/${b.slug}`));
 
   const jsonLd = graph(
@@ -146,7 +148,7 @@ export default async function BookPage({ params }: Props) {
 
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               {b.price_text && <p className="font-display text-4xl font-bold text-white">{b.price_text}</p>}
-              <BuyButton href={b.buy_url} label={buyLabel} big />
+              <BuyButton href={buyHref} label={buyLabel} big />
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60">
               <li className="flex items-center gap-1.5"><Zap className="h-4 w-4 text-[var(--red)]" /> Instant download</li>
@@ -287,13 +289,13 @@ export default async function BookPage({ params }: Props) {
         <div className="mx-auto max-w-[980px] rounded-[32px] border border-[var(--red)]/40 bg-[radial-gradient(circle_at_50%_0%,rgba(255,0,0,0.22),transparent_70%)] p-8 text-center sm:p-14">
           <h2 className="font-display text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1] tracking-[-0.035em] text-white">You did not pick this up to stay the same.</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">Get {b.title} today{b.price_text ? ` for ${b.price_text}` : ''} and start the rewiring tonight.</p>
-          <div className="mt-8 flex justify-center"><BuyButton href={b.buy_url} label={buyLabel} big /></div>
+          <div className="mt-8 flex justify-center"><BuyButton href={buyHref} label={buyLabel} big /></div>
         </div>
       </section>
 
       {/* Sticky buy bar on phones */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black/85 px-4 pt-3 backdrop-blur-md sm:hidden" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}>
-        <a href={b.buy_url} target="_blank" rel="noopener" className="btn-primary w-full justify-center">
+        <a href={buyHref} target="_blank" rel="noopener nofollow" className="btn-primary w-full justify-center">
           {buyLabel} <ArrowUpRight className="h-4 w-4" />
         </a>
       </div>
@@ -303,7 +305,7 @@ export default async function BookPage({ params }: Props) {
 
 function BuyButton({ href, label, big }: { href: string; label: string; big?: boolean }) {
   return (
-    <a href={href} target="_blank" rel="noopener" className={big ? 'btn-primary !px-8 !py-4 !text-base' : 'btn-primary'}>
+    <a href={href} target="_blank" rel="noopener nofollow" className={big ? 'btn-primary !px-8 !py-4 !text-base' : 'btn-primary'}>
       {label} <ArrowUpRight className="h-4 w-4" />
     </a>
   );

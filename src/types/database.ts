@@ -181,6 +181,12 @@ type LinkItemRow = {
 type SubscriberRow = {
   id: string; email: string; name: string | null; source: string; freebie_id: string | null; created_at: string;
 };
+type PostLikeRow = { post_id: string; visitor: string; created_at: string };
+type PostCommentRow = {
+  id: string; post_id: string; parent_id: string | null; name: string; email: string | null; body: string;
+  is_admin: boolean; status: 'approved' | 'pending' | 'hidden'; created_at: string;
+};
+type ClickEventRow = { id: string; kind: string; ref: string; label: string | null; created_at: string };
 type ResourceDownloadRow = {
   id: string; email: string; name: string | null; resource_slug: string; resource_title: string; created_at: string;
 };
@@ -407,6 +413,24 @@ export type Database = {
         Update: Partial<PostRow>;
         Relationships: [];
       };
+      post_likes: {
+        Row: PostLikeRow;
+        Insert: WithDefaults<PostLikeRow, 'created_at'>;
+        Update: Partial<PostLikeRow>;
+        Relationships: [];
+      };
+      post_comments: {
+        Row: PostCommentRow;
+        Insert: WithDefaults<PostCommentRow, 'id' | 'parent_id' | 'email' | 'is_admin' | 'status' | 'created_at'>;
+        Update: Partial<PostCommentRow>;
+        Relationships: [];
+      };
+      click_events: {
+        Row: ClickEventRow;
+        Insert: WithDefaults<ClickEventRow, 'id' | 'label' | 'created_at'>;
+        Update: Partial<ClickEventRow>;
+        Relationships: [];
+      };
       resource_downloads: {
         Row: ResourceDownloadRow;
         Insert: WithDefaults<ResourceDownloadRow, 'id' | 'name' | 'created_at'>;
@@ -433,6 +457,10 @@ export type Database = {
       bump_link_click: {
         Args: { item: string };
         Returns: undefined;
+      };
+      admin_engagement_summary: {
+        Args: Record<never, never>;
+        Returns: Json;
       };
     };
     Enums: Record<never, never>;

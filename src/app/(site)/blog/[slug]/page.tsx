@@ -5,6 +5,7 @@ import { notFound, redirect } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { JsonLd } from '@/components/site/JsonLd';
 import { PostCard } from '@/components/site/PostCard';
+import { PostEngagement } from '@/components/site/PostEngagement';
 import { fetchPostBySlug, fetchPosts, fetchSiteSettings } from '@/lib/data/queries';
 import { formatPostDate, outletOf, readingMinutes, summaryOf, stripHtml } from '@/lib/blog';
 import { cleanPostHtml } from '@/lib/server/sanitize';
@@ -146,6 +147,7 @@ export default async function PostPage({ params }: Props) {
               WhatsApp
             </a>
           </div>
+          <PostEngagement slug={post.slug} />
           <div className="glass mt-10 rounded-[24px] p-6 sm:p-8">
             <p className="font-display text-2xl font-bold text-white">Want help putting this into action?</p>
             <p className="mt-2 text-white/65">Book a consultation, or grab one of 100 free resources.</p>
