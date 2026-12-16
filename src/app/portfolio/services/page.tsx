@@ -74,7 +74,7 @@ export default function ServicesPage() {
       <section id="packages" className="scroll-mt-28">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8 pt-16">
           <h2 className="font-display text-3xl sm:text-4xl text-[var(--platinum)]">Packages, from {PACKAGES_FROM}</h2>
-          <p className="mt-3 max-w-[640px] text-[var(--mist)]">Fixed prices in US dollars, so you know the cost before we start.</p>
+          <p className="mt-3 max-w-[640px] text-[var(--mist)]">Clear prices in naira, so you know the cost before we start.</p>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
             {PACKAGES.map((pkg, i) => (
               <PackageCard key={pkg.key} pkg={pkg} delay={i * 80} />

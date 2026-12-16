@@ -1,6 +1,6 @@
 // ------------------------------------------------------------
 // Fixed-price packages and monthly care plans, shown on /services and
-// mentioned on the home page. Prices are in US dollars.
+// mentioned on the home page. Prices are in naira.
 // `service` is the /hire option the "Start" button preselects.
 // ------------------------------------------------------------
 
@@ -18,13 +18,13 @@ export interface Package {
 }
 
 /** The lowest price on the site, used wherever we say "from". */
-export const PACKAGES_FROM = '$600';
+export const PACKAGES_FROM = '₦300,000';
 
 export const PACKAGES: Package[] = [
   {
     key: 'brand-starter',
     title: 'Brand Starter',
-    price: '$600',
+    price: '₦300,000',
     priceNote: 'one-off',
     timeline: '1 to 2 weeks',
     summary: 'A brand that looks like you mean business, ready to use on day one.',
@@ -34,7 +34,7 @@ export const PACKAGES: Package[] = [
   {
     key: 'launch',
     title: 'Launch',
-    price: '$1,500',
+    price: '₦450,000',
     priceNote: 'one-off',
     timeline: '3 weeks',
     summary: 'Your brand and a website that explains what you do and brings in enquiries.',
@@ -45,8 +45,8 @@ export const PACKAGES: Package[] = [
   {
     key: 'growth',
     title: 'Growth',
-    price: '$2,500',
-    priceNote: 'one-off',
+    price: '₦700,000',
+    priceNote: 'to ₦1M, based on what you need',
     timeline: '4 to 5 weeks',
     summary: 'A full identity and a bigger site or online store, built to sell.',
     includes: ['Full brand identity', 'Website of up to 10 pages, or a Shopify store', 'Blog', 'Booking or enquiry forms'],
@@ -58,7 +58,7 @@ export const ADD_ONS: Package[] = [
   {
     key: 'ai',
     title: 'AI add-on',
-    price: '+$500',
+    price: '+₦250,000',
     priceNote: 'with any package',
     timeline: '1 week',
     summary: 'A Claude-powered chat or product adviser that answers customers and points them to the right thing to buy.',
@@ -71,7 +71,7 @@ export const CARE_PLANS: Package[] = [
   {
     key: 'care',
     title: 'Care plan',
-    price: '$150',
+    price: '₦75,000',
     priceNote: 'a month',
     summary: 'Your site stays fast, safe and up to date, without you thinking about it.',
     includes: ['Hosting and domain looked after', 'Updates and fixes', 'Up to 2 hours of changes', 'Short monthly report'],
@@ -80,7 +80,7 @@ export const CARE_PLANS: Package[] = [
   {
     key: 'care-content',
     title: 'Care plus content',
-    price: '$300',
+    price: '₦150,000',
     priceNote: 'a month',
     summary: 'Everything in the care plan, plus fresh design work every month.',
     includes: ['Everything in the care plan', '4 social graphics or one landing page a month'],
