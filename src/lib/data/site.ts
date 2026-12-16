@@ -106,7 +106,7 @@ export const PROJECTS: WorkProject[] = [
     build_notes:
       "Shipped in three releases: the brand and core pages first; then the wholesale storefront with cart, multi-item checkout, restock alerts, and order fulfilment with tracking emails and CSV export; then analytics, SEO and the legal pages.\n\nEvery word on the public site is editable from the admin, product descriptions get a rich-text editor, and uploaded images are converted to WebP automatically. The shop was kept within Stripe’s rules on what can be sold, so payments stay safe.",
     outcome:
-      "A live platform where Lami sells programmes and wholesale bundles, enrols and supports students, runs events and her newsletter, and edits her whole site herself, without touching code.",
+      "A live platform where Lami sells programmes and wholesale bundles, enrols and supports students, runs events and her newsletter, and edits her whole site herself, without touching code. Since launch in July 2026 the site has had 34 updates go live, and one of her wholesale bundles has already sold out through the new checkout.",
     stack: [
       "Next.js",
       "TypeScript",
@@ -121,7 +121,7 @@ export const PROJECTS: WorkProject[] = [
     live_url: "https://lamithemigrantceo.uk",
     github_url: null,
     cover_image_url: "/covers/lami-the-migrant-ceo.png",
-    gallery_urls: [],
+    gallery_urls: ["/work/lami-home.webp", "/work/lami-wholesale.webp"],
     featured: true,
     sort_order: -2,
     published: true,
@@ -140,7 +140,7 @@ export const PROJECTS: WorkProject[] = [
     build_notes:
       "Designed around the buyer’s journey: a Buy / Sell / Build hero, Starter Boxes and low-MOQ collections, shop-by-platform collections, minimum-order rules that block checkout until they’re met, dropshipping, and a pricing calculator that shows the lowest price you can list at without losing money.\n\nThe paid Academy is an ordinary Shopify product: its questionnaire answers travel with the order, so there’s no extra app to pay for. A setup script creates the store’s pages, collections and products in one run.",
     outcome:
-      "A live UK store with a clear path from first order to first sale: stock, selling guides, a pricing calculator, community and a paid academy in one place, all editable by the owner.",
+      "A live UK store with a clear path from first order to first sale: stock, selling guides, a pricing calculator, community and a paid academy in one place, all editable by the owner. Buyers have left 11 verified reviews on the new store, averaging 4.82 out of 5, and the 100-piece jewellery clearance box has sold out.",
     stack: ["Shopify", "Liquid", "JavaScript", "Judge.me", "Omnisend", "GA4"],
     role: "Design & Development",
     year: "2026",
@@ -148,7 +148,7 @@ export const PROJECTS: WorkProject[] = [
     live_url: "https://gbgwholesalehub.com",
     github_url: null,
     cover_image_url: "/covers/gbg-wholesale-hub.png",
-    gallery_urls: [],
+    gallery_urls: ["/work/gbg-home.webp", "/work/gbg-reviews.webp"],
     featured: true,
     sort_order: -1,
     published: true,

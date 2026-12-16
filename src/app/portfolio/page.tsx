@@ -9,6 +9,7 @@ import { SectionHead } from '@/components/site/SectionHead';
 import { SwiftMark } from '@/components/site/SwiftLogo';
 import { PERSON_ID, absUrl, breadcrumbLd, graph, socialProfiles } from '@/lib/seo';
 import { SERVICES } from '@/lib/data/services';
+import { PACKAGES_FROM } from '@/lib/data/packages';
 import { showcaseImages } from '@/lib/showcase';
 import { m, p } from '@/lib/links';
 import { SWIFT, swiftWhatsApp } from '@/lib/swift';
@@ -192,7 +193,7 @@ export default async function PortfolioHome() {
       {/* ---------- SERVICES ---------- */}
       <section className="px-4 sm:px-6 pt-36">
         <div className="mx-auto max-w-[1280px]">
-          <SectionHead eyebrow="WHAT WE DO" title="Everything your business needs" accent="online." href={p('/services')} cta="All services" />
+          <SectionHead eyebrow="WHAT WE DO" title="Everything your business needs" accent="online." href={p('/services#packages')} cta={`See packages, from ${PACKAGES_FROM}`} />
           <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s) => (
               <div key={s.key} className="flex flex-col border-t border-white/15 pt-6 pb-12">

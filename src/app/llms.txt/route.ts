@@ -2,6 +2,7 @@ import { fetchBooks, fetchPosts, fetchSiteSettings } from '@/lib/data/queries';
 import { FREE_RESOURCES, FREE_RESOURCE_CATEGORIES } from '@/lib/free-resources';
 import { PERSON_DESCRIPTION, absUrl, socialProfiles } from '@/lib/seo';
 import { m, p } from '@/lib/links';
+import { PACKAGES, ADD_ONS, CARE_PLANS, PACKAGES_FROM } from '@/lib/data/packages';
 
 // /llms.txt — a plain-language map of the site for AI assistants (ChatGPT,
 // Perplexity, Claude, Gemini…), following the llmstxt.org convention.
@@ -30,7 +31,7 @@ export async function GET() {
     '## Design & web development (portfolio)',
     `- [Portfolio](${a(p('/'))}): brand identities, websites, online stores and web apps`,
     `- [Work](${a(p('/work'))}): case studies`,
-    `- [Services](${a(p('/services'))}): what he builds and how much it costs`,
+    `- [Services](${a(p('/services'))}): what he builds and how much it costs. Packages from ${PACKAGES_FROM} (${[...PACKAGES, ...ADD_ONS].map((x) => `${x.title} ${x.price}`).join(', ')}); monthly care plans (${CARE_PLANS.map((x) => `${x.title} ${x.price} a month`).join(', ')})`,
     `- [Courses](${a(p('/courses'))}): paid skill courses (web development, design, content creation, video editing)`,
     `- [Start a project](${a(p('/hire'))})`,
     '',
