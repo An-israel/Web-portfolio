@@ -87,7 +87,7 @@ export const DEFAULT_BOOKS: Book[] = [
     price_text: "₦2,000",
     price_amount: 2000,
     currency: "NGN",
-    buy_url: "https://design.selar.com",
+    buy_url: "https://design.selar.com/985ejr8r81",
     format: "eBook (PDF)",
     pages: 24,
     tagline: "A practical, step-by-step system for using AI to deliver any skill or service faster and better, and get paid for it, starting this week.",
