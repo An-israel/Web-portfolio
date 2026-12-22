@@ -303,10 +303,11 @@ export type LinkKind =
   | 'coaching'
   | 'post'
   | 'resource'
+  | 'library'
   | 'signup';
 
 /** How a card looks on /links (several kinds share a look). */
-export type LinkDisplay = 'button' | 'banner' | 'product' | 'freebie' | 'signup';
+export type LinkDisplay = 'button' | 'banner' | 'product' | 'freebie' | 'signup' | 'library';
 
 /**
  * A link-in-bio card ready to show: catalog cards (book, course…) are already
@@ -326,6 +327,8 @@ export interface LinkItem {
   badge: string | null;
   /** For kind 'resource': the free resource's slug (email gate → signed download). */
   resource: string | null;
+  /** For kind 'library': a few resource covers to show on the card. */
+  images?: string[];
 }
 
 export interface Subscriber {

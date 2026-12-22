@@ -62,6 +62,7 @@ export const CARD_TYPES: CardType[] = [
   { kind: 'course', label: 'Course', hint: 'One of your courses — price + “Enrol”', display: 'product', group: 'From my site', fields: ['ref', 'description', 'button_label'], required: [], defaultButton: 'Enrol now', badge: 'Course' },
   { kind: 'coaching', label: 'Coaching offer', hint: 'A coaching offer — price + “Book”', display: 'product', group: 'From my site', fields: ['ref', 'description', 'button_label'], required: [], defaultButton: 'Book a session', badge: 'Coaching' },
   { kind: 'post', label: 'Blog post', hint: 'An article from your blog', display: 'product', group: 'From my site', fields: ['ref', 'description', 'button_label'], required: [], defaultButton: 'Read the article', badge: 'Blog' },
+  { kind: 'library', label: 'Free resources library', hint: 'One card that opens all your free resources', display: 'library', group: 'From my site', fields: ['title', 'description', 'button_label'], required: [], defaultButton: 'Browse free resources', badge: 'Free' },
   { kind: 'resource', label: 'Free resource', hint: 'Any of your 100 free resources', display: 'freebie', group: 'From my site', fields: ['ref', 'description', 'button_label'], required: [], defaultButton: 'Get it free', badge: 'Free' },
   { kind: 'signup', label: 'Email signup', hint: 'A newsletter box — name + email', display: 'signup', group: 'Grow', fields: ['title', 'description', 'button_label'], required: ['title'], defaultButton: 'Subscribe', badge: 'Newsletter' },
 ];
@@ -141,6 +142,23 @@ export function resolveCard(row: LinkRow, catalog: LinkCatalog): Resolved | null
       return {
         card: { ...base, title: r.title, description: own(row.description) ?? r.subtitle, image_url: r.cover, price: null, badge: `Free · ${categoryLabel(r.category)}`, resource: r.slug },
         dest: m(`/resources/${r.slug}`),
+      };
+    }
+    case 'library': {
+      // One cover from each category, so the card shows the range.
+      const covers = FREE_RESOURCES.filter((r, i, a) => a.findIndex((x) => x.category === r.category) === i).map((r) => r.cover);
+      return {
+        card: {
+          ...base,
+          title: own(row.title) ?? 'Get my free resources',
+          description:
+            own(row.description) ?? `${FREE_RESOURCES.length} free guides, templates and toolkits on AI, design, video, websites and mindset.`,
+          image_url: null,
+          price: null,
+          badge: `${FREE_RESOURCES.length} free resources`,
+          images: covers.slice(0, 5),
+        },
+        dest: m('/resources'),
       };
     }
     default:

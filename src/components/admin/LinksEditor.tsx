@@ -23,6 +23,7 @@ import {
   Users,
   X,
   type LucideIcon,
+  Library,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { checkSave, notify, refreshSite } from '@/lib/admin-client';
@@ -78,6 +79,7 @@ const ICONS: Record<LinkKind, LucideIcon> = {
   coaching: Users,
   post: Newspaper,
   resource: FileDown,
+  library: Library,
   signup: Mail,
 };
 
