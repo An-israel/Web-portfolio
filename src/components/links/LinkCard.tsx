@@ -79,6 +79,36 @@ export function LinkCard({ item, preview }: { item: LinkItem; preview?: boolean 
         </div>
       );
 
+    case 'library': {
+      const covers = item.images ?? [];
+      return (
+        <a href={href} className="glass group block overflow-hidden rounded-[26px] p-5 transition-colors hover:border-white/25">
+          {/* A fan of resource covers */}
+          <div className="relative mx-auto h-[150px] max-w-[340px]" aria-hidden="true">
+            {covers.map((src, i) => {
+              const mid = (covers.length - 1) / 2;
+              const off = i - mid;
+              return (
+                <span
+                  key={src}
+                  className="absolute left-1/2 top-2 h-[132px] w-[94px] overflow-hidden rounded-[10px] border border-white/15 bg-white/[0.04] shadow-[0_18px_30px_-12px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out group-hover:-translate-y-1"
+                  style={{ transform: `translateX(calc(-50% + ${off * 52}px)) translateY(${Math.abs(off) * 8}px) rotate(${off * 7}deg)`, zIndex: 10 - Math.abs(Math.round(off)) }}
+                >
+                  <Image src={src} alt="" fill sizes="94px" className="object-cover" />
+                </span>
+              );
+            })}
+          </div>
+          <p className="mt-4 text-[12px] font-semibold text-[var(--red)]">{item.badge}</p>
+          <p className="mt-1 font-display text-xl font-bold leading-tight text-white">{item.title}</p>
+          {item.description && <p className="mt-1.5 text-[13px] leading-snug text-white/60">{item.description}</p>}
+          <span className="mt-4 flex w-full items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors group-hover:bg-[var(--red)] group-hover:text-[var(--on-red)]">
+            {item.button_label || 'Browse free resources'}
+          </span>
+        </a>
+      );
+    }
+
     case 'freebie':
       return <FreebieCard item={item} preview={preview} />;
 
