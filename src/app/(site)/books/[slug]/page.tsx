@@ -41,7 +41,47 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// Wording that depends on the book. Unknown books get the general version.
+type BookCopy = {
+  who: string;
+  notJustQ: string;
+  notJustA: string;
+  outcomesHeading: (n: number) => string;
+  insideNote: string;
+  quoteLabel: string;
+  ctaTitle: string;
+  ctaTail: string;
+  genre: string[];
+};
+const MINDSET_COPY: BookCopy = {
+  who: 'For ambitious young people and professionals who feel behind, have more potential than results, or keep starting and stopping — and want a practical way to change how they think and act.',
+  notJustQ: 'Is this just motivation?',
+  notJustA: 'No. Every chapter ends with reflection questions and action steps, and the book closes with practical worksheets you fill in and revisit every few months.',
+  outcomesHeading: (n) => `${n} shifts that change how you think — and what you get.`,
+  insideNote: 'Every chapter ends with reflection questions and action steps. Reading without action is entertainment; reading with action is transformation.',
+  quoteLabel: 'From the dedication',
+  ctaTitle: 'You did not pick this up to stay the same.',
+  ctaTail: 'and start the rewiring tonight.',
+  genre: ['Self-help', 'Personal development', 'Mindset'],
+};
+const BOOK_COPY: Record<string, BookCopy> = {
+  'are-you-the-problem': MINDSET_COPY,
+  'the-speed-advantage': {
+    who: 'For anyone with a skill or a business — designers, writers, video editors, tailors, bakers, tutors, salon owners, students with a side hustle — who wants to use AI to deliver faster and better, and get paid for it.',
+    notJustQ: 'Is this just theory about AI?',
+    notJustA: 'No. It is built to be tested this week: every chapter has TRY THIS NOW steps, copy-paste prompts and the common mistakes to avoid, and the book ends with a day-by-day plan for your first 30 days.',
+    outcomesHeading: (n) => `${n} things you will be able to do by the last page.`,
+    insideNote: 'Every chapter has TRY THIS NOW boxes, copy-paste prompts and the common mistakes to avoid. Do the boxes — don’t just read them.',
+    quoteLabel: 'From the book',
+    ctaTitle: 'Speed at professional quality is the advantage.',
+    ctaTail: 'and use it on your next job.',
+    genre: ['Business', 'Artificial intelligence', 'Freelancing'],
+  },
+};
+const copyFor = (b: Book) => BOOK_COPY[b.slug] ?? MINDSET_COPY;
+
 function faqs(b: Book): [string, string][] {
+  const c = copyFor(b);
   return [
     [
       `What is “${b.title}” about?`,
@@ -49,24 +89,23 @@ function faqs(b: Book): [string, string][] {
     ],
     [
       'Who is this book for?',
-      `For ambitious young people and professionals who feel behind, have more potential than results, or keep starting and stopping — and want a practical way to change how they think and act.`,
+      c.who,
     ],
     [
       'How do I get the book after paying?',
       `Click “Buy now” to open the secure ${hostOf(b.buy_url)} checkout. After payment you get instant access to the ${b.format ?? 'book'}, and the download link is sent to your email.`,
     ],
     ['Can I read it on my phone?', `Yes. ${b.format?.includes('PDF') ? 'It is a PDF, so it opens' : 'It opens'} on any phone, tablet or computer.`],
-    [
-      'Is this just motivation?',
-      'No. Every chapter ends with reflection questions and action steps, and the book closes with practical worksheets you fill in and revisit every few months.',
-    ],
+    [c.notJustQ, c.notJustA],
   ];
 }
 
 function hostOf(url: string) {
   try {
-    const h = new URL(url).hostname.replace(/^www\./, '');
-    return h.charAt(0).toUpperCase() + h.split('.')[0].slice(1);
+    // design.selar.com → Selar, www.amazon.com → Amazon
+    const parts = new URL(url).hostname.split('.');
+    const name = parts.length >= 2 ? parts[parts.length - 2] : parts[0];
+    return name.charAt(0).toUpperCase() + name.slice(1);
   } catch {
     return 'store';
   }
@@ -84,6 +123,7 @@ export default async function BookPage({ params }: Props) {
   const store = hostOf(b.buy_url);
   const buyLabel = b.price_text ? `Buy now — ${b.price_text}` : `Buy on ${store}`;
   const qa = faqs(b);
+  const copy = copyFor(b);
   // Buy clicks go through /out so Admin → Downloads & clicks can count them.
   const buyHref = m(`/out/book/${b.slug}`);
   const url = absUrl(m(`/books/${b.slug}`));
@@ -102,7 +142,7 @@ export default async function BookPage({ params }: Props) {
       inLanguage: 'en',
       bookFormat: /paper|hard/i.test(b.format ?? '') ? 'https://schema.org/Paperback' : 'https://schema.org/EBook',
       numberOfPages: b.pages ?? undefined,
-      genre: ['Self-help', 'Personal development', 'Mindset'],
+      genre: copy.genre,
       offers: {
         '@type': 'Offer',
         url: b.buy_url,
@@ -196,7 +236,7 @@ export default async function BookPage({ params }: Props) {
         <section className="px-4 sm:px-6 pt-32">
           <div className="mx-auto max-w-[1180px]">
             <h2 className="max-w-3xl font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold leading-[1] tracking-[-0.035em] text-white">
-              {outcomes.length} shifts that change how you think — and what you get.
+              {copy.outcomesHeading(outcomes.length)}
             </h2>
             <ol className="mt-14 grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
               {outcomes.map(([t, d], i) => (
@@ -217,7 +257,7 @@ export default async function BookPage({ params }: Props) {
         <section className="px-4 sm:px-6 pt-32">
           <figure className="mx-auto max-w-[980px] text-center">
             <blockquote className="font-display text-[clamp(2rem,5vw,4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white">“{b.quote}”</blockquote>
-            <figcaption className="mt-6 text-sm text-white/50">From the dedication</figcaption>
+            <figcaption className="mt-6 text-sm text-white/50">{copy.quoteLabel}</figcaption>
           </figure>
         </section>
       )}
@@ -228,7 +268,7 @@ export default async function BookPage({ params }: Props) {
           <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
             <div>
               <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold leading-[1] tracking-[-0.035em] text-white">What’s inside</h2>
-              <p className="mt-5 text-lg text-white/65">Every chapter ends with reflection questions and action steps. Reading without action is entertainment; reading with action is transformation.</p>
+              <p className="mt-5 text-lg text-white/65">{copy.insideNote}</p>
             </div>
             <div>
               {contents.map((line, i) =>
@@ -282,8 +322,8 @@ export default async function BookPage({ params }: Props) {
       {/* ---------- FINAL CTA ---------- */}
       <section className="px-4 sm:px-6 pt-32 pb-24 sm:pb-8">
         <div className="mx-auto max-w-[980px] border-t border-white/15 pt-16 text-center">
-          <h2 className="font-display text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1] tracking-[-0.035em] text-white">You did not pick this up to stay the same.</h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">Get {b.title} today{b.price_text ? ` for ${b.price_text}` : ''} and start the rewiring tonight.</p>
+          <h2 className="font-display text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1] tracking-[-0.035em] text-white">{copy.ctaTitle}</h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">Get {b.title} today{b.price_text ? ` for ${b.price_text}` : ''} {copy.ctaTail}</p>
           <div className="mt-8 flex justify-center"><BuyButton href={buyHref} label={buyLabel} big /></div>
         </div>
       </section>
