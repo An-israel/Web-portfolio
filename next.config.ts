@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
     '/api/resources/download/[slug]': ['./content/free-resources/**/*'],
   },
   images: {
+    // Serve image files as they are. Every image here is already a small,
+    // compressed WebP, and Vercel's image optimizer has a monthly limit on the
+    // free plan: once it is used up, any image not already cached fails with
+    // 402 "payment required" (seen on the link-in-bio page, Dec 2026).
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
