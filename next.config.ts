@@ -56,10 +56,6 @@ const nextConfig: NextConfig = {
             value: 'strict-origin-when-cross-origin',
           },
           {
-            key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
-          },
-          {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
@@ -67,6 +63,8 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: blob: https:",
+              // recorded takes on /prompter play back from blob: URLs
+              "media-src 'self' blob:",
               "connect-src 'self' https://*.supabase.co https://vitals.vercel-insights.com",
               "frame-src 'none'",
               "object-src 'none'",
@@ -74,6 +72,16 @@ const nextConfig: NextConfig = {
             ].join('; '),
           },
         ],
+      },
+      {
+        // No camera, microphone or location anywhere on the site…
+        source: '/:path((?!prompter$).*)',
+        headers: [{ key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }],
+      },
+      {
+        // …except the teleprompter, which records video.
+        source: '/prompter',
+        headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), geolocation=()' }],
       },
     ];
   },
