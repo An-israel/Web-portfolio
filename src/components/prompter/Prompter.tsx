@@ -19,8 +19,8 @@ const STORE = 'prompter:v1';
 const SAMPLE =
   'Hard work alone will keep you broke.\n\nNot because hard work is bad, but because your hours have a ceiling. There are only so many of them in a day.\n\nLeverage removes that ceiling. Skill, platform, time, network and money.\n\nFollow for more.';
 
-function load(): { script: string; maxWords: number; size: number; facing: Facing; autoNext: boolean } {
-  const d = { script: SAMPLE, maxWords: DEFAULT_MAX_WORDS, size: 30, facing: 'user' as Facing, autoNext: true };
+function load(): { script: string; maxWords: number; size: number; facing: Facing; autoNext: boolean; fill: boolean } {
+  const d = { script: SAMPLE, maxWords: DEFAULT_MAX_WORDS, size: 30, facing: 'user' as Facing, autoNext: true, fill: false };
   try {
     return { ...d, ...JSON.parse(localStorage.getItem(STORE) || '{}') };
   } catch {
@@ -39,6 +39,33 @@ function pickMime(): { mime: string; ext: string } {
   return { mime: '', ext: 'mp4' };
 }
 
+// Phone cameras have a 4:3 sensor. Asking for a tall 9:16 picture makes the phone
+// crop the sides (a zoomed-in look), so ask for the full 4:3 frame instead.
+// Browsers differ on whether width/height are read in portrait or landscape, so if
+// the picture still comes back cropped to 16:9, ask again the other way round.
+async function openWide(face: Facing): Promise<MediaStream> {
+  const audio = { echoCancellation: true, noiseSuppression: true };
+  const ask = (width: number, height: number) =>
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: face, width: { ideal: width }, height: { ideal: height }, frameRate: { ideal: 30 } },
+      audio,
+    });
+  let stream = await ask(1920, 1440);
+  const ratio = (s: MediaStream) => {
+    const { width = 4, height = 3 } = s.getVideoTracks()[0]?.getSettings() ?? {};
+    return Math.max(width, height) / Math.max(1, Math.min(width, height));
+  };
+  if (ratio(stream) > 1.6) {
+    stream.getTracks().forEach((t) => t.stop());
+    stream = await ask(1440, 1920);
+  }
+  // Where the browser supports zoom, use the widest setting.
+  const track = stream.getVideoTracks()[0];
+  const caps = (track?.getCapabilities?.() ?? {}) as { zoom?: { min: number } };
+  if (caps.zoom) await track.applyConstraints({ advanced: [{ zoom: caps.zoom.min } as MediaTrackConstraintSet] }).catch(() => {});
+  return stream;
+}
+
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 // Rendered in the browser only (see PrompterLoader), so saved settings can be read up front.
@@ -49,6 +76,8 @@ export function Prompter() {
   const [maxWords, setMaxWords] = useState(saved.maxWords);
   const [size, setSize] = useState(saved.size);
   const [facing, setFacing] = useState<Facing>(saved.facing);
+  // false: show the camera's whole picture (bars above/below); true: fill the screen (crops the edges)
+  const [fill, setFill] = useState(saved.fill);
   const [autoNext, setAutoNext] = useState(saved.autoNext);
   const [index, setIndex] = useState(0);
   const [recording, setRecording] = useState(false);
@@ -72,11 +101,11 @@ export function Prompter() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORE, JSON.stringify({ script, maxWords, size, facing, autoNext }));
+      localStorage.setItem(STORE, JSON.stringify({ script, maxWords, size, facing, autoNext, fill }));
     } catch {
       /* private mode: settings just won't be remembered */
     }
-  }, [script, maxWords, size, facing, autoNext]);
+  }, [script, maxWords, size, facing, autoNext, fill]);
 
   const flash = (msg: string) => {
     setToast(msg);
@@ -93,10 +122,7 @@ export function Prompter() {
   const startCamera = useCallback(async (face: Facing) => {
     stopCamera();
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: face, width: { ideal: 1080 }, height: { ideal: 1920 }, frameRate: { ideal: 30 } },
-        audio: { echoCancellation: true, noiseSuppression: true },
-      });
+      const stream = await openWide(face);
       streamRef.current = stream;
       setError('');
       if (videoRef.current) {
@@ -296,7 +322,7 @@ export function Prompter() {
         playsInline
         muted
         autoPlay
-        className="absolute inset-0 h-full w-full object-cover"
+        className={`absolute inset-0 h-full w-full ${fill ? 'object-cover' : 'object-contain'}`}
         style={{ transform: facing === 'user' ? 'scaleX(-1)' : undefined }}
       />
 
@@ -368,6 +394,7 @@ export function Prompter() {
           <button onClick={() => !recording && flipCamera()} disabled={recording}>
             Flip camera
           </button>
+          <button onClick={() => setFill((f) => !f)}>{fill ? 'Show full view' : 'Fill screen'}</button>
           <button onClick={() => setShowTakes(true)} disabled={recording}>
             Takes ({takes.length})
           </button>
