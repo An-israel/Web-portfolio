@@ -55,11 +55,17 @@ export async function POST(req: NextRequest) {
 
     let freebie: { id: string; title: string | null; url: string | null } | null = null;
     if (d.freebie_id) {
-      const { data } = await supabase
+      const { data, error: lookupError } = await supabase
         .from('link_items')
         .select('id, title, url, kind, published')
         .eq('id', d.freebie_id)
         .maybeSingle();
+      // A failed lookup (for example a wrong SUPABASE_SERVICE_ROLE_KEY) is our problem,
+      // not a missing download — say so, and log why.
+      if (lookupError) {
+        console.error('[subscribe] freebie lookup failed:', lookupError.message);
+        return NextResponse.json({ ok: false, error: 'Something went wrong on our side. Please try again shortly.' }, { status: 500 });
+      }
       if (!data || data.kind !== 'freebie' || !data.published) {
         return NextResponse.json({ ok: false, error: 'That download is no longer available.' }, { status: 404 });
       }
