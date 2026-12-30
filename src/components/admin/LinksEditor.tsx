@@ -65,6 +65,8 @@ type Card = LinkRow & {
 };
 
 const BUCKET = 'project-media';
+// Supabase's free plan caps a single upload at 50 MB.
+const MAX_FILE_MB = 50;
 const URL_RE = /^(https?:\/\/\S+|mailto:\S+|tel:\S+)$/i;
 const input =
   'w-full rounded-md border border-[var(--steel)] bg-[var(--obsidian)] px-4 py-2.5 text-sm text-[var(--platinum)] placeholder:text-[var(--mist)] focus:border-[var(--silver)] focus:outline-none';
@@ -132,6 +134,12 @@ const fmt = (iso: string) =>
     hour: '2-digit',
     minute: '2-digit',
   });
+
+/** The original file name of a file uploaded from this editor, or null for any other link. */
+function fileName(url: string): string | null {
+  const m = url.match(/\/link_items\/files\/\d+-[a-z0-9]+-([^/?#]+)$/i);
+  return m ? decodeURIComponent(m[1]) : null;
+}
 
 function scheduleNote(c: Card): { text: string; tone: 'warn' | 'mute' } | null {
   const now = Date.now();
@@ -355,6 +363,24 @@ export function LinksEditor() {
     edit(c.id, {
       image_url: supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl,
     });
+  }
+
+  /** Upload a freebie's file (PDF, ZIP, …) as-is and use its address as the download link. */
+  async function uploadFile(c: Card, file: File) {
+    if (file.size > MAX_FILE_MB * 1024 * 1024) {
+      return setErrors((e) => ({ ...e, [c.id]: `That file is over ${MAX_FILE_MB} MB. Upload a smaller file or paste a Google Drive link.` }));
+    }
+    setBusy(`file-${c.id}`);
+    setErrors((e) => ({ ...e, [c.id]: '' }));
+    const supabase = createClient();
+    const safe = file.name.replace(/[^a-z0-9._-]+/gi, '-').replace(/-+/g, '-').slice(-80);
+    const path = `link_items/files/${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${safe}`;
+    const { error } = await supabase.storage
+      .from(BUCKET)
+      .upload(path, file, { upsert: false, contentType: file.type || 'application/octet-stream' });
+    setBusy('');
+    if (error) return setErrors((e) => ({ ...e, [c.id]: error.message }));
+    edit(c.id, { url: supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl });
   }
 
   /** Move a card and save the new order (saved cards only). */
@@ -595,6 +621,7 @@ export function LinksEditor() {
                     busy={busy}
                     onChange={(patch) => edit(c.id, patch)}
                     onUpload={(f) => upload(c, f)}
+                    onUploadFile={(f) => uploadFile(c, f)}
                     onSave={() => save(c)}
                     onCancel={() => cancel(c)}
                     onDelete={() => remove(c)}
@@ -662,6 +689,7 @@ function CardForm({
   dirty,
   onChange,
   onUpload,
+  onUploadFile,
   onSave,
   onCancel,
   onDelete,
@@ -673,6 +701,7 @@ function CardForm({
   dirty: boolean;
   onChange: (patch: Partial<Card>) => void;
   onUpload: (f: File) => void;
+  onUploadFile: (f: File) => void;
   onSave: () => void;
   onCancel: () => void;
   onDelete: () => void;
@@ -764,9 +793,35 @@ function CardForm({
               className={input}
               value={val('url')}
               onChange={(e) => onChange({ url: e.target.value })}
-              placeholder="https://…"
+              placeholder={c.kind === 'freebie' ? 'Upload a file below, or paste a link' : 'https://…'}
               inputMode="url"
             />
+            {c.kind === 'freebie' && (
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[var(--mist)]">
+                <label
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-md border border-[var(--steel)] px-3 py-2 text-[var(--platinum)] hover:border-[var(--mist)] ${busy === `file-${c.id}` ? 'pointer-events-none opacity-60' : ''}`}
+                >
+                  {busy === `file-${c.id}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                  {busy === `file-${c.id}` ? 'Uploading…' : c.url && fileName(c.url) ? 'Replace file' : 'Upload a file'}
+                  <input
+                    type="file"
+                    className="sr-only"
+                    accept=".pdf,.zip,.epub,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.mp3,.mp4,.png,.jpg,.jpeg"
+                    disabled={busy === `file-${c.id}`}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      e.target.value = '';
+                      if (f) onUploadFile(f);
+                    }}
+                  />
+                </label>
+                {c.url && fileName(c.url) ? (
+                  <span className="truncate">Uploaded: {fileName(c.url)}</span>
+                ) : (
+                  <span>PDF or other file, up to {MAX_FILE_MB} MB</span>
+                )}
+              </div>
+            )}
           </div>
         )}
         {has('price') && (
